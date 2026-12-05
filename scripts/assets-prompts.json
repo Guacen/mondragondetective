@@ -597,5 +597,54 @@
     "proporcion": "1:1",
     "semilla": 19521000,
     "prompt": "Square app icon emblem. A single classic 1950s magnifying glass with a brass rim and dark wooden handle, held diagonally, perfectly centred, its lens glowing with warm amber tungsten light, against a plain flat deep slate-blue night background (#0c1118) that reaches all four edges. Bold, simple, instantly readable shape at very small size. The whole object sits inside the central 60 percent of the canvas with generous empty margin. No text, no letters, no numbers, no people, no border, no rounded-square frame. Hand painted exactly like a noir graphic novel panel: loose visible gouache and ink-wash brushstrokes, thin broken ink linework, rough paper grain, deep chiaroscuro, warm amber light spilling from the lens onto the dark blue around it, worn brass with painted highlights. It must look painted, never like a flat vector sticker, never with a thick uniform outline."
+  },
+  "borradores": {
+    "carmen-neutro": {
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19521011,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background, slate night blue and deep charcoal, with one soft warm amber halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Carmen Vélez, a Colombian concert pianist aged 27, a grown adult woman who clearly looks 27, not a teenager. Her face is distinctly ROUND and soft: full cheeks, a short slightly upturned nose, dark brown, almond-shaped eyes of normal realistic size, set slightly wide apart, thick straight eyebrows, a small full mouth, a little beauty mark on one cheek. Warm olive complexion. Very dark brown, curly hair in a loose low updo with several curls falling around her face and a simple parting in the middle. Elegant dark petrol-blue recital dress with a modest round neckline and a light lace shawl over the shoulders. Absolutely NO necklace, NO pendant, NO earrings, no jewellery at all. No glasses. Artistic, melancholic air. Neutral expression, face at rest. Three-quarter view with the head turned slightly, never frontal. Adult proportions: defined jaw under the soft cheeks, longer neck, mature composed expression with a hint of fatigue. Rendered with the same realistic painterly ink-and-gouache technique as a serious 1950s noir graphic novel: loose brushstrokes, deep shadows on one side of the face, no cartoon or cel-shaded look.",
+      "recorte": 0.045
+    },
+    "beatriz-neutro": {
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19521002,
+      "referencias": [
+        "assets-originales/caso-01/anteriores/beatriz-neutro.jpg"
+      ],
+      "prompt": "Edit the reference image. Keep exactly the same woman, face, expression, hair, pearl necklace, pose, framing, lighting, background and ink-and-gouache technique. Change ONLY the neckline of the wine-red dress: remove the stand-up mandarin collar and the side closure completely, and give it a European 1950s high rounded neckline that sits at the base of the neck, with no standing collar, so the pearl necklace rests on the dress just below the neck."
+    },
+    "biblioteca": {
+      "proporcion": "3:4",
+      "ancho": 1080,
+      "alto": 1440,
+      "maxKB": 220,
+      "semilla": 19521003,
+      "referencias": [
+        "public/assets/caso-01/objetos/P04-panuelo-bv.webp",
+        "public/assets/caso-01/objetos/P05-borrador.webp",
+        "public/assets/caso-01/objetos/P06-agenda.webp"
+      ],
+      "prompt": "A vertical 3:4 interior scene seen from slightly above, standing at the entrance of a hacienda library at one in the morning. Composition with seven clearly separated points of interest, none overlapping, each large enough to touch on a phone. TOP CENTRE: a tall glass door to a covered gallery standing wide open, heavy rain outside, a wet strip of floor and rug just inside. MIDDLE LEFT: a leather armchair, and on its seat the folded ivory handkerchief with initials B.V. from the first reference image. MIDDLE RIGHT: a large mahogany desk under a lit lamp, with three things well spaced on it: a full glass of cognac, the open envelope with the legal draft from the second reference image, and the open desk diary from the third reference image. BOTTOM: on a Persian rug, the body of an elderly man lying face down, shown discreetly as an elegant dark silhouette in deep shadow, no blood, face not visible, with ONE HAND stretched forward into the lamp light so its fingernails can be examined. No living people. Bookshelves in the shadows."
+    },
+    "plano": {
+      "proporcion": "3:4",
+      "ancho": 1200,
+      "alto": 1600,
+      "maxKB": 300,
+      "semilla": 19521014,
+      "referencias": [
+        "assets-originales/caso-01/revision/plano-intento1.jpg",
+        "resources/plano-guia.png"
+      ],
+      "prompt": "The FIRST image is a painted floor plan that is almost right. The SECOND image is the exact correct layout. Edit the first image so its walls match the second one, keeping the same painting style, colours, furniture and canvas. Fix these errors: 1) The long music room on the left (black piano) must be ONE single room that continues down until it touches the gallery: remove the horizontal wall that cuts it near the bottom; its glass door onto the gallery sits in the bottom wall of that single room. 2) The washroom (mirror and basin) has NO door to the gallery: remove the small middle door and its little alcove completely, and let the washroom floor continue down to a solid unbroken bottom wall. 3) The corridor with the red runner has no opening towards the kitchen: close its top wall into one solid continuous wall. There must be exactly TWO glass doors onto the gallery: one from the music room and one from the library. Strictly top-down, no text, no people.",
+      "nota": "La imagen final sale de scripts/componer-plano.py sobre el primer intento; la edición por prompt movió puertas."
+    }
   }
 }

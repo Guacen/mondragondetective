@@ -8,6 +8,7 @@
 //       node scripts/generate-assets.mjs --reconvertir      (recorta y reconvierte; no usa la API)
 //       node scripts/generate-assets.mjs --solo-listar      (no usa la API)
 //       node scripts/generate-assets.mjs --icono            (imagen maestra del ícono)
+//       node scripts/generate-assets.mjs --borrador=<nombre>  (a assets-originales/<caso>/revision/)
 import { readFileSync, mkdirSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -196,6 +197,27 @@ async function generarIcono(key) {
   console.log(`Ícono maestro: ${cfg.icono.salida}`);
 }
 
+// Imagen para revisar: no toca public/ ni lo que el juego carga.
+async function borrador(key, nombre) {
+  const cfg = leerPrompts();
+  const item = cfg.borradores?.[nombre];
+  if (!item) throw new Error(`No hay borrador "${nombre}".`);
+  const referencias = item.referencias.map((r) => ({ inlineData: {
+    mimeType: `image/${r.split('.').pop().replace('jpg', 'jpeg')}`, data: readFileSync(join(ROOT, r)).toString('base64') } }));
+  const data = await conReintentos(() => call(key, `models/${cfg.modeloImagen}:generateContent`, {
+    contents: [{ parts: [...referencias, { text: `${cfg.biblia}\n\n${item.prompt}` }] }],
+    generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: item.proporcion }, seed: item.semilla },
+  }));
+  const imagen = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+  if (!imagen) throw new Error(`sin imagen (${data.candidates?.[0]?.finishReason ?? 'sin motivo'})`);
+  const carpeta = join(ROOT, 'assets-originales', cfg.caso, 'revision');
+  mkdirSync(carpeta, { recursive: true });
+  const original = join(carpeta, `${nombre}.jpg`);
+  writeFileSync(original, Buffer.from(imagen.data, 'base64'));
+  const { kb } = aWebp(original, join(carpeta, `${nombre}.webp`), item);
+  console.log(`${nombre}: ${kb} KB en WebP`);
+}
+
 // Reaplica recorte y compresión a partir de los originales guardados.
 function reconvertir() {
   const cfg = leerPrompts();
@@ -221,6 +243,7 @@ try {
   if (arg === '--preflight') await preflight(key);
   else if (arg.startsWith('--probe=')) await probe(key, arg.slice('--probe='.length));
   else if (arg === '--icono') await generarIcono(key);
+  else if (arg.startsWith('--borrador=')) await borrador(key, arg.slice('--borrador='.length));
   else if (arg === '--anclas') await generar(key, { filtro: (i) => i.ancla, forzar });
   else if (arg.startsWith('--solo=')) {
     const pedidas = arg.slice('--solo='.length).split(',');
