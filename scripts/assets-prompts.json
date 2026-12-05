@@ -18,48 +18,6 @@
       "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Inspector Héctor Mondragón, a Colombian police inspector aged 46 to 50. Angular face, calm analytical gaze, thin trimmed moustache, dark hair combed back with grey temples. Grey-brown three-piece suit, ivory shirt, sober dark tie, dark grey trench coat resting over his shoulders. No glasses. Neutral expression, face at rest, calm eyes."
     },
     {
-      "ruta": "assets/caso-01/retratos/mondragon-reservado.webp",
-      "tipo": "retrato",
-      "ancla": false,
-      "proporcion": "3:4",
-      "ancho": 600,
-      "alto": 800,
-      "maxKB": 80,
-      "semilla": 19520918,
-      "referencias": [
-        "assets/caso-01/retratos/mondragon-neutro.webp"
-      ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
-    },
-    {
-      "ruta": "assets/caso-01/retratos/mondragon-alterado.webp",
-      "tipo": "retrato",
-      "ancla": false,
-      "proporcion": "3:4",
-      "ancho": 600,
-      "alto": 800,
-      "maxKB": 80,
-      "semilla": 19520919,
-      "referencias": [
-        "assets/caso-01/retratos/mondragon-neutro.webp"
-      ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
-    },
-    {
-      "ruta": "assets/caso-01/retratos/mondragon-quebrado.webp",
-      "tipo": "retrato",
-      "ancla": false,
-      "proporcion": "3:4",
-      "ancho": 600,
-      "alto": 800,
-      "maxKB": 80,
-      "semilla": 19520920,
-      "referencias": [
-        "assets/caso-01/retratos/mondragon-neutro.webp"
-      ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
-    },
-    {
       "ruta": "assets/caso-01/retratos/beatriz-neutro.webp",
       "tipo": "retrato",
       "ancla": true,
@@ -67,11 +25,10 @@
       "ancho": 600,
       "alto": 800,
       "maxKB": 80,
-      "semilla": 19520921,
+      "semilla": 19521002,
       "referencias": [],
       "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Beatriz Villanueva, a Colombian woman aged 26 to 28. Fine features, elegant and restrained bearing, dark brown hair in soft 1952 waves reaching the neck. Sober wine-red evening dress with an elegant high collar, discreet short pearl necklace. No glasses. Neutral expression, face at rest, calm eyes.",
-      "correccion": "Edit the reference image. Keep exactly the same person, face, age, hair, clothing, jewellery, pose, framing and ink-and-gouache technique. Replace the whole background with a plain, dark, neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no doors, windows, walls, wood panelling, furniture or lamp objects. Remove any border, frame line or paper margin so the painting reaches all four edges.",
-      "pendiente": "Tras la prueba en celular: corregir el corte oriental del cuello del vestido."
+      "correccion": "Edit the reference image. Keep exactly the same woman, face, expression, hair, pearl necklace, pose, framing, lighting, background and ink-and-gouache technique. Change ONLY the neckline of the wine-red dress: remove the stand-up mandarin collar and the side closure completely, and give it a European 1950s high rounded neckline that sits at the base of the neck, with no standing collar, so the pearl necklace rests on the dress just below the neck."
     },
     {
       "ruta": "assets/caso-01/retratos/beatriz-reservado.webp",
@@ -291,11 +248,10 @@
       "ancho": 600,
       "alto": 800,
       "maxKB": 80,
-      "semilla": 19520937,
+      "semilla": 19521011,
       "referencias": [],
-      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Carmen Vélez, a Colombian concert pianist aged 27. Artistic and melancholic air, fair complexion, very dark brown hair in a loose soft updo (looser than a tight bun). Elegant dark petrol-blue recital dress with a light lace shawl over the shoulders. No glasses. Neutral expression, face at rest, calm eyes.",
-      "correccion": "Edit the reference image. Keep exactly the same person, face, age, hair, clothing, jewellery, pose, framing and ink-and-gouache technique. Replace the whole background with a plain, dark, neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no doors, windows, walls, wood panelling, furniture or lamp objects. Remove any border, frame line or paper margin so the painting reaches all four edges.",
-      "pendiente": "Tras la prueba en celular: facciones claramente distintas de Beatriz, sin collar, 27 años."
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background, slate night blue and deep charcoal, with one soft warm amber halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Carmen Vélez, a Colombian concert pianist aged 27, a grown adult woman who clearly looks 27, not a teenager. Her face is distinctly ROUND and soft: full cheeks, a short slightly upturned nose, dark brown, almond-shaped eyes of normal realistic size, set slightly wide apart, thick straight eyebrows, a small full mouth, a little beauty mark on one cheek. Warm olive complexion. Very dark brown, curly hair in a loose low updo with several curls falling around her face and a simple parting in the middle. Elegant dark petrol-blue recital dress with a modest round neckline and a light lace shawl over the shoulders. Absolutely NO necklace, NO pendant, NO earrings, no jewellery at all. No glasses. Artistic, melancholic air. Neutral expression, face at rest. Three-quarter view with the head turned slightly, never frontal. Adult proportions: defined jaw under the soft cheeks, longer neck, mature composed expression with a hint of fatigue. Rendered with the same realistic painterly ink-and-gouache technique as a serious 1950s noir graphic novel: loose brushstrokes, deep shadows on one side of the face, no cartoon or cel-shaded look.",
+      "recorte": 0.045
     },
     {
       "ruta": "assets/caso-01/retratos/carmen-reservado.webp",
@@ -483,113 +439,237 @@
       "recorte": 0.048
     },
     {
-      "ruta": "assets/caso-01/fondos/cap1-biblioteca.webp",
-      "tipo": "fondo",
-      "ancla": false,
-      "proporcion": "16:9",
-      "ancho": 1600,
-      "alto": 900,
-      "maxKB": 180,
-      "semilla": 19520952,
-      "referencias": [
-        "assets/caso-01/objetos/P04-panuelo-bv.webp",
-        "assets/caso-01/objetos/P05-borrador.webp"
-      ],
-      "prompt": "Wide 16:9 scene, point of interest centred. The library of the hacienda at one in the morning: Persian rug, mahogany desk with a full glass of cognac, leather armchair with a small folded ivory handkerchief, a glass door to a covered gallery standing wide open, rain outside, wet strip of carpet. No body, no people. Any object shown in a reference image must appear as exactly that same object."
-    },
-    {
       "ruta": "assets/caso-01/fondos/cap2-sala-de-estar.webp",
       "tipo": "fondo",
       "ancla": false,
       "proporcion": "16:9",
-      "ancho": 1600,
-      "alto": 900,
-      "maxKB": 180,
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
       "semilla": 19520953,
       "referencias": [],
-      "prompt": "Wide 16:9 scene, point of interest centred. The sitting room at two in the morning: lit fireplace, a coffee service, one chair with its back to the fire, rain on the windows. No people."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. The sitting room at two in the morning: lit fireplace, two wine-red sofas, a coffee service on a low table, one chair with its back to the fire, rain on the windows. No people. No text, letters or labels anywhere."
     },
     {
       "ruta": "assets/caso-01/fondos/cap3-casa-de-noche.webp",
       "tipo": "fondo",
       "ancla": false,
       "proporcion": "16:9",
-      "ancho": 1600,
-      "alto": 900,
-      "maxKB": 180,
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
       "semilla": 19520954,
       "referencias": [
         "assets/caso-01/objetos/P09-libreta-llamadas.webp"
       ],
-      "prompt": "Wide 16:9 scene, point of interest centred. The hacienda hallway at half past three in the morning: a telephone on a small table with an open leather call book, a staircase, lamp light and long shadows. No people. Any object shown in a reference image must appear as exactly that same object."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. The entrance hall at half past three in the morning: a black telephone on a small table with an open leather call book, a wooden staircase, lamp light and long shadows. No people. No text, letters or labels anywhere."
     },
     {
       "ruta": "assets/caso-01/fondos/cap4-biblioteca-amanecer.webp",
       "tipo": "fondo",
       "ancla": false,
       "proporcion": "16:9",
-      "ancho": 1600,
-      "alto": 900,
-      "maxKB": 180,
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
       "semilla": 19520955,
-      "referencias": [],
-      "prompt": "Wide 16:9 scene, point of interest centred. The same library at six in a sunless dawn: gallery door closed, dark damp patch on the rug, several empty chairs placed at different distances. No body, no people."
+      "referencias": [
+        "assets/caso-01/escenas/biblioteca.webp"
+      ],
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. Exactly the same library as in the reference image, now at six in a sunless grey dawn: the glass door closed, a dark damp patch on the rug, the lamp off, no body, several empty chairs placed at different distances. Landscape framing. No people. No text, letters or labels anywhere."
     },
     {
       "ruta": "assets/caso-01/fondos/epilogo-dispensario.webp",
       "tipo": "fondo",
       "ancla": false,
       "proporcion": "16:9",
-      "ancho": 1600,
-      "alto": 900,
-      "maxKB": 180,
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
       "semilla": 19520956,
       "referencias": [],
-      "prompt": "Wide 16:9 scene, point of interest centred. A rural dispensary on a coffee mountain at early morning, a quiet queue of peasant families waiting, a 1950s black car stopped on the dirt road."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A rural dispensary on a coffee mountain at early morning, a quiet queue of peasant families waiting at a distance, a 1950s black car stopped on the dirt road. People are tiny and distant."
+    },
+    {
+      "ruta": "assets/caso-01/escenas/biblioteca.webp",
+      "tipo": "escena",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 1080,
+      "alto": 1440,
+      "maxKB": 220,
+      "semilla": 19521101,
+      "referencias": [
+        "assets/caso-01/objetos/P04-panuelo-bv.webp",
+        "assets/caso-01/objetos/P05-borrador.webp",
+        "assets/caso-01/objetos/P06-agenda.webp"
+      ],
+      "prompt": "A vertical 3:4 interior scene seen from slightly above, standing at the entrance of a hacienda library at one in the morning. Composition with seven clearly separated points of interest, none overlapping, each large enough to touch on a phone. TOP CENTRE: a tall glass door to a covered gallery standing wide open, heavy rain outside, a wet strip of floor and rug just inside. MIDDLE LEFT: a leather armchair, and on its seat the folded ivory handkerchief with initials B.V. from the first reference image. MIDDLE RIGHT: a large mahogany desk under a lit lamp, with three things well spaced on it: a full glass of cognac, the open envelope with the legal draft from the second reference image, and the open desk diary from the third reference image. BOTTOM: on a Persian rug, the body of an elderly man lying face down, shown discreetly as an elegant dark silhouette in deep shadow, no blood, face not visible, with ONE HAND stretched forward into the lamp light so its fingernails can be examined. No living people. Bookshelves in the shadows."
+    },
+    {
+      "ruta": "assets/caso-01/escenas/plano.webp",
+      "tipo": "escena",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 1200,
+      "alto": 1600,
+      "maxKB": 300,
+      "semilla": 19521102,
+      "referencias": [
+        "assets-originales/caso-01/revision/plano-intento1.jpg",
+        "resources/plano-guia.png"
+      ],
+      "prompt": "The FIRST image is a painted floor plan that is almost right. The SECOND image is the exact correct layout. Edit the first image so its walls match the second one, keeping the same painting style, colours, furniture and canvas. Fix these errors: 1) The long music room on the left (black piano) must be ONE single room that continues down until it touches the gallery: remove the horizontal wall that cuts it near the bottom; its glass door onto the gallery sits in the bottom wall of that single room. 2) The washroom (mirror and basin) has NO door to the gallery: remove the small middle door and its little alcove completely, and let the washroom floor continue down to a solid unbroken bottom wall. 3) The corridor with the red runner has no opening towards the kitchen: close its top wall into one solid continuous wall. There must be exactly TWO glass doors onto the gallery: one from the music room and one from the library. Strictly top-down, no text, no people."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/salon-de-musica.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
+      "semilla": 19521107,
+      "referencias": [],
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A music room with a black grand piano with open lid, sheet music, several dark chairs arranged for a recital, a glass door to a rainy covered gallery. No people. No text, letters or labels anywhere."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/office.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
+      "semilla": 19521108,
+      "referencias": [],
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A pantry office: a long counter with a washbasin, a wooden board with hanging keys, a small table with an empty silver tray, one hanging lamp. No people. No text, letters or labels anywhere."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/tocador.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
+      "semilla": 19521109,
+      "referencias": [],
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A small guest washroom: a pedestal washbasin, a carved silver mirror, a little wooden cabinet under a towel rail, one wall lamp. No windows or doors to the outside. No people. No text, letters or labels anywhere."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/galeria.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
+      "semilla": 19521110,
+      "referencias": [],
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A covered tiled gallery of the hacienda at night in heavy rain: wooden pillars, potted ferns, two lit glass doors along the house wall, dark garden beyond. No people. No text, letters or labels anywhere."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/bodega.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1280,
+      "alto": 720,
+      "maxKB": 120,
+      "semilla": 19521111,
+      "referencias": [],
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A storeroom next to the kitchen: wooden shelves with jars and sacks of coffee, a coffee grinder, and on a high shelf one round tin with an intact paper seal. No people. No text, letters or labels anywhere."
+    },
+    {
+      "ruta": "assets/caso-01/vinetas/lampara-amarilla.webp",
+      "tipo": "vineta",
+      "ancla": false,
+      "proporcion": "4:3",
+      "ancho": 1080,
+      "alto": 810,
+      "maxKB": 120,
+      "semilla": 19521112,
+      "referencias": [],
+      "prompt": "Dramatic comic panel, first person view from an armchair at night: a library table lamp seen through blurred, sickly yellow vision, with several concentric yellow halos around the bulb, edges of the room doubled and swimming. No people. No text."
+    },
+    {
+      "ruta": "assets/caso-01/vinetas/unas-franjas.webp",
+      "tipo": "vineta",
+      "ancla": false,
+      "proporcion": "4:3",
+      "ancho": 1080,
+      "alto": 810,
+      "maxKB": 120,
+      "semilla": 19521113,
+      "referencias": [],
+      "prompt": "Extreme close-up comic panel of an elderly man's still hand resting on a Persian rug under a doctor's hand lamp: every fingernail shows one thin straight pale white band crossing it a few millimetres above the cuticle. Calm, clinical, no blood. No text."
+    },
+    {
+      "ruta": "assets/caso-01/vinetas/sombra-office.webp",
+      "tipo": "vineta",
+      "ancla": false,
+      "proporcion": "4:3",
+      "ancho": 1080,
+      "alto": 810,
+      "maxKB": 120,
+      "semilla": 19521114,
+      "referencias": [],
+      "prompt": "Comic panel in a dark pantry with a washbasin counter: a shadow figure bends over a small silver tray where a little round white wafer capsule lies open with a trace of white powder, lit by a single narrow lamp. The figure is a completely featureless solid black shadow silhouette: no face, no hair, no visible shape of head dress, no skirt or trousers, no shoulders or hips that suggest a man or a woman, wrapped in a shapeless dark mass that merges with the darkness; its hands are also plain dark shapes with no rings, nails or sleeves. It must be impossible to tell who it is or its sex. No text."
+    },
+    {
+      "ruta": "assets/caso-01/vinetas/sombra-tocador.webp",
+      "tipo": "vineta",
+      "ancla": false,
+      "proporcion": "4:3",
+      "ancho": 1080,
+      "alto": 810,
+      "maxKB": 120,
+      "semilla": 19521115,
+      "referencias": [],
+      "prompt": "Comic panel in a small dark washroom: a shadow figure washes a small silver tray under the running tap of a pedestal washbasin, water glinting, reflected only as darkness in the mirror. The figure is a completely featureless solid black shadow silhouette: no face, no hair, no visible shape of head dress, no skirt or trousers, no shoulders or hips that suggest a man or a woman, wrapped in a shapeless dark mass that merges with the darkness; its hands are also plain dark shapes with no rings, nails or sleeves. It must be impossible to tell who it is or its sex. No text."
     }
   ],
   "audio": [
-    {
-      "ruta": "assets/caso-01/audio/lluvia-noche.ogg",
-      "formato": "ogg",
-      "bucle": true,
-      "segundos": 30,
-      "prompt": "Seamless ambient loop of steady night rain on a tile roof and window glass in the mountains. No thunder, no voices, no melody."
-    },
     {
       "ruta": "assets/caso-01/audio/lluvia-noche.mp3",
       "formato": "mp3",
       "bucle": true,
       "segundos": 30,
-      "prompt": "Seamless ambient loop of steady night rain on a tile roof and window glass in the mountains. No thunder, no voices, no melody."
-    },
-    {
-      "ruta": "assets/caso-01/audio/tension-interrogatorio.ogg",
-      "formato": "ogg",
-      "bucle": true,
-      "segundos": 30,
-      "prompt": "Seamless ambient loop of quiet tension: low sustained strings and slow soft pulses, no recognisable melody, no drums."
-    },
-    {
-      "ruta": "assets/caso-01/audio/tension-interrogatorio.mp3",
-      "formato": "mp3",
-      "bucle": true,
-      "segundos": 30,
-      "prompt": "Seamless ambient loop of quiet tension: low sustained strings and slow soft pulses, no recognisable melody, no drums."
-    },
-    {
-      "ruta": "assets/caso-01/audio/piano.ogg",
-      "formato": "ogg",
-      "bucle": true,
-      "segundos": 30,
-      "prompt": "Seamless loop of slow solo piano in a minor key, melancholic and sparse, an original theme that quotes no existing piece."
+      "origen": "ffmpeg",
+      "prompt": "Lluvia nocturna sutil sobre tejado."
     },
     {
       "ruta": "assets/caso-01/audio/piano.mp3",
       "formato": "mp3",
       "bucle": true,
       "segundos": 30,
+      "origen": "lyria",
       "prompt": "Seamless loop of slow solo piano in a minor key, melancholic and sparse, an original theme that quotes no existing piece."
+    },
+    {
+      "ruta": "assets/caso-01/audio/pagina.mp3",
+      "formato": "mp3",
+      "bucle": false,
+      "segundos": 1,
+      "origen": "ffmpeg",
+      "prompt": "Paso de página seco."
+    },
+    {
+      "ruta": "assets/caso-01/audio/pista.mp3",
+      "formato": "mp3",
+      "bucle": false,
+      "segundos": 1,
+      "origen": "ffmpeg",
+      "prompt": "Trazo de tinta y campana tenue al anotar una pista."
+    },
+    {
+      "ruta": "assets/caso-01/audio/impacto.mp3",
+      "formato": "mp3",
+      "bucle": false,
+      "segundos": 1,
+      "origen": "ffmpeg",
+      "prompt": "Golpe seco grave al romper una mentira."
     }
   ],
   "icono": {

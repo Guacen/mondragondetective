@@ -8,6 +8,7 @@
 //       node scripts/generate-assets.mjs --reconvertir      (recorta y reconvierte; no usa la API)
 //       node scripts/generate-assets.mjs --solo-listar      (no usa la API)
 //       node scripts/generate-assets.mjs --icono            (imagen maestra del ícono)
+//       node scripts/generate-assets.mjs --piano            (bucle de piano con Lyria)
 //       node scripts/generate-assets.mjs --borrador=<nombre>  (a assets-originales/<caso>/revision/)
 import { readFileSync, mkdirSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -218,6 +219,26 @@ async function borrador(key, nombre) {
   console.log(`${nombre}: ${kb} KB en WebP`);
 }
 
+// Pide el piano a Lyria y lo deja como bucle mono de 28 s con empalme fundido.
+async function piano(key) {
+  const cfg = leerPrompts();
+  const item = cfg.audio.find((a) => a.origen === 'lyria');
+  const data = await conReintentos(() => call(key, `models/${cfg.modeloAudio}:generateContent`, {
+    contents: [{ parts: [{ text: `${item.prompt} Instrumental only: solo acoustic piano, no vocals, no other instruments.` }] }],
+  }));
+  const audio = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+  if (!audio) throw new Error(`sin audio (${data.candidates?.[0]?.finishReason ?? 'sin motivo'})`);
+  const crudo = join(tmpdir(), 'piano-lyria');
+  writeFileSync(crudo, Buffer.from(audio.data, 'base64'));
+  const destino = join(ROOT, cfg.salida, item.ruta);
+  mkdirSync(dirname(destino), { recursive: true });
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', crudo, '-filter_complex',
+    '[0]aresample=44100,asplit[x][y];[x]atrim=3:29,asetpts=PTS-STARTPTS[a];[y]atrim=0:3,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=3,loudnorm=I=-26:TP=-3',
+    '-ac', '1', '-ar', '44100', '-codec:a', 'libmp3lame', '-b:a', '96k', destino]);
+  console.log(`Piano: ${item.ruta} (${audio.mimeType})`);
+  listar(cfg.caso);
+}
+
 // Reaplica recorte y compresión a partir de los originales guardados.
 function reconvertir() {
   const cfg = leerPrompts();
@@ -244,6 +265,7 @@ try {
   else if (arg.startsWith('--probe=')) await probe(key, arg.slice('--probe='.length));
   else if (arg === '--icono') await generarIcono(key);
   else if (arg.startsWith('--borrador=')) await borrador(key, arg.slice('--borrador='.length));
+  else if (arg === '--piano') await piano(key);
   else if (arg === '--anclas') await generar(key, { filtro: (i) => i.ancla, forzar });
   else if (arg.startsWith('--solo=')) {
     const pedidas = arg.slice('--solo='.length).split(',');

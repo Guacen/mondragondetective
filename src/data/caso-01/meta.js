@@ -10,11 +10,6 @@ const retratos = (grupo) => ({
   quebrado: `${R}/retratos/${grupo}-quebrado.webp`,
 });
 
-const bucle = (nombre) => ({
-  ogg: `${R}/audio/${nombre}.ogg`,
-  mp3: `${R}/audio/${nombre}.mp3`,
-});
-
 export default {
   prefijos: {
     ESC: 'escena',
@@ -48,14 +43,28 @@ export default {
       rodrigo: retratos('rodrigo'),
       carmen: retratos('carmen'),
       marulanda: { neutro: `${R}/retratos/marulanda-neutro.webp` },
-      mondragon: retratos('mondragon'),
+      mondragon: { neutro: `${R}/retratos/mondragon-neutro.webp` },
+    },
+    escenas: {
+      biblioteca: `${R}/escenas/biblioteca.webp`,
+      plano: `${R}/escenas/plano.webp`,
     },
     fondos: {
-      1: `${R}/fondos/cap1-biblioteca.webp`,
       2: `${R}/fondos/cap2-sala-de-estar.webp`,
       3: `${R}/fondos/cap3-casa-de-noche.webp`,
       4: `${R}/fondos/cap4-biblioteca-amanecer.webp`,
       epilogo: `${R}/fondos/epilogo-dispensario.webp`,
+      salon: `${R}/fondos/salon-de-musica.webp`,
+      office: `${R}/fondos/office.webp`,
+      tocador: `${R}/fondos/tocador.webp`,
+      galeria: `${R}/fondos/galeria.webp`,
+      bodega: `${R}/fondos/bodega.webp`,
+    },
+    vinetas: {
+      lampara: `${R}/vinetas/lampara-amarilla.webp`,
+      unas: `${R}/vinetas/unas-franjas.webp`,
+      office: `${R}/vinetas/sombra-office.webp`,
+      tocador: `${R}/vinetas/sombra-tocador.webp`,
     },
     objetos: {
       P04: `${R}/objetos/P04-panuelo-bv.webp`,
@@ -67,15 +76,19 @@ export default {
     },
     audio: {
       bucles: {
-        lluvia: bucle('lluvia-noche'),
-        interrogatorio: bucle('tension-interrogatorio'),
-        piano: bucle('piano'),
+        lluvia: { mp3: `${R}/audio/lluvia-noche.mp3` },
+        piano: { mp3: `${R}/audio/piano.mp3` },
+      },
+      efectos: {
+        pagina: `${R}/audio/pagina.mp3`,
+        pista: `${R}/audio/pista.mp3`,
+        impacto: `${R}/audio/impacto.mp3`,
       },
       contextos: {
         capitulo: 'lluvia',
         grupoLugar: 'lluvia',
-        grupoPersonaje: 'interrogatorio',
-        acusacion: 'interrogatorio',
+        grupoPersonaje: 'lluvia',
+        acusacion: 'piano',
         final: 'piano',
       },
     },
