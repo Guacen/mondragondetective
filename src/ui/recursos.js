@@ -1,6 +1,6 @@
 // Retratos, fondos y objetos. Solo se pide un archivo que figure en la lista de disponibles;
 // si no, sale directamente el marcador noir, con la misma proporción y sin peticiones.
-import { h } from './dom.js';
+import { boton, h } from './dom.js';
 import { UI } from './texto.js';
 
 const ESTADO_POR_CONFIANZA = { abierto: 'neutro', cauto: 'reservado', cerrado: 'alterado' };
@@ -23,6 +23,8 @@ const BUSTO = '<svg viewBox="0 0 60 80" preserveAspectRatio="xMidYMax meet" aria
 export function crearRecursos(caso) {
   const base = import.meta.env.BASE_URL;
   const { retratos, fondos, objetos } = caso.meta.recursos;
+  const { inspector } = caso.meta;
+  const disponible = (ruta) => Boolean(ruta) && caso.indice.disponibles.has(ruta);
 
   function marco(tipo, ruta, alt, marcador) {
     const el = h('div', { class: `recurso recurso--${tipo}` });
@@ -47,10 +49,14 @@ export function crearRecursos(caso) {
 
   return {
     retrato(grupoId, estado) {
-      const nombre = caso.personas.find((p) => p.id === grupoId)?.nombre
+      const nombre = (grupoId === inspector?.id ? inspector.nombre : null)
+        ?? caso.personas.find((p) => p.id === grupoId)?.nombre
         ?? caso.indice.grupos.get(grupoId)?.titulo ?? '';
+      const rutas = retratos[grupoId] ?? {};
+      // Mientras no exista el gesto pedido, se muestra el neutro antes que una silueta.
+      const ruta = disponible(rutas[estado]) ? rutas[estado] : rutas.neutro;
       const alt = `${UI.retratoDe} ${nombre}, ${estado}`;
-      const el = marco('retrato', retratos[grupoId]?.[estado], alt,
+      const el = marco('retrato', ruta, alt,
         marcador(alt, BUSTO, `${nombre} · ${estado}`));
       el.dataset.estado = estado;
       return el;
@@ -70,7 +76,16 @@ export function crearRecursos(caso) {
 
     objeto(pistaId) {
       const nombre = caso.indice.pistas.get(pistaId)?.nombre ?? '';
-      return marco('objeto', objetos[pistaId], nombre, marcador(nombre, null, nombre));
+      const lamina = marco('objeto', objetos[pistaId], nombre, marcador(nombre, null, nombre));
+      if (!disponible(objetos[pistaId])) return lamina;
+      return boton('ver-objeto', lamina, {
+        class: 'ver-objeto', 'data-id': pistaId, 'aria-label': `${UI.ampliar}: ${nombre}`,
+      });
+    },
+
+    // Ruta pública de la lámina, o null si aún no existe.
+    urlObjeto(pistaId) {
+      return disponible(objetos[pistaId]) ? `${base}${objetos[pistaId]}` : null;
     },
   };
 }

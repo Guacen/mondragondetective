@@ -93,6 +93,29 @@ export function pintarConfirmar() {
   );
 }
 
+// Lámina a pantalla completa; un toque sobre ella la amplía y permite recorrerla.
+export function pintarVisor(ctx, pistaId) {
+  const pista = ctx.caso.indice.pistas.get(pistaId);
+  porId('dlg-visor').replaceChildren(
+    cabeza('titulo-visor', pista.nombre),
+    h('div', { class: 'visor-lienzo' },
+      boton('alternar-zoom', h('img', { src: ctx.recursos.urlObjeto(pistaId), alt: pista.nombre }), {
+        class: 'visor-imagen', 'aria-pressed': 'false', 'aria-label': UI.acercar,
+      })),
+    rico('p', pista.descripcion, { class: 'visor-pie' }),
+  );
+}
+
+export function pintarSalida() {
+  porId('dlg-confirmar').replaceChildren(
+    h('h2', { id: 'titulo-confirmar' }, UI.volverColeccion),
+    h('p', {}, UI.confirmarSalida),
+    h('div', { class: 'acciones' },
+      boton('cerrar-dialogo', UI.cancelar, { class: 'boton boton--papel', autofocus: true }),
+      boton('salir-portada', UI.volverColeccion, { class: 'boton boton--principal' })),
+  );
+}
+
 // El control de volumen se crea una vez; luego solo se actualiza el estado.
 export function pintarSonido(ctx) {
   const { silencio, volumen } = ctx.audio.estado;

@@ -589,7 +589,7 @@ Orden: P1 → P2 → P3 → P4 → P5 (programador). U1 y U2 pueden empezar en p
 **U8. `ASSETS_MANIFEST.md`** (raíz)
 - Cuatro tablas (retratos, fondos, objetos, audio) con estas columnas: ruta exacta de C4 (copiada de `meta.recursos`), formato y tamaño o duración, descripción, y tema de origen. El hilo principal usará estas descripciones como base de los prompts.
 - Las descripciones salen **solo** de los docs y de la época: Caldas, 1952, estética noir, luz de lámpara y lluvia. No se añaden rasgos ni hechos que no estén escritos.
-  - Retratos: la edad y la ficha de «Personas» y lo que el guion muestra de cada uno (Isabel con lentes, CF-ISA-6; Clodomiro de pie y aparte; Carmen al piano; Marulanda callado, legista, con su lámpara en ESC-01).
+  - Retratos: la edad y la ficha de «Personas» y lo que el guion muestra de cada uno (Isabel con su broche, sin gafas, CF-ISA-6; Clodomiro de pie y aparte; Carmen al piano; Marulanda callado, legista, con su lámpara en ESC-01).
   - Expresiones: neutro (rostro en reposo, mirada al frente), reservado (boca cerrada, mirada de lado), alterado (ceño y mandíbula tensos), quebrado (mirada baja, hombros caídos).
   - Fondos: el texto de la apertura de cada capítulo y del epílogo.
   - Objetos: la descripción literal de la pista y de su tema (P09 la libreta del teléfono con las tres llamadas de CLO-06; P04 «de lino, doblado a medias, con las iniciales B. V.»; P05 el sobre «Salcedo, abogados» con «Notaría, jueves 18»; P06 la hoja del miércoles 17; P19 el programa con anotaciones a lápiz y la Polonesa tachada; P17 la carta con membrete de Bogotá). Ningún objeto muestra un texto legible distinto del que dice el guion.

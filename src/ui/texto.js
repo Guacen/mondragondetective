@@ -3,6 +3,10 @@
 // todo lo narrativo sale de los datos.
 
 export const UI = {
+  ampliar: 'Ampliar',
+  acercar: 'Acercar o alejar la imagen',
+  confirmarSalida: '¿Salir a la portada? La partida queda guardada.',
+  salirOtraVez: 'Pulse Atrás otra vez para salir',
   continuar: 'Continuar',
   empezarDeNuevo: 'Empezar de nuevo',
   confirmarReinicio: '¿Seguro? Se borrará esta partida.',

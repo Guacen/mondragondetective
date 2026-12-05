@@ -80,10 +80,14 @@ function camposDelPaso(ctx, estado, paso) {
   }
 }
 
+const inspector = (ctx, clase = '') => h('div', { class: `inspector ${clase}`.trim() },
+  ctx.recursos.retrato(ctx.caso.meta.inspector.id, 'neutro'));
+
 function pintarFracaso(ctx) {
   const { fracaso } = ctx.caso.desenlace;
   const [volverNotas, reintentar] = fracaso.botones;
   return [
+    inspector(ctx),
     h('div', { class: 'hoja' }, fracaso.parrafos.map((p) => rico('p', p))),
     h('h2', { class: 'veredicto', id: 'titulo-fracaso', tabindex: '-1' }, fracaso.titulo),
     h('div', { class: 'acciones' },
@@ -105,6 +109,7 @@ export function pintarAcusacion(ctx, estado) {
   const capitulo = caso.capitulos.find((c) => c.abreAcusacion);
   const partes = [
     boton('volver-notas', caso.desenlace.fracaso.botones[0], { class: 'boton boton--tenue' }),
+    inspector(ctx),
     h('header', { class: 'encabezado' },
       h('p', { class: 'etiqueta' }, capitulo.etiqueta),
       h('h2', { id: 'titulo-acusacion', tabindex: '-1' }, capitulo.titulo)),
@@ -126,6 +131,7 @@ export function pintarAcusacion(ctx, estado) {
       paso.instruccion ? rico('p', paso.instruccion, { class: 'instruccion' }) : null,
       camposDelPaso(ctx, estado, paso),
       h('div', { class: 'objecion', id: 'objecion', role: 'status', tabindex: '-1' },
+        ui.objecion ? inspector(ctx, 'inspector--mini') : null,
         ui.objecion ? rico('p', ui.objecion) : null,
         ui.incompleto ? h('p', {}, UI.incompleto) : null,
         h('p', { class: 'contador' }, `${UI.errores}: ${vista.errores} / ${vista.maxErrores}`)),
@@ -143,6 +149,7 @@ export function pintarFinal(ctx, estado) {
   porId('vista-final').replaceChildren(
     h('h2', { class: 'solo-lector', id: 'titulo-final', tabindex: '-1' },
       caso.capitulos.at(-1).titulo),
+    inspector(ctx),
     h('div', { class: 'hoja' }, exito.map((p) => rico('p', p))),
     recursos.fondo('epilogo'),
     h('h2', { class: 'veredicto' }, epilogo.titulo),

@@ -94,3 +94,10 @@ fieldset { border: 0; min-width: 0; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Tacto de app nativa: sin destello azul ni selección accidental; las notas sí se seleccionan. */
+* { -webkit-tap-highlight-color: transparent; }
+button, a, label, summary, nav, [data-accion] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+textarea, input { -webkit-user-select: text; user-select: text; }
+button, a, [data-accion] { transition: transform 0.08s ease, filter 0.08s ease; }
+button:active:not(:disabled), a:active { transform: scale(0.98); filter: brightness(1.18); }

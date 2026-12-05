@@ -38,6 +38,7 @@ export default {
     marulanda: { nombre: 'Doctor Marulanda', genero: 'm' },
     augusto: { nombre: 'Augusto Villanueva Leal', genero: 'm', victima: true },
   },
+  inspector: { id: 'mondragon', nombre: 'Inspector Mondragón' },
   recursos: {
     retratos: {
       clodomiro: retratos('clodomiro'),

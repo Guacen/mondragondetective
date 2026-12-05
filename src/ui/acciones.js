@@ -4,7 +4,7 @@ import { esAncho, porId } from './dom.js';
 import { respuestaDe } from './vistas/acusacion.js';
 import {
   PIEZAS_POR_PRUEBA, abrirDialogo, cerrarDialogo, pintarAyudas, pintarConfirmar, pintarPrueba,
-  pintarSonido,
+  pintarSonido, pintarSalida, pintarVisor,
 } from './vistas/dialogos.js';
 import {
   PESTANAS, descartarNotas, mostrarPestana, pintarPlano, programarNotas, vaciarNotas,
@@ -104,6 +104,17 @@ const MANEJADORES = {
     ctx.ui.sala = id;
     pintarPlano(ctx, ctx.partida.estado);
     document.querySelector(`.sala[data-id="${id}"]`)?.focus({ preventScroll: true });
+  },
+  'ver-objeto': (ctx, el) => {
+    pintarVisor(ctx, el.dataset.id);
+    abrirDialogo(ctx, 'dlg-visor', el);
+  },
+  'alternar-zoom': (ctx, el) => {
+    el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
+  },
+  'salir-portada': (ctx) => {
+    vaciarNotas(ctx);
+    location.href = '../index.html';
   },
   'abrir-sonido': (ctx, el) => {
     pintarSonido(ctx);
