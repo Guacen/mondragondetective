@@ -5,7 +5,10 @@ export {
   tiene, cumple, confianzaDe, gruposVisibles, temasDe, verTema, confrontar, relacionar,
   puedeAvanzar, avanzarCapitulo, ayudasDe, ayudasRestantes, pagarAyuda, escribirNotas,
   notaPlanoVisible, pistasObtenidas, declaracionesObtenidas, deduccionesObtenidas,
+  preguntasDe, indicadoresDe, vistaEscena,
 } from './reglas.js';
+export { vistaReloj } from './reloj.js';
+export { MAX_TARJETA, partirEnTarjetas, tarjetasDeBloque } from './tarjetas.js';
 export { vistaAcusacion, responderPaso, reintentarReconstruccion, barajar } from './acusacion.js';
 export {
   VERSION_GUARDADO, claveGuardado, cargarPartida, guardarPartida, borrarPartida,

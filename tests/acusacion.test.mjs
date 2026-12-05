@@ -8,11 +8,11 @@ import datos from '../src/data/caso-01/index.js';
 
 const caso = prepararCaso(datos);
 const GANADORAS = [
-  { opcion: 'C', piezas: ['P01', 'P02', 'P10'] },
-  { opcion: 'C', piezas: ['P08', 'P13', 'P14', 'P16'] },
+  { opcion: 'C', piezas: ['P01', 'X7'] },
+  { opcion: 'C', piezas: ['X6', 'X9', 'P14'] },
   { declaracion: 'D08', pista: 'P13' },
-  { opcion: 'D', piezas: ['P01', 'P12', 'P17'] },
-  { subrespuestas: ['B', 'A', 'B'], piezas: ['P08', 'P11', 'P15', 'P18', 'P20'] },
+  { opcion: 'D', piezas: ['P01', 'X8'] },
+  { subrespuestas: ['B', 'A', 'B'], piezas: ['X3', 'X5', 'X6'] },
   { opcion: 'isabel' },
 ];
 
@@ -33,17 +33,35 @@ test('antes del capítulo IV no hay acusación', () => {
   assert.equal(tipo(estado, GANADORAS[0]), 'invalida');
 });
 
-test('las pruebas exigidas admiten hasta dos sobrantes', () => {
+test('las pruebas van en ranuras exactas, sin sobrantes', () => {
   const estado = investigado();
-  const con = (...extra) => ({ opcion: 'C', piezas: ['P01', 'P02', 'P10', ...extra] });
-  assert.equal(tipo(estado, con()), 'aceptado');
-  assert.equal(tipo(estado, con('P03', 'P04')), 'aceptado');
-  assert.equal(tipo(estado, con('P03', 'P04', 'P05')), 'rechazado');
-  assert.equal(tipo(estado, { opcion: 'C', piezas: ['P01', 'P02'] }), 'rechazado');
+  const con = (...piezas) => ({ opcion: 'C', piezas });
+  assert.equal(tipo(estado, con('P01', 'X7')), 'aceptado');
+  assert.equal(tipo(estado, con('X7', 'P01')), 'aceptado');
+  for (const piezas of [['P01'], ['P01', 'X7', 'P02'], ['P01', 'X7', 'D01'], ['P01', 'P01'], ['P01', 'X1']]) {
+    assert.equal(tipo(estado, con(...piezas)), 'rechazado', piezas.join());
+  }
+});
+
+test('una deducción sin lograr no sirve como prueba', () => {
+  const estado = investigado();
+  estado.deducciones = estado.deducciones.filter((id) => id !== 'X7');
+  assert.equal(tipo(estado, GANADORAS[0]), 'rechazado');
+});
+
+test('cada paso dice cuántas ranuras tiene, sin decir cuáles', () => {
+  const ranuras = [1, 2, 3, 4, 5, 6].map((n) => vistaAcusacion(enPaso(n), caso).paso.ranuras ?? null);
+  assert.deepStrictEqual(ranuras, [2, 3, null, 2, 3, null]);
+});
+
+test('P01 se exige en los pasos 1 y 4, y P14 en el 2', () => {
+  const [uno, dos, , cuatro] = datos.acusacion.pasos;
+  assert.ok(uno.exige.includes('P01') && cuatro.exige.includes('P01'));
+  assert.ok(dos.exige.includes('P14'));
 });
 
 test('opción equivocada con las pruebas correctas', () => {
-  const salida = responderPaso(investigado(), caso, { opcion: 'A', piezas: ['P01', 'P02', 'P10'] });
+  const salida = responderPaso(investigado(), caso, { opcion: 'A', piezas: ['P01', 'X7'] });
   assert.equal(salida.resultado.tipo, 'rechazado');
   assert.equal(salida.resultado.objecion, datos.acusacion.pasos[0].objecion);
   assert.equal(salida.estado.acusacion.errores, 1);

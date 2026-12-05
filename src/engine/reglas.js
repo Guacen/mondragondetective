@@ -1,6 +1,6 @@
 // Reglas de la investigación. Funciones puras: las acciones devuelven { estado, resultado }
 // con un estado nuevo y no mutan la entrada.
-import { NIVELES_CONFIANZA } from './estado.js';
+import { NIVELES_AYUDA, NIVELES_CONFIANZA } from './estado.js';
 
 const sinNovedades = () => ({ pistas: [], declaraciones: [] });
 const mismoConjunto = (a, b) =>
@@ -75,7 +75,26 @@ export function gruposVisibles(estado, caso) {
       tipo: g.tipo,
       confianza: confianzaDe(estado, g.id),
       puedeConfrontar: puedeConfrontar(estado, caso, g),
+      ...indicadoresDe(estado, caso, g.id),
     }));
+}
+
+// Dos avisos sin cifras: hay algo sin preguntar, o ya se tienen las dos piezas de un careo.
+export function indicadoresDe(estado, caso, grupoId) {
+  return {
+    novedad: temasDe(estado, caso, grupoId).some((t) => !t.visto),
+    careo: (caso.indice.cfPorGrupo.get(grupoId) ?? []).some((t) => t.modo === 'prueba'
+      && t.cap <= estado.capitulo && !estado.vistos.includes(t.id) && cumple(estado, caso, t.pide)),
+  };
+}
+
+// Zonas tocables de la escena: solo las que ya se pueden examinar.
+export function vistaEscena(estado, caso) {
+  const { grupo, zonas } = caso.escena;
+  const temas = new Map(temasDe(estado, caso, grupo).map((t) => [t.id, t]));
+  return zonas
+    .filter((z) => temas.has(z.tema))
+    .map(({ tema, x, y, w, h }) => ({ ...temas.get(tema), x, y, w, h }));
 }
 
 // Cerrado, el personaje rehúsa solo la conversación que no anota nada y que nada exige.
@@ -171,25 +190,58 @@ export function confrontar(estado, caso, grupoId, piezas) {
   };
 }
 
-export function relacionar(estado, caso, piezas) {
-  const nuevo = structuredClone(estado);
-  const validas = Array.isArray(piezas) && piezas.length > 0
-    && new Set(piezas).size === piezas.length
-    && piezas.every((id) => esPiezaObtenida(nuevo, caso, id));
-  if (!validas) return { estado: nuevo, resultado: { tipo: 'invalida' } };
+// Una pregunta aparece en la libreta cuando se tiene su primera pieza.
+const preguntaVisible = (estado, caso, deduccion) => estado.deducciones.includes(deduccion.id)
+  || deduccion.piezas.some((id) => tiene(estado, caso, id));
 
-  const deduccion = caso.deducciones.find((d) => mismoConjunto(d.piezas, piezas));
-  if (!deduccion) {
-    return { estado: nuevo, resultado: { tipo: 'no-casan', texto: caso.deduccionFallida } };
+// Se prueba una pregunta llenando todas sus ranuras. Se dice cuántas encajan, nunca cuáles.
+export function relacionar(estado, caso, preguntaId, piezas) {
+  const nuevo = structuredClone(estado);
+  const salida = (resultado) => ({ estado: nuevo, resultado });
+  const deduccion = caso.indice.deducciones.get(preguntaId);
+  if (!deduccion || !preguntaVisible(nuevo, caso, deduccion)) return salida({ tipo: 'invalida' });
+
+  const { id, conclusion } = deduccion;
+  if (nuevo.deducciones.includes(id)) return salida({ tipo: 'repetida', id, conclusion });
+
+  const de = deduccion.piezas.length;
+  const validas = Array.isArray(piezas) && piezas.length === de && new Set(piezas).size === de
+    && piezas.every((p) => ['pista', 'declaracion'].includes(caso.tipoDe(p)) && tiene(nuevo, caso, p));
+  if (!validas) return salida({ tipo: 'invalida', id });
+
+  const encajan = piezas.filter((p) => deduccion.piezas.includes(p)).length;
+  if (encajan < de) {
+    return salida({ tipo: 'no-casan', id, encajan, de, texto: caso.deduccionFallida });
   }
-  const repetida = nuevo.deducciones.includes(deduccion.id);
-  if (!repetida) nuevo.deducciones.push(deduccion.id);
-  return {
-    estado: nuevo,
-    resultado: {
-      tipo: repetida ? 'repetida' : 'deduccion', id: deduccion.id, conclusion: deduccion.conclusion,
-    },
-  };
+  nuevo.deducciones.push(id);
+  return salida({ tipo: 'deduccion', id, conclusion });
+}
+
+// Las preguntas visibles. Sin resolver no llevan piezas ni conclusión; las ayudas, solo si se pagaron.
+export function preguntasDe(estado, caso) {
+  return caso.deducciones
+    .filter((d) => preguntaVisible(estado, caso, d))
+    .map((d) => {
+      const resuelta = estado.deducciones.includes(d.id);
+      const ayuda = (nivel) => {
+        const pagada = estado.ayudas.includes(`${d.id}:${nivel}`);
+        return {
+          pagada,
+          disponible: !pagada && !resuelta
+            && (nivel === 'suave' || estado.ayudas.includes(`${d.id}:suave`)),
+          texto: pagada ? d.ayudas[nivel] : null,
+        };
+      };
+      return {
+        id: d.id,
+        pregunta: d.pregunta,
+        ranuras: d.piezas.length,
+        resuelta,
+        piezas: resuelta ? [...d.piezas] : null,
+        conclusion: resuelta ? d.conclusion : null,
+        ayudas: { suave: ayuda('suave'), directa: ayuda('directa') },
+      };
+    });
 }
 
 const capituloSiguiente = (estado, caso) => caso.capitulos.find((c) => c.n === estado.capitulo + 1);
@@ -216,34 +268,30 @@ export function avanzarCapitulo(estado, caso) {
   };
 }
 
-// Solo las ayudas de los capítulos ya alcanzados.
-export function ayudasDe(estado, caso) {
-  return caso.ayudas
-    .filter((a) => a.capitulo <= estado.capitulo)
-    .map((a) => {
-      const pagada = estado.ayudas.includes(a.id);
-      return { id: a.id, capitulo: a.capitulo, pagada, texto: pagada ? a.texto : null };
-    });
-}
-
-export function ayudasRestantes(estado, caso) {
-  return Math.max(0, caso.maxAyudas - estado.ayudas.length);
-}
-
-export function pagarAyuda(estado, caso, id) {
+// Ayuda de una pregunta abierta, 'suave' o 'directa'. Sin límite; cada una se paga una vez.
+export function pagarAyuda(estado, caso, preguntaId, nivel) {
   const nuevo = structuredClone(estado);
-  const ayuda = caso.ayudas.find((a) => a.id === id);
+  const deduccion = caso.indice.deducciones.get(preguntaId);
   const salida = (tipo, texto) => ({
     estado: nuevo,
     resultado: texto === undefined ? { tipo } : { tipo, texto },
   });
 
-  if (!ayuda || ayuda.capitulo > nuevo.capitulo) return salida('no-disponible');
-  if (nuevo.ayudas.includes(id)) return salida('ya-pagada', ayuda.texto);
-  if (ayudasRestantes(nuevo, caso) === 0) return salida('agotadas');
-  nuevo.ayudas.push(id);
-  return salida('pagada', ayuda.texto);
+  if (!deduccion || !NIVELES_AYUDA.includes(nivel) || !preguntaVisible(nuevo, caso, deduccion)) {
+    return salida('no-disponible');
+  }
+  const clave = `${preguntaId}:${nivel}`;
+  if (nuevo.ayudas.includes(clave)) return salida('ya-pagada', deduccion.ayudas[nivel]);
+  if (nuevo.deducciones.includes(preguntaId)) return salida('no-disponible');
+  if (nivel === 'directa' && !nuevo.ayudas.includes(`${preguntaId}:suave`)) return salida('falta-suave');
+  nuevo.ayudas.push(clave);
+  return salida('pagada', deduccion.ayudas[nivel]);
 }
+
+// Transitorio hasta la parte B: la interfaz actual aún importa las ayudas por capítulo,
+// que ya no existen. Se retiran junto con su diálogo.
+export const ayudasDe = () => [];
+export const ayudasRestantes = () => 0;
 
 export function escribirNotas(estado, texto) {
   const nuevo = structuredClone(estado);

@@ -1,7 +1,8 @@
 // Estado de una partida: crear y normalizar (lo que se restaura del almacén).
 
 export const NIVELES_CONFIANZA = ['cerrado', 'cauto', 'abierto'];
-export const VERSION_ESTADO = 1;
+export const NIVELES_AYUDA = ['suave', 'directa'];
+export const VERSION_ESTADO = 2;
 
 const ESTADOS_ACUSACION = ['en-curso', 'no-probado', 'resuelto'];
 
@@ -76,7 +77,11 @@ export function normalizarEstado(caso, crudo) {
     const valor = crudo.confianza?.[id];
     if (NIVELES_CONFIANZA.includes(valor)) confianza[id] = valor;
   }
-  const idsAyudas = new Set(caso.ayudas.map((a) => a.id));
+  // Claves «X1:suave». Una directa sin su suave no puede existir.
+  const idsAyudas = new Set(
+    caso.deducciones.flatMap((d) => NIVELES_AYUDA.map((nivel) => `${d.id}:${nivel}`)),
+  );
+  const pagadas = conocidos(crudo.ayudas, idsAyudas);
 
   return {
     version: VERSION_ESTADO,
@@ -87,7 +92,8 @@ export function normalizarEstado(caso, crudo) {
     declaraciones: conocidos(crudo.declaraciones, indice.declaraciones),
     deducciones: conocidos(crudo.deducciones, indice.deducciones),
     confianza,
-    ayudas: conocidos(crudo.ayudas, idsAyudas).slice(0, caso.maxAyudas),
+    ayudas: pagadas.filter((clave) => !clave.endsWith(':directa')
+      || pagadas.includes(clave.replace(':directa', ':suave'))),
     notas: typeof crudo.notas === 'string' ? crudo.notas : '',
     acusacion: normalizarAcusacion(caso, crudo.acusacion, base.acusacion),
     erroresTotales: entero(crudo.erroresTotales, 0, Number.MAX_SAFE_INTEGER, 0),

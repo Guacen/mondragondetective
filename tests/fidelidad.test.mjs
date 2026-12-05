@@ -34,7 +34,7 @@ function textos(valor, ruta = [], salida = []) {
 const ORIGEN_DE = {
   capitulos: 'md02', grupos: 'md02', temas: 'md02', desenlace: 'md02',
   pistas: 'md03', declaraciones: 'md03', deducciones: 'md03', deduccionFallida: 'md03',
-  acusacion: 'md03', ayudas: 'md03', textos: 'md03',
+  acusacion: 'md03', textos: 'md03',
   personas: 'md01', acustica: 'md01',
 };
 
@@ -55,7 +55,7 @@ test('una línea de reglas nueva hace saltar la cobertura', () => {
 
 test('todo texto es subcadena literal de su .md', () => {
   for (const [clave, valor] of Object.entries(guion)) {
-    if (ESTRUCTURALES.has(clave) || clave === 'maxAyudas') continue;
+    if (ESTRUCTURALES.has(clave)) continue;
     assert.ok(ORIGEN_DE[clave], `Sección sin documento de origen: ${clave}`);
     for (const { ruta, texto } of textos(valor, [clave])) {
       assert.ok(fuentes[ORIGEN_DE[clave]].includes(texto), `${ruta} no está en el .md: ${texto}`);
@@ -86,7 +86,7 @@ test('conteos del caso', () => {
   assert.equal(datos.temas.filter((t) => t.tipo === 'confrontacion').length, 15);
   assert.equal(datos.temas.filter((t) => t.modo === 'prueba').length, 14);
   assert.equal(datos.temas.filter((t) => t.modo === 'pregunta').length, 1);
-  assert.equal(datos.ayudas.length, 8);
+  assert.equal(datos.deducciones.filter((d) => d.pregunta && d.ayudas.suave && d.ayudas.directa).length, 9);
   assert.equal(datos.acusacion.pasos.length, 6);
 });
 

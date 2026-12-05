@@ -43,7 +43,9 @@ export function registrarResolucion(almacen, { casoId, puntaje, precision }) {
 
 export function calcularResultado(estado, caso) {
   const pasos = caso.acusacion.pasos.length;
-  const puntaje = 100 - 10 * estado.ayudas.length - 5 * estado.erroresTotales;
+  const directas = estado.ayudas.filter((clave) => clave.endsWith(':directa')).length;
+  const suaves = estado.ayudas.length - directas;
+  const puntaje = 100 - 3 * suaves - 7 * directas - 5 * estado.erroresTotales;
   return {
     puntaje: Math.max(0, Math.min(100, puntaje)),
     precision: Math.round((100 * pasos) / (pasos + estado.erroresTotales)),

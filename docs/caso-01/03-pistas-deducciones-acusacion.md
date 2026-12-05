@@ -56,19 +56,19 @@ Se anotan aparte. Son las que se pueden confrontar.
 
 ## Las 9 deducciones
 
-El jugador elige las piezas en su libreta. Si el conjunto es exacto, aparece la conclusión.
+Cada pregunta aparece en la libreta cuando el jugador tiene su primera pieza. Tiene tantas ranuras como piezas. Al probar responde cuántas encajan, sin señalar cuáles. Con todas, aparece la conclusión.
 
-| ID | Piezas | Conclusión que escribe Mondragón |
-|---|---|---|
-| X1 | P03, P07, P10 | «El frío engañó al termómetro. Murió después de las diez. A esa hora la doctora estaba sentada frente al piano.» |
-| X2 | P04, P08 | «El pañuelo llegó a la butaca cuando el sello ya estaba tomado.» |
-| X3 | P18, P19, P20, P21 | «La muchacha no estuvo en el tocador. Estuvo donde el piano se oye entero.» |
-| X4 | P22, D15 | «Las hojas las pasaba ella. Ese ruido no prueba que él respirara.» |
-| X5 | D13, P15 | «Lo que vino de Aguadas sigue dentro de su lata.» |
-| X6 | P11, P16 | «Los domingos nunca cambiaron. Cambió quién llenaba los sellos.» |
-| X7 | P02, P08, P10 | «Empezó a sentirse mal después del sello. Lo que lo mató viajaba en él.» |
-| X8 | P01, P05, P12, P17 | «El mal comenzó antes de que la familia supiera del testamento. El legado ya no existía. Quedaba una fecha: el dieciocho.» |
-| X9 | P06, P09, P13, P14 | «Mañana iban a mirarle las uñas. Alguien lo supo a las ocho menos ocho y tuvo que limpiar después.» |
+| ID | Pregunta | Piezas | Conclusión que escribe Mondragón |
+|---|---|---|---|
+| X1 | «¿A qué hora murió don Augusto?» | P03, P07, P10 | «El frío engañó al termómetro. Murió después de las diez. A esa hora la doctora estaba sentada frente al piano.» |
+| X2 | «¿Cuándo llegó el pañuelo a la butaca?» | P04, P08 | «El pañuelo llegó a la butaca cuando el sello ya estaba tomado.» |
+| X3 | «¿Dónde estaba Beatriz durante el Nocturno?» | P18, P20, P21 | «La muchacha no estuvo en el tocador. Estuvo donde el piano se oye entero.» |
+| X4 | «¿Prueban los papeles que él seguía vivo?» | P22, D15 | «Las hojas las pasaba ella. Ese ruido no prueba que él respirara.» |
+| X5 | «¿Se usó el veneno traído de Aguadas?» | D13, P15 | «Lo que vino de Aguadas sigue dentro de su lata.» |
+| X6 | «¿Por qué don Augusto mejoró una semana?» | P11, P16 | «Los domingos nunca cambiaron. Cambió quién llenaba los sellos.» |
+| X7 | «¿Cuándo empezó a sentirse mal esa noche?» | P02, P08, P10 | «Empezó a sentirse mal después del sello. Lo que lo mató viajaba en él.» |
+| X8 | «¿Qué había en juego el dieciocho?» | P05, P12, P17 | «El legado ya no existía. Quedaba una carta y una fecha: el dieciocho.» |
+| X9 | «¿Por qué tenía que ser esa noche?» | P06, P09, P13 | «Mañana iban a mirarle las uñas. Alguien lo supo a las ocho menos ocho.» |
 
 Piezas que no casan: «Estas cosas son ciertas, pero todavía no se hablan entre sí.»
 
@@ -76,7 +76,7 @@ X1 parece absolver a Isabel. El juego no lo corrige ni lo subraya.
 
 ## La acusación
 
-Seis pasos que se defienden uno por uno, del 1 al 6. Un paso acertado queda fijado y Mondragón plantea el siguiente; los posteriores no se ven hasta llegar a ellos. En cada uno se elige una afirmación y se adjuntan pistas. Las opciones se muestran en orden aleatorio. Basta con que las adjuntas incluyan las exigidas, sin más de dos sobrantes.
+Seis pasos que se defienden uno por uno, del 1 al 6. Un paso acertado queda fijado y Mondragón plantea el siguiente; los posteriores no se ven hasta llegar a ellos. En cada uno se elige una afirmación y se adjuntan pistas obtenidas y deducciones logradas. Las opciones se muestran en orden aleatorio. Las pruebas van en ranuras exactas: las exigidas, sin sobrantes.
 
 ### 1. Reconstruya cómo murió
 - A. Un veneno rápido en la bebida de la noche, que él mismo se sirvió sin sospechar de nadie.
@@ -84,7 +84,7 @@ Seis pasos que se defienden uno por uno, del 1 al 6. Un paso acertado queda fija
 - C. **Un exceso de remedio para el corazón, sobre un cuerpo gastado por semanas de veneno.**
 - D. Un sobresalto con golpe de frío, cuando alguien entró de repente desde la galería.
 
-Exige: P01, P02, P10.
+Exige: P01, X7.
 Objeción: «Eso no explica todo lo que vi en la biblioteca.»
 
 ### 2. ¿Qué necesitó hacer el responsable, y cuándo?
@@ -93,7 +93,7 @@ Objeción: «Eso no explica todo lo que vi en la biblioteca.»
 - C. **Cambiar lo que iba a tomar antes de que se lo sirvieran y borrar después el rastro.**
 - D. Obligarlo a tomar algo durante una discusión sobre sus papeles y callar luego.
 
-Exige: P08, P13, P14, P16.
+Exige: X6, X9, P14.
 Objeción: «Me describe una presencia. ¿La demuestra o la supone?»
 
 ### 3. ¿Qué declaración de esta noche es falsa y qué la desmiente?
@@ -109,7 +109,7 @@ Para cualquier otra pareja: «Una cosa no contradice a la otra.»
 - C. Que salieran a la luz unas cuentas, desde que se redactó el borrador.
 - D. **Perder el nombre, el oficio y la libertad, desde finales de julio.**
 
-Exige: P01, P12, P17.
+Exige: P01, X8.
 Objeción: «Sus fechas no casan.»
 
 ### 5. ¿Qué explica lo que parecía señalar a otra persona?
@@ -130,7 +130,7 @@ Tres respuestas.
 - B. **Quien entregaba el sello no lo había preparado.**
 - C. Los domingos no tomaba sellos.
 
-Exige: P08, P11, P15, P18, P20.
+Exige: X3, X5, X6.
 Objeción: «Mientras eso siga en pie, un juez dudará.»
 
 ### 6. Nombre
@@ -146,18 +146,19 @@ Objeción: «Sus propias pruebas contradicen ese nombre. Revise quién reúne el
 
 ## Ayudas
 
-Tres por partida. Cada una se paga una sola vez y queda visible.
+Dos niveles por pregunta abierta, sin límite de cantidad. La directa exige haber visto la suave. Cada una se paga una sola vez y queda visible: la suave resta 3 puntos y la directa 7.
 
-| Capítulo | Ayuda |
-|---|---|
-| I | «Antes de preguntar quién, pregunte desde cuándo. Las uñas llevan calendario.» |
-| I | «Fíjese también en lo que un documento no dice.» |
-| II | «Anote a qué hora cada cual dice haber visto a otro. Después compare.» |
-| II | «Hay sitios de la casa donde el piano suena distinto. El plano ayuda.» |
-| III | «Quien entrega una cosa no siempre es quien la hace.» |
-| III | «Una hora de la muerte depende de la temperatura del cuarto.» |
-| IV | «Pregúntese qué iba a pasar a la mañana siguiente.» |
-| IV | «Una mentira puede ser grave y no tener nada que ver con el crimen.» |
+| ID | Ayuda suave | Ayuda directa |
+|---|---|---|
+| X1 | «Vuelva a la biblioteca y a lo que pasó a las diez.» | «El primer dictamen choca con la voz que habló tras la puerta.» |
+| X2 | «Pregunte por la ronda del mayordomo.» | «El pañuelo contra la butaca recién sacudida.» |
+| X3 | «Mire el plano a las diez y diez.» | «Lo que ella oyó contra el sitio donde dice haber estado.» |
+| X4 | «Averigüe quién más entró en la biblioteca.» | «El ruido tras la puerta contra la confesión de Beatriz.» |
+| X5 | «Baje a la bodega.» | «El encargo del mayordomo contra el sello de la lata.» |
+| X6 | «Pregunte por su salud y revise las cuentas de la botica.» | «La semana buena contra las facturas.» |
+| X7 | «Mire la copa y pregunte por el sello.» | «La copa llena contra su costumbre, y la lámpara contra la bombilla nueva.» |
+| X8 | «Revise el sobre y la caja del escritorio.» | «La carta de Bogotá contra la frase de julio.» |
+| X9 | «Mire la agenda y la libreta del teléfono.» | «La visita anunciada contra quién preguntó por ella.» |
 
 ## Textos de interfaz
 

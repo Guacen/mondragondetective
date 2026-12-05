@@ -41,7 +41,7 @@ export function simular(caso, { forzarConfianza = null, capituloMax = caso.capit
     }
     for (const deduccion of caso.deducciones) {
       if (estado.deducciones.includes(deduccion.id)) continue;
-      const accion = relacionar(estado, caso, deduccion.piezas);
+      const accion = relacionar(estado, caso, deduccion.id, deduccion.piezas);
       if (accion.resultado.tipo === 'deduccion') aplicar(accion);
     }
     if (!cambio && estado.capitulo < capituloMax && puedeAvanzar(estado, caso)) {
@@ -91,10 +91,18 @@ function revisarReferencias(caso, errores) {
     if (!caso.indice.grupos.has(t.grupo)) errores.push(`${t.id}: el grupo «${t.grupo}» no existe.`);
   }
   for (const c of caso.capitulos) todos(c.requisitos, `capítulo ${c.n} requisitos`);
-  for (const d of caso.deducciones) todos(d.piezas, `${d.id} piezas`);
+  for (const d of caso.deducciones) {
+    todos(d.piezas, `${d.id} piezas`, anotables);
+    if (!d.pregunta || !d.ayudas?.suave || !d.ayudas?.directa) {
+      errores.push(`${d.id}: le falta la pregunta o alguna de sus dos ayudas.`);
+    }
+  }
   for (const p of caso.pistas) existe(p.origen, `${p.id} origen`, ['tema']);
   for (const paso of caso.acusacion.pasos) {
-    todos(paso.exige ?? [], `acusación ${paso.n} exige`, ['pista']);
+    todos(paso.exige ?? [], `acusación ${paso.n} exige`, ['pista', 'deduccion']);
+    if (new Set(paso.exige).size !== (paso.exige?.length ?? 0)) {
+      errores.push(`acusación ${paso.n} exige: hay ranuras repetidas.`);
+    }
     const parejas = [...(paso.validas ?? []), ...(paso.menores?.parejas ?? [])];
     for (const [d, p] of parejas) {
       existe(d, `acusación ${paso.n} parejas`, ['declaracion']);
@@ -102,6 +110,69 @@ function revisarReferencias(caso, errores) {
     }
   }
   if (caso.textos.planoNota) existe(caso.textos.planoNota.tras, 'textos.planoNota.tras');
+}
+
+function revisarReloj(caso, errores) {
+  const { linea, plano, meta } = caso;
+  if (!linea) return;
+  const salas = new Set(plano.salas.map((s) => s.id));
+  const puertas = new Set(plano.puertas.map((p) => p.id));
+  const ids = new Set();
+  const existen = (requiere, donde) => {
+    for (const id of requiere) {
+      if (!caso.tipoDe(id)) errores.push(`${donde}: «${id}» no existe.`);
+    }
+  };
+  const persona = (id, donde) => {
+    if (!meta.personajes[id]) errores.push(`${donde}: persona «${id}» desconocida.`);
+  };
+  const lugar = (x, donde) => {
+    if (!salas.has(x.sala)) errores.push(`${donde}: sala «${x.sala}» fuera del plano.`);
+    if (x.puerta && !puertas.has(x.puerta)) errores.push(`${donde}: puerta «${x.puerta}» fuera del plano.`);
+    if (x.persona) persona(x.persona, donde);
+  };
+  const hora = (x, validas, donde) => {
+    if (!validas.includes(x.hora)) errores.push(`${donde}: hora «${x.hora}» fuera del reloj.`);
+  };
+
+  for (const f of linea.fichas) {
+    const donde = `reloj ${f.id}`;
+    if (ids.has(f.id)) errores.push(`${donde}: id repetido.`);
+    ids.add(f.id);
+    hora(f, linea.horas, donde);
+    lugar(f, donde);
+    if (f.tipo === 'sombra' && f.persona) errores.push(`${donde}: una sombra no puede llevar persona.`);
+    for (const fuente of f.fuentes) existen(fuente.requiere, donde);
+    existen(f.salvo ?? [], donde);
+    if (f.revela) {
+      existen(f.revela.requiere, donde);
+      persona(f.revela.persona, donde);
+    }
+  }
+  for (const x of [...linea.puertas, ...linea.avisos]) {
+    hora(x, linea.horas, 'reloj');
+    existen(x.requiere, 'reloj');
+  }
+  for (const m of linea.sinHora) {
+    lugar(m, 'reloj sin hora');
+    existen(m.requiere, 'reloj sin hora');
+  }
+  for (const f of linea.reconstruccion.fichas) {
+    hora(f, linea.reconstruccion.horas, 'reconstrucción');
+    lugar(f, 'reconstrucción');
+  }
+}
+
+function revisarEscena(caso, errores) {
+  for (const z of caso.escena?.zonas ?? []) {
+    if (caso.indice.temas.get(z.tema)?.grupo !== caso.escena.grupo) {
+      errores.push(`escena: «${z.tema}» no es un tema de la escena.`);
+    }
+    if (![z.x, z.y, z.w, z.h].every(Number.isFinite) || z.x < 0 || z.y < 0 || z.w <= 0 || z.h <= 0
+      || z.x + z.w > 100 || z.y + z.h > 100) {
+      errores.push(`escena: la zona de ${z.tema} se sale de la imagen.`);
+    }
+  }
 }
 
 function revisarHuerfanos(caso, errores, avisos) {
@@ -159,6 +230,8 @@ export function validarCaso(datos) {
 
   const caso = prepararCaso(datos);
   revisarReferencias(caso, errores);
+  revisarReloj(caso, errores);
+  revisarEscena(caso, errores);
   revisarHuerfanos(caso, errores, avisos);
 
   const completa = simular(caso);

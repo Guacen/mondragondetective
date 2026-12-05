@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   borrarPartida, calcularResultado, cargarPartida, claveGuardado, crearEstado, guardarPartida,
-  guardarPreferencias, leerEstadisticas, leerPreferencias, pagarAyuda, prepararCaso,
+  guardarPreferencias, leerEstadisticas, leerPreferencias, prepararCaso,
   registrarResolucion, responderPaso, simular,
 } from '../src/engine/index.js';
 import { crearPartida } from '../src/app/partida.js';
@@ -14,10 +14,10 @@ const CLAVE = claveGuardado(caso.id);
 
 function estadoAvanzado() {
   let estado = simular(caso).estado;
-  estado = pagarAyuda(estado, caso, 'AY-1-1').estado;
+  estado.ayudas = ['X1:suave'];
   estado.notas = 'La puerta, ¿desde cuándo?';
   estado = responderPaso(estado, caso, { opcion: 'A', piezas: [] }).estado;
-  estado = responderPaso(estado, caso, { opcion: 'C', piezas: ['P01', 'P02', 'P10'] }).estado;
+  estado = responderPaso(estado, caso, { opcion: 'C', piezas: ['P01', 'X7'] }).estado;
   estado.acusacion.semilla = 123456;
   estado.inicioMs = 10;
   estado.actualizadoMs = 20;
@@ -55,12 +55,12 @@ test('otra versión: se aparta y se avisa', () => {
 test('al restaurar se descartan ids desconocidos y se acotan los valores', () => {
   const almacen = crearAlmacen();
   almacen.setItem(CLAVE, JSON.stringify({
-    version: 1,
+    version: 2,
     casoId: caso.id,
     capitulo: 9,
     vistos: ['ESC-01', 'FANTASMA', 'ESC-01'],
     pistas: ['P01', 'P99'],
-    ayudas: ['AY-1-1', 'AY-9-9'],
+    ayudas: ['X1:suave', 'X1:directa', 'X9:directa', 'X9:otra', 'AY-1-1'],
     confianza: { beatriz: 'furiosa', nadie: 'abierto' },
   }));
   const { estado, aviso } = cargarPartida(almacen, caso);
@@ -68,12 +68,24 @@ test('al restaurar se descartan ids desconocidos y se acotan los valores', () =>
   assert.equal(estado.capitulo, 4);
   assert.deepStrictEqual(estado.vistos, ['ESC-01']);
   assert.deepStrictEqual(estado.pistas, ['P01']);
-  assert.deepStrictEqual(estado.ayudas, ['AY-1-1']);
+  assert.deepStrictEqual(estado.ayudas, ['X1:suave', 'X1:directa']);
   assert.equal(estado.confianza.beatriz, 'cauto');
   assert.ok(!('nadie' in estado.confianza));
   assert.deepStrictEqual(estado.deducciones, []);
   assert.equal(estado.notas, '');
   assert.equal(estado.acusacion.paso, 1);
+});
+
+test('una partida de la versión 1 se aparta y empieza una nueva', () => {
+  const almacen = crearAlmacen();
+  const texto = JSON.stringify({ ...crearEstado(caso), version: 1, pistas: ['P01'] });
+  almacen.setItem(CLAVE, texto);
+  const partida = crearPartida({ caso, almacen, semilla: 5 });
+  assert.equal(partida.restaurada, false);
+  assert.equal(partida.aviso, 'version');
+  assert.deepStrictEqual(partida.estado.pistas, []);
+  assert.equal(partida.estado.version, 2);
+  assert.equal(almacen.getItem(`${CLAVE}.corrupta`), texto);
 });
 
 test('una partida de otro caso no se carga', () => {
@@ -108,9 +120,9 @@ test('registrar una resolución es idempotente y conserva otros campos', () => {
 test('puntaje y precisión', () => {
   const estado = crearEstado(caso);
   assert.deepStrictEqual(calcularResultado(estado, caso), { puntaje: 100, precision: 100 });
-  estado.ayudas = ['AY-1-1', 'AY-1-2'];
+  estado.ayudas = ['X1:suave', 'X1:directa', 'X2:suave'];
   estado.erroresTotales = 2;
-  assert.deepStrictEqual(calcularResultado(estado, caso), { puntaje: 70, precision: 75 });
+  assert.deepStrictEqual(calcularResultado(estado, caso), { puntaje: 77, precision: 75 });
   estado.erroresTotales = 40;
   assert.equal(calcularResultado(estado, caso).puntaje, 0);
 });

@@ -21,14 +21,14 @@ const META_PERMITIDA = {
     '## Paso 4A, pendiente de aprobación',
     'El texto de cada ficha dice lo que se ve o se oyó. La conclusión la pone el jugador.',
     'Se anotan aparte. Son las que se pueden confrontar.',
-    'El jugador elige las piezas en su libreta. Si el conjunto es exacto, aparece la conclusión.',
+    'Cada pregunta aparece en la libreta cuando el jugador tiene su primera pieza. Tiene tantas ranuras como piezas. Al probar responde cuántas encajan, sin señalar cuáles. Con todas, aparece la conclusión.',
     'X1 parece absolver a Isabel. El juego no lo corrige ni lo subraya.',
-    'Seis pasos que se defienden uno por uno, del 1 al 6. Un paso acertado queda fijado y Mondragón plantea el siguiente; los posteriores no se ven hasta llegar a ellos. En cada uno se elige una afirmación y se adjuntan pistas. Las opciones se muestran en orden aleatorio. Basta con que las adjuntas incluyan las exigidas, sin más de dos sobrantes.',
+    'Seis pasos que se defienden uno por uno, del 1 al 6. Un paso acertado queda fijado y Mondragón plantea el siguiente; los posteriores no se ven hasta llegar a ellos. En cada uno se elige una afirmación y se adjuntan pistas obtenidas y deducciones logradas. Las opciones se muestran en orden aleatorio. Las pruebas van en ranuras exactas: las exigidas, sin sobrantes.',
     '- Cada paso rechazado suma un error, con la objeción de ese paso. Mondragón no dice si falló la afirmación o las pruebas.',
     '- El contador es común a los seis pasos. Al tercer error: **caso no probado**, sin revelar al culpable.',
     '- Desde ahí hay dos botones: *Volver a mis notas y pistas* e *Intentar otra reconstrucción*. La nueva empieza en el paso 1 con el contador en cero y conserva todo lo investigado.',
     '- El jugador puede salir a revisar notas a mitad de la reconstrucción; los pasos fijados y los errores se mantienen y se guardan.',
-    'Tres por partida. Cada una se paga una sola vez y queda visible.',
+    'Dos niveles por pregunta abierta, sin límite de cantidad. La directa exige haber visto la suave. Cada una se paga una sola vez y queda visible: la suave resta 3 puntos y la directa 7.',
   ],
 };
 
@@ -45,15 +45,13 @@ const ENCABEZADOS_SIN_GRUPO = ['Más sobre la salud del patrón'];
 // Constantes de reglas y la frase del doc 03 que las respalda.
 const REGLAS = {
   maxErrores: { valor: 3, frase: 'Al tercer error' },
-  sobrantes: { valor: 2, frase: 'sin más de dos sobrantes' },
-  maxAyudas: { valor: 3, frase: 'Tres por partida' },
 };
 
 const CABECERAS = {
   pistas: '| ID | Nombre | Descripción para el jugador | Origen |',
   declaraciones: '| ID | Quién | Dice |',
-  deducciones: '| ID | Piezas | Conclusión que escribe Mondragón |',
-  ayudas: '| Capítulo | Ayuda |',
+  deducciones: '| ID | Pregunta | Piezas | Conclusión que escribe Mondragón |',
+  ayudas: '| ID | Ayuda suave | Ayuda directa |',
   textos: '| Lugar | Texto |',
 };
 
@@ -325,7 +323,6 @@ function leerSolucion(md, meta, temas, sinClasificar) {
   const declaraciones = [];
   const deducciones = [];
   const pasos = [];
-  const ayudas = [];
   const textos = {
     pestanas: null, confrontar: null, confianza: {}, ajustaGenero: [],
     capituloBloqueado: null, planoNota: null,
@@ -359,12 +356,12 @@ function leerSolucion(md, meta, temas, sinClasificar) {
       const grupoId = Object.keys(meta.personajes).find((id) => meta.personajes[id].nombre.startsWith(c[1]));
       if (!grupoId) return false;
       declaraciones.push({ id: c[0], quien: c[1], grupo: grupoId, dice: c[2] });
-    } else if (seccion === 'deducciones' && c.length === 3) {
-      deducciones.push({ id: c[0], piezas: lista(c[1]), conclusion: c[2] });
-    } else if (seccion === 'ayudas' && c.length === 2) {
-      const cap = romano(c[0]);
-      const k = ayudas.filter((a) => a.capitulo === cap).length + 1;
-      ayudas.push({ id: `AY-${cap}-${k}`, capitulo: cap, texto: c[1] });
+    } else if (seccion === 'deducciones' && c.length === 4) {
+      deducciones.push({ id: c[0], pregunta: c[1], piezas: lista(c[2]), conclusion: c[3], ayudas: null });
+    } else if (seccion === 'ayudas' && c.length === 3) {
+      const deduccion = deducciones.find((d) => d.id === c[0]);
+      if (!deduccion || deduccion.ayudas) return false;
+      deduccion.ayudas = { suave: c[1], directa: c[2] };
     } else if (seccion === 'textos' && c.length === 2) {
       return filaDeTexto(c[0], c[1]);
     } else {
@@ -491,15 +488,15 @@ function leerSolucion(md, meta, temas, sinClasificar) {
     || !textos.planoNota || Object.keys(textos.confianza).length !== 3) {
     throw new Error('El doc 03 está incompleto (textos de interfaz o deducciones).');
   }
+  const sinAyudas = deducciones.filter((d) => !d.ayudas).map((d) => d.id);
+  if (sinAyudas.length) throw new Error(`Deducciones sin ayudas: ${sinAyudas.join(', ')}.`);
 
   return {
     pistas,
     declaraciones,
     deducciones,
     deduccionFallida,
-    acusacion: { maxErrores: REGLAS.maxErrores.valor, sobrantes: REGLAS.sobrantes.valor, pasos: pasosFinales },
-    ayudas,
-    maxAyudas: REGLAS.maxAyudas.valor,
+    acusacion: { maxErrores: REGLAS.maxErrores.valor, pasos: pasosFinales },
     textos,
   };
 }
@@ -561,8 +558,6 @@ export function convertir({ md01, md02, md03, meta, casoId = 'caso-01' }) {
     deducciones: solucion.deducciones,
     deduccionFallida: solucion.deduccionFallida,
     acusacion: solucion.acusacion,
-    ayudas: solucion.ayudas,
-    maxAyudas: solucion.maxAyudas,
     textos: solucion.textos,
     desenlace: guion.desenlace,
     personas: canon.personas,

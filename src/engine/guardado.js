@@ -1,7 +1,7 @@
 // Partida versionada en un almacén con la interfaz de Storage. Ningún fallo del almacén se propaga.
 import { normalizarEstado } from './estado.js';
 
-export const VERSION_GUARDADO = 1;
+export const VERSION_GUARDADO = 2;
 
 // Migraciones de versiones anteriores: { [versión]: (crudo) => crudo en la versión actual }.
 const MIGRACIONES = {};

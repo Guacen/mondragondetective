@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  avanzarCapitulo, ayudasDe, ayudasRestantes, confrontar, crearEstado, escribirNotas,
-  gruposVisibles, notaPlanoVisible, pagarAyuda, pistasObtenidas, prepararCaso, relacionar,
-  simular, temasDe, verTema,
+  avanzarCapitulo, confrontar, crearEstado, escribirNotas,
+  gruposVisibles, indicadoresDe, notaPlanoVisible, pagarAyuda, pistasObtenidas, preguntasDe,
+  prepararCaso, relacionar, simular, temasDe, verTema, vistaEscena,
 } from '../src/engine/index.js';
 import datos from '../src/data/caso-01/index.js';
 
@@ -39,7 +39,8 @@ test('las acciones no mutan el estado de entrada', () => {
   const antes = JSON.stringify(inicial);
   verTema(inicial, caso, 'ESC-01');
   escribirNotas(inicial, 'x');
-  pagarAyuda(inicial, caso, 'AY-1-1');
+  pagarAyuda(inicial, caso, 'X1', 'suave');
+  relacionar(inicial, caso, 'X1', ['P01', 'P02', 'P03']);
   avanzarCapitulo(inicial, caso);
   assert.equal(JSON.stringify(inicial), antes);
 });
@@ -189,37 +190,112 @@ test('al avanzar llegan el cierre anterior y la nueva apertura', () => {
   );
 });
 
-test('deducciones: conjunto exacto, superconjunto y repetida', () => {
-  const estado = careo(['P03', 'P07', 'P10', 'P01'], {});
-  assert.deepStrictEqual(relacionar(estado, caso, ['P03', 'P07', 'P10', 'P01']).resultado,
-    { tipo: 'no-casan', texto: datos.deduccionFallida });
-  const primera = relacionar(estado, caso, ['P10', 'P03', 'P07']);
-  assert.equal(primera.resultado.tipo, 'deduccion');
-  assert.equal(primera.resultado.id, 'X1');
-  assert.equal(relacionar(primera.estado, caso, ['P03', 'P07', 'P10']).resultado.tipo, 'repetida');
-  assert.equal(relacionar(estado, caso, ['P03', 'P08']).resultado.tipo, 'invalida');
-  assert.equal(relacionar(estado, caso, ['P03', 'P03']).resultado.tipo, 'invalida');
-  assert.equal(relacionar(estado, caso, []).resultado.tipo, 'invalida');
+const abiertas = (estado) => preguntasDe(estado, caso).map((p) => p.id);
+
+test('una pregunta aparece con su primera pieza y no delata las demás', () => {
+  assert.deepStrictEqual(preguntasDe(crearEstado(caso), caso), []);
+  assert.deepStrictEqual(abiertas(careo(['P03'], {})), ['X1']);
+  assert.deepStrictEqual(abiertas(careo(['D15'], {})), ['X4']);
+
+  const [x1] = preguntasDe(careo(['P03'], {}), caso);
+  assert.equal(x1.pregunta, '«¿A qué hora murió don Augusto?»');
+  assert.equal(x1.ranuras, 3);
+  assert.equal(x1.resuelta, false);
+  assert.equal(x1.piezas, null);
+  assert.equal(x1.conclusion, null);
+  const texto = JSON.stringify(x1);
+  for (const oculto of ['P07', 'P10', datos.deducciones[0].conclusion, datos.deducciones[0].ayudas.suave]) {
+    assert.ok(!texto.includes(oculto), oculto);
+  }
 });
 
-test('ayudas: ocultas sin pagar, por capítulo y como máximo tres', () => {
-  let estado = crearEstado(caso, { semilla: 1 });
-  assert.deepStrictEqual(ayudasDe(estado, caso).map((a) => [a.id, a.texto]), [['AY-1-1', null], ['AY-1-2', null]]);
-  assert.equal(pagarAyuda(estado, caso, 'AY-2-1').resultado.tipo, 'no-disponible');
+test('las ranuras de cada pregunta son las aprobadas', () => {
+  assert.deepStrictEqual(Object.fromEntries(datos.deducciones.map((d) => [d.id, d.piezas.join(' ')])), {
+    X1: 'P03 P07 P10', X2: 'P04 P08', X3: 'P18 P20 P21', X4: 'P22 D15', X5: 'D13 P15',
+    X6: 'P11 P16', X7: 'P02 P08 P10', X8: 'P05 P12 P17', X9: 'P06 P09 P13',
+  });
+});
 
-  const pagada = pagarAyuda(estado, caso, 'AY-1-1');
-  assert.equal(pagada.resultado.tipo, 'pagada');
-  assert.equal(pagada.resultado.texto, datos.ayudas[0].texto);
-  estado = pagada.estado;
-  assert.equal(pagarAyuda(estado, caso, 'AY-1-1').resultado.tipo, 'ya-pagada');
-  assert.equal(ayudasRestantes(estado, caso), 2);
+test('probar una pregunta dice cuántas encajan, no cuáles', () => {
+  const estado = careo(['P03', 'P07', 'P10', 'P01', 'P02'], {});
+  assert.deepStrictEqual(relacionar(estado, caso, 'X1', ['P03', 'P07', 'P01']).resultado,
+    { tipo: 'no-casan', id: 'X1', encajan: 2, de: 3, texto: datos.deduccionFallida });
+  assert.equal(relacionar(estado, caso, 'X1', ['P01', 'P02', 'P03']).resultado.encajan, 1);
 
-  estado.capitulo = 2;
-  estado = pagarAyuda(estado, caso, 'AY-1-2').estado;
-  estado = pagarAyuda(estado, caso, 'AY-2-1').estado;
-  assert.equal(ayudasRestantes(estado, caso), 0);
-  assert.equal(pagarAyuda(estado, caso, 'AY-2-2').resultado.tipo, 'agotadas');
-  assert.equal(ayudasDe(estado, caso).find((a) => a.id === 'AY-2-2').texto, null);
+  const primera = relacionar(estado, caso, 'X1', ['P10', 'P03', 'P07']);
+  assert.deepStrictEqual(primera.resultado,
+    { tipo: 'deduccion', id: 'X1', conclusion: datos.deducciones[0].conclusion });
+  assert.equal(relacionar(primera.estado, caso, 'X1', ['P03', 'P07', 'P10']).resultado.tipo, 'repetida');
+  assert.deepStrictEqual(preguntasDe(primera.estado, caso).find((p) => p.id === 'X1').piezas,
+    ['P03', 'P07', 'P10']);
+
+  for (const piezas of [
+    ['P03', 'P07'], ['P03', 'P07', 'P10', 'P01'], ['P03', 'P03', 'P07'], ['P03', 'P07', 'P08'], [],
+  ]) {
+    assert.equal(relacionar(estado, caso, 'X1', piezas).resultado.tipo, 'invalida', piezas.join());
+  }
+  assert.equal(relacionar(estado, caso, 'X4', ['P03', 'P07']).resultado.tipo, 'invalida');
+  assert.equal(relacionar(estado, caso, 'X99', ['P03', 'P07']).resultado.tipo, 'invalida');
+});
+
+test('ayudas por pregunta: la directa exige la suave y cada una se paga una vez', () => {
+  let estado = careo(['P03', 'P04'], {});
+  const x1 = datos.deducciones[0];
+  const pagar = (id, nivel) => {
+    const salida = pagarAyuda(estado, caso, id, nivel);
+    estado = salida.estado;
+    return salida.resultado;
+  };
+  assert.equal(pagar('X1', 'directa').tipo, 'falta-suave');
+  assert.deepStrictEqual(pagar('X1', 'suave'), { tipo: 'pagada', texto: x1.ayudas.suave });
+  assert.equal(pagar('X1', 'suave').tipo, 'ya-pagada');
+  assert.deepStrictEqual(pagar('X1', 'directa'), { tipo: 'pagada', texto: x1.ayudas.directa });
+  assert.equal(pagar('X1', 'otra').tipo, 'no-disponible');
+  assert.equal(pagar('X9', 'suave').tipo, 'no-disponible');
+  assert.equal(pagar('X2', 'suave').tipo, 'pagada');
+  assert.deepStrictEqual(estado.ayudas, ['X1:suave', 'X1:directa', 'X2:suave']);
+
+  const vista = preguntasDe(estado, caso).find((p) => p.id === 'X2').ayudas;
+  assert.deepStrictEqual(vista.suave, { pagada: true, disponible: false, texto: datos.deducciones[1].ayudas.suave });
+  assert.deepStrictEqual(vista.directa, { pagada: false, disponible: true, texto: null });
+});
+
+test('no hay límite de ayudas y una pregunta resuelta ya no las vende', () => {
+  let estado = simular(caso).estado;
+  assert.equal(pagarAyuda(estado, caso, 'X1', 'suave').resultado.tipo, 'no-disponible');
+  estado.deducciones = [];
+  for (const { id } of datos.deducciones) {
+    for (const nivel of ['suave', 'directa']) {
+      const salida = pagarAyuda(estado, caso, id, nivel);
+      assert.equal(salida.resultado.tipo, 'pagada', `${id} ${nivel}`);
+      estado = salida.estado;
+    }
+  }
+  assert.equal(estado.ayudas.length, 18);
+});
+
+test('indicadores: dos booleanos y ninguna cifra', () => {
+  const inicial = gruposVisibles(crearEstado(caso), caso);
+  assert.ok(inicial.every((g) => g.novedad === true && g.careo === false));
+
+  const listo = careo(['D01', 'P20'], {});
+  assert.deepStrictEqual(indicadoresDe(listo, caso, 'beatriz'), { novedad: true, careo: true });
+  assert.equal(indicadoresDe(careo(['D01'], {}), caso, 'beatriz').careo, false);
+  assert.equal(indicadoresDe({ ...listo, capitulo: 2 }, caso, 'beatriz').careo, false);
+  assert.equal(indicadoresDe(confrontar(listo, caso, 'beatriz', ['D01', 'P20']).estado, caso, 'beatriz').careo, false);
+
+  for (const g of gruposVisibles(todo(), caso)) {
+    assert.deepStrictEqual([g.novedad, g.careo], [false, false], g.id);
+  }
+});
+
+test('biblioteca tocable: solo las zonas que ya se pueden examinar, con su visto', () => {
+  const inicial = vistaEscena(crearEstado(caso), caso);
+  assert.deepStrictEqual(inicial.map((z) => z.id), ESCENA.slice(0, 6));
+  assert.deepStrictEqual(inicial[0], { id: 'ESC-01', titulo: 'Las manos', visto: false, x: 52, y: 85, w: 20, h: 11 });
+  const despues = vistaEscena(ver(crearEstado(caso), 'ESC-03'), caso);
+  assert.equal(despues.length, 7);
+  assert.equal(despues.find((z) => z.id === 'ESC-03').visto, true);
 });
 
 test('la nota del plano aparece solo tras preguntar por la sala', () => {

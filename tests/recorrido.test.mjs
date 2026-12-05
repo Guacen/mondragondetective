@@ -15,7 +15,7 @@ const serie = (prefijo, desde, hasta) => Array.from(
 );
 const ver = (id) => ['verTema', id];
 const careo = (grupo, ...piezas) => ['confrontar', grupo, piezas];
-const unir = (...piezas) => ['relacionar', piezas];
+const unir = (id, ...piezas) => ['relacionar', id, piezas];
 const avanzar = ['avanzarCapitulo'];
 
 const CAPITULO_1 = [...serie('ESC', 1, 7).map(ver), avanzar];
@@ -28,14 +28,14 @@ const CAPITULO_2 = [
 ];
 const CAPITULO_3 = [
   ...[...serie('REG', 1, 5), 'CLO-11', 'CLO-12'].map(ver),
-  unir('P03', 'P07', 'P10'), // X1
-  unir('P04', 'P08'), // X2
-  unir('P18', 'P19', 'P20', 'P21'), // X3
-  unir('D13', 'P15'), // X5
-  unir('P11', 'P16'), // X6
-  unir('P02', 'P08', 'P10'), // X7
-  unir('P01', 'P05', 'P12', 'P17'), // X8
-  unir('P06', 'P09', 'P13', 'P14'), // X9
+  unir('X1', 'P03', 'P07', 'P10'),
+  unir('X2', 'P04', 'P08'),
+  unir('X3', 'P18', 'P20', 'P21'),
+  unir('X5', 'D13', 'P15'),
+  unir('X6', 'P11', 'P16'),
+  unir('X7', 'P02', 'P08', 'P10'),
+  unir('X8', 'P05', 'P12', 'P17'),
+  unir('X9', 'P06', 'P09', 'P13'),
   ...serie('MAR', 1, 3).map(ver),
   careo('beatriz', 'D01', 'P20'),
   careo('beatriz', 'D14', 'P18'),
@@ -55,17 +55,17 @@ const CAPITULO_3 = [
   ver('ROD-07'),
   careo('carmen', 'D06', 'P19'),
   ver('CAR-07'),
-  unir('P22', 'D15'), // X4
+  unir('X4', 'P22', 'D15'),
   ver('BEA-07'),
   ver('ISA-09'),
   avanzar,
 ];
 const ACUSACION = [
-  { opcion: 'C', piezas: ['P01', 'P02', 'P10'] },
-  { opcion: 'C', piezas: ['P08', 'P13', 'P14', 'P16'] },
+  { opcion: 'C', piezas: ['P01', 'X7'] },
+  { opcion: 'C', piezas: ['X6', 'X9', 'P14'] },
   { declaracion: 'D08', pista: 'P13' },
-  { opcion: 'D', piezas: ['P01', 'P12', 'P17'] },
-  { subrespuestas: ['B', 'A', 'B'], piezas: ['P08', 'P11', 'P15', 'P18', 'P20'] },
+  { opcion: 'D', piezas: ['P01', 'X8'] },
+  { subrespuestas: ['B', 'A', 'B'], piezas: ['X3', 'X5', 'X6'] },
   { opcion: 'isabel' },
 ];
 
@@ -151,7 +151,7 @@ test('recorrido fallido: no revela al culpable y conserva lo investigado', () =>
   jugar(partida, [...CAPITULO_1, ...CAPITULO_2, ...CAPITULO_3]);
   const investigado = partida.estado;
 
-  const errada = { opcion: 'A', piezas: ['P01', 'P02', 'P10'] };
+  const errada = { opcion: 'A', piezas: ['P01', 'X7'] };
   const resultados = [1, 2, 3].map(() => partida.ejecutar('responderPaso', errada));
   assert.deepStrictEqual(resultados.map((r) => r.tipo), ['rechazado', 'rechazado', 'no-probado']);
 

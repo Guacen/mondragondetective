@@ -50,6 +50,21 @@ test('un recurso disponible que no está declarado', () => {
   hayError(errores, /otra\.webp/);
 });
 
+test('una deducción sin ayuda directa', () => {
+  hayError(conCambio((d) => { d.deducciones[0].ayudas.directa = ''; }), /X1: le falta la pregunta/);
+});
+
+test('el reloj no admite referencias, salas ni sombras mal puestas', () => {
+  hayError(conCambio((d) => { d.linea.fichas[0].fuentes[0].requiere = ['ZZZ']; }), /reloj F01: «ZZZ»/);
+  hayError(conCambio((d) => { d.linea.fichas[0].sala = 'sotano'; }), /sala «sotano»/);
+  hayError(conCambio((d) => { d.linea.fichas[4].persona = 'isabel'; }), /una sombra no puede llevar persona/);
+});
+
+test('una zona de la escena que no existe o se sale', () => {
+  hayError(conCambio((d) => { d.escena.zonas[0].tema = 'CLO-01'; }), /no es un tema de la escena/);
+  hayError(conCambio((d) => { d.escena.zonas[0].w = 80; }), /se sale de la imagen/);
+});
+
 test('una función dentro de los datos', () => {
   const copia = { ...datos, textos: { ...datos.textos, trampa: () => 1 } };
   hayError(validarCaso(copia).errores, /función en datos\.textos\.trampa/);

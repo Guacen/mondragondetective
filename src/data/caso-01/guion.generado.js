@@ -4,7 +4,7 @@ export default {
   "fuentes": {
     "01": "6b5c88b383f026bb9892a7b8d2720c0052261095749cfeb86bfbd1421a13c09c",
     "02": "442ababb8968efcf4b13f9035dfdbc995ea4d9e2f1bc48e1102206529930d7fe",
-    "03": "7784779c94d926fd59e0e07ef8bd8a752df2ce3e2dab9d832ee3041497265e1e"
+    "03": "88864a5b4088f388c719ec171784c1e2a0d38342f64a40285f9e328059ece7b3"
   },
   "capitulos": [
     {
@@ -2486,89 +2486,130 @@ export default {
   "deducciones": [
     {
       "id": "X1",
+      "pregunta": "«¿A qué hora murió don Augusto?»",
       "piezas": [
         "P03",
         "P07",
         "P10"
       ],
-      "conclusion": "«El frío engañó al termómetro. Murió después de las diez. A esa hora la doctora estaba sentada frente al piano.»"
+      "conclusion": "«El frío engañó al termómetro. Murió después de las diez. A esa hora la doctora estaba sentada frente al piano.»",
+      "ayudas": {
+        "suave": "«Vuelva a la biblioteca y a lo que pasó a las diez.»",
+        "directa": "«El primer dictamen choca con la voz que habló tras la puerta.»"
+      }
     },
     {
       "id": "X2",
+      "pregunta": "«¿Cuándo llegó el pañuelo a la butaca?»",
       "piezas": [
         "P04",
         "P08"
       ],
-      "conclusion": "«El pañuelo llegó a la butaca cuando el sello ya estaba tomado.»"
+      "conclusion": "«El pañuelo llegó a la butaca cuando el sello ya estaba tomado.»",
+      "ayudas": {
+        "suave": "«Pregunte por la ronda del mayordomo.»",
+        "directa": "«El pañuelo contra la butaca recién sacudida.»"
+      }
     },
     {
       "id": "X3",
+      "pregunta": "«¿Dónde estaba Beatriz durante el Nocturno?»",
       "piezas": [
         "P18",
-        "P19",
         "P20",
         "P21"
       ],
-      "conclusion": "«La muchacha no estuvo en el tocador. Estuvo donde el piano se oye entero.»"
+      "conclusion": "«La muchacha no estuvo en el tocador. Estuvo donde el piano se oye entero.»",
+      "ayudas": {
+        "suave": "«Mire el plano a las diez y diez.»",
+        "directa": "«Lo que ella oyó contra el sitio donde dice haber estado.»"
+      }
     },
     {
       "id": "X4",
+      "pregunta": "«¿Prueban los papeles que él seguía vivo?»",
       "piezas": [
         "P22",
         "D15"
       ],
-      "conclusion": "«Las hojas las pasaba ella. Ese ruido no prueba que él respirara.»"
+      "conclusion": "«Las hojas las pasaba ella. Ese ruido no prueba que él respirara.»",
+      "ayudas": {
+        "suave": "«Averigüe quién más entró en la biblioteca.»",
+        "directa": "«El ruido tras la puerta contra la confesión de Beatriz.»"
+      }
     },
     {
       "id": "X5",
+      "pregunta": "«¿Se usó el veneno traído de Aguadas?»",
       "piezas": [
         "D13",
         "P15"
       ],
-      "conclusion": "«Lo que vino de Aguadas sigue dentro de su lata.»"
+      "conclusion": "«Lo que vino de Aguadas sigue dentro de su lata.»",
+      "ayudas": {
+        "suave": "«Baje a la bodega.»",
+        "directa": "«El encargo del mayordomo contra el sello de la lata.»"
+      }
     },
     {
       "id": "X6",
+      "pregunta": "«¿Por qué don Augusto mejoró una semana?»",
       "piezas": [
         "P11",
         "P16"
       ],
-      "conclusion": "«Los domingos nunca cambiaron. Cambió quién llenaba los sellos.»"
+      "conclusion": "«Los domingos nunca cambiaron. Cambió quién llenaba los sellos.»",
+      "ayudas": {
+        "suave": "«Pregunte por su salud y revise las cuentas de la botica.»",
+        "directa": "«La semana buena contra las facturas.»"
+      }
     },
     {
       "id": "X7",
+      "pregunta": "«¿Cuándo empezó a sentirse mal esa noche?»",
       "piezas": [
         "P02",
         "P08",
         "P10"
       ],
-      "conclusion": "«Empezó a sentirse mal después del sello. Lo que lo mató viajaba en él.»"
+      "conclusion": "«Empezó a sentirse mal después del sello. Lo que lo mató viajaba en él.»",
+      "ayudas": {
+        "suave": "«Mire la copa y pregunte por el sello.»",
+        "directa": "«La copa llena contra su costumbre, y la lámpara contra la bombilla nueva.»"
+      }
     },
     {
       "id": "X8",
+      "pregunta": "«¿Qué había en juego el dieciocho?»",
       "piezas": [
-        "P01",
         "P05",
         "P12",
         "P17"
       ],
-      "conclusion": "«El mal comenzó antes de que la familia supiera del testamento. El legado ya no existía. Quedaba una fecha: el dieciocho.»"
+      "conclusion": "«El legado ya no existía. Quedaba una carta y una fecha: el dieciocho.»",
+      "ayudas": {
+        "suave": "«Revise el sobre y la caja del escritorio.»",
+        "directa": "«La carta de Bogotá contra la frase de julio.»"
+      }
     },
     {
       "id": "X9",
+      "pregunta": "«¿Por qué tenía que ser esa noche?»",
       "piezas": [
         "P06",
         "P09",
-        "P13",
-        "P14"
+        "P13"
       ],
-      "conclusion": "«Mañana iban a mirarle las uñas. Alguien lo supo a las ocho menos ocho y tuvo que limpiar después.»"
+      "conclusion": "«Mañana iban a mirarle las uñas. Alguien lo supo a las ocho menos ocho.»",
+      "ayudas": {
+        "suave": "«Mire la agenda y la libreta del teléfono.»",
+        "directa": "«La visita anunciada contra quién preguntó por ella.»"
+      }
     }
   ],
   "deduccionFallida": "«Estas cosas son ciertas, pero todavía no se hablan entre sí.»",
   "acusacion": {
     "maxErrores": 3,
-    "sobrantes": 2,
     "pasos": [
       {
         "n": 1,
@@ -2596,8 +2637,7 @@ export default {
         "correcta": "C",
         "exige": [
           "P01",
-          "P02",
-          "P10"
+          "X7"
         ],
         "objecion": "«Eso no explica todo lo que vi en la biblioteca.»"
       },
@@ -2626,10 +2666,9 @@ export default {
         ],
         "correcta": "C",
         "exige": [
-          "P08",
-          "P13",
-          "P14",
-          "P16"
+          "X6",
+          "X9",
+          "P14"
         ],
         "objecion": "«Me describe una presencia. ¿La demuestra o la supone?»"
       },
@@ -2721,8 +2760,7 @@ export default {
         "correcta": "D",
         "exige": [
           "P01",
-          "P12",
-          "P17"
+          "X8"
         ],
         "objecion": "«Sus fechas no casan.»"
       },
@@ -2788,11 +2826,9 @@ export default {
           }
         ],
         "exige": [
-          "P08",
-          "P11",
-          "P15",
-          "P18",
-          "P20"
+          "X3",
+          "X5",
+          "X6"
         ],
         "objecion": "«Mientras eso siga en pie, un juez dudará.»"
       },
@@ -2832,49 +2868,6 @@ export default {
       }
     ]
   },
-  "ayudas": [
-    {
-      "id": "AY-1-1",
-      "capitulo": 1,
-      "texto": "«Antes de preguntar quién, pregunte desde cuándo. Las uñas llevan calendario.»"
-    },
-    {
-      "id": "AY-1-2",
-      "capitulo": 1,
-      "texto": "«Fíjese también en lo que un documento no dice.»"
-    },
-    {
-      "id": "AY-2-1",
-      "capitulo": 2,
-      "texto": "«Anote a qué hora cada cual dice haber visto a otro. Después compare.»"
-    },
-    {
-      "id": "AY-2-2",
-      "capitulo": 2,
-      "texto": "«Hay sitios de la casa donde el piano suena distinto. El plano ayuda.»"
-    },
-    {
-      "id": "AY-3-1",
-      "capitulo": 3,
-      "texto": "«Quien entrega una cosa no siempre es quien la hace.»"
-    },
-    {
-      "id": "AY-3-2",
-      "capitulo": 3,
-      "texto": "«Una hora de la muerte depende de la temperatura del cuarto.»"
-    },
-    {
-      "id": "AY-4-1",
-      "capitulo": 4,
-      "texto": "«Pregúntese qué iba a pasar a la mañana siguiente.»"
-    },
-    {
-      "id": "AY-4-2",
-      "capitulo": 4,
-      "texto": "«Una mentira puede ser grave y no tener nada que ver con el crimen.»"
-    }
-  ],
-  "maxAyudas": 3,
   "textos": {
     "pestanas": [
       "Pistas",

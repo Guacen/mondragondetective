@@ -52,6 +52,8 @@ function pasoPublico(estado, paso) {
     instruccion: paso.instruccion,
     admitePiezas: paso.tipo === 'opcion' || paso.tipo === 'multiple',
   };
+  // Número de pruebas que pide el paso (pistas o deducciones), sin decir cuáles.
+  if (vista.admitePiezas) vista.ranuras = paso.exige.length;
   if (paso.tipo === 'opcion' || paso.tipo === 'nombre') vista.opciones = publicas(paso.opciones, semilla);
   if (paso.tipo === 'multiple') {
     // Cada subpregunta con su propio orden.
@@ -85,12 +87,15 @@ export function vistaAcusacion(estado, caso) {
   };
 }
 
-const piezasObtenidas = (estado, piezas) =>
-  [...new Set(Array.isArray(piezas) ? piezas : [])].filter((id) => estado.pistas.includes(id));
+// Solo valen como prueba las pistas anotadas y las deducciones logradas.
+const piezasObtenidas = (estado, piezas) => [...new Set(Array.isArray(piezas) ? piezas : [])]
+  .filter((id) => estado.pistas.includes(id) || estado.deducciones.includes(id));
 
-function pruebasBastan(caso, paso, piezas) {
-  const sobran = piezas.filter((id) => !paso.exige.includes(id)).length;
-  return paso.exige.every((id) => piezas.includes(id)) && sobran <= caso.acusacion.sobrantes;
+// Ranuras exactas: las exigidas y ninguna más.
+function pruebasBastan(estado, paso, enviadas) {
+  const validas = piezasObtenidas(estado, enviadas);
+  return Array.isArray(enviadas) && enviadas.length === paso.exige.length
+    && paso.exige.every((id) => validas.includes(id));
 }
 
 const tieneClave = (opciones, clave) => opciones.some((o) => o.clave === clave);
@@ -114,7 +119,7 @@ function evaluar(estado, caso, paso, respuesta) {
       || !paso.subpreguntas.every((s, i) => tieneClave(s.opciones, subrespuestas[i]))) return null;
     const piezas = piezasObtenidas(estado, respuesta.piezas);
     const acierto = paso.subpreguntas.every((s, i) => s.correcta === subrespuestas[i])
-      && pruebasBastan(caso, paso, piezas);
+      && pruebasBastan(estado, paso, respuesta.piezas);
     return { acierto, objecion: paso.objecion, respuesta: { subrespuestas: [...subrespuestas], piezas } };
   }
 
@@ -125,7 +130,7 @@ function evaluar(estado, caso, paso, respuesta) {
   }
   const piezas = piezasObtenidas(estado, respuesta.piezas);
   return {
-    acierto: opcion === paso.correcta && pruebasBastan(caso, paso, piezas),
+    acierto: opcion === paso.correcta && pruebasBastan(estado, paso, respuesta.piezas),
     objecion: paso.objecion,
     respuesta: { opcion, piezas },
   };
