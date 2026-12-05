@@ -56,7 +56,9 @@
       "referencias": [
         "assets/caso-01/retratos/beatriz-neutro.webp"
       ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, facial expression, hair, clothing, pose, framing and ink-and-gouache technique. Replace the whole background with a plain dark neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no windows, doors, walls, wood panelling, books, furniture, lamps or objects of any kind. No border or paper margin.",
+      "recorte": 0.04
     },
     {
       "ruta": "assets/caso-01/retratos/beatriz-quebrado.webp",
@@ -70,7 +72,8 @@
       "referencias": [
         "assets/caso-01/retratos/beatriz-neutro.webp"
       ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, facial expression, hair, clothing, pose, framing and ink-and-gouache technique. Replace the whole background with a plain dark neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no windows, doors, walls, wood panelling, books, furniture, lamps or objects of any kind. No border or paper margin."
     },
     {
       "ruta": "assets/caso-01/retratos/isabel-neutro.webp",
@@ -98,7 +101,8 @@
       "referencias": [
         "assets/caso-01/retratos/isabel-neutro.webp"
       ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, facial expression, hair, clothing, pose, framing and ink-and-gouache technique. Replace the whole background with a plain dark neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no windows, doors, walls, wood panelling, books, furniture, lamps or objects of any kind. No border or paper margin."
     },
     {
       "ruta": "assets/caso-01/retratos/isabel-alterado.webp",
@@ -154,7 +158,8 @@
       "referencias": [
         "assets/caso-01/retratos/lorenzo-neutro.webp"
       ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, facial expression, hair, clothing, pose, framing and ink-and-gouache technique. Replace the whole background with a plain dark neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no windows, doors, walls, wood panelling, books, furniture, lamps or objects of any kind. No border or paper margin."
     },
     {
       "ruta": "assets/caso-01/retratos/lorenzo-alterado.webp",
@@ -168,7 +173,8 @@
       "referencias": [
         "assets/caso-01/retratos/lorenzo-neutro.webp"
       ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, facial expression, hair, clothing, pose, framing and ink-and-gouache technique. Replace the whole background with a plain dark neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no windows, doors, walls, wood panelling, books, furniture, lamps or objects of any kind. No border or paper margin."
     },
     {
       "ruta": "assets/caso-01/retratos/lorenzo-quebrado.webp",
@@ -182,7 +188,8 @@
       "referencias": [
         "assets/caso-01/retratos/lorenzo-neutro.webp"
       ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, facial expression, hair, clothing, pose, framing and ink-and-gouache technique. Replace the whole background with a plain dark neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no windows, doors, walls, wood panelling, books, furniture, lamps or objects of any kind. No border or paper margin."
     },
     {
       "ruta": "assets/caso-01/retratos/rodrigo-neutro.webp",
@@ -348,7 +355,8 @@
       "referencias": [
         "assets/caso-01/retratos/clodomiro-neutro.webp"
       ],
-      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, facial expression, hair, clothing, pose, framing and ink-and-gouache technique. Replace the whole background with a plain dark neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no windows, doors, walls, wood panelling, books, furniture, lamps or objects of any kind. No border or paper margin."
     },
     {
       "ruta": "assets/caso-01/retratos/marulanda-neutro.webp",
@@ -448,7 +456,8 @@
       "maxKB": 120,
       "semilla": 19520953,
       "referencias": [],
-      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. The sitting room at two in the morning: lit fireplace, two wine-red sofas, a coffee service on a low table, one chair with its back to the fire, rain on the windows. No people. No text, letters or labels anywhere."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. The sitting room at two in the morning: lit fireplace, two wine-red sofas, a coffee service on a low table, one chair with its back to the fire, rain on the windows. No people. No text, letters or labels anywhere.",
+      "recorte": 0.045
     },
     {
       "ruta": "assets/caso-01/fondos/cap3-casa-de-noche.webp",
@@ -476,7 +485,8 @@
       "referencias": [
         "assets/caso-01/escenas/biblioteca.webp"
       ],
-      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. Exactly the same library as in the reference image, now at six in a sunless grey dawn: the glass door closed, a dark damp patch on the rug, the lamp off, no body, several empty chairs placed at different distances. Landscape framing. No people. No text, letters or labels anywhere."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. Exactly the same library as in the reference image, now at six in a sunless grey dawn: the glass door closed, a dark damp patch on the rug, the lamp off, no body, several empty chairs placed at different distances. Landscape framing. No people. No text, letters or labels anywhere.",
+      "recorte": 0.045
     },
     {
       "ruta": "assets/caso-01/fondos/epilogo-dispensario.webp",
@@ -543,7 +553,8 @@
       "maxKB": 120,
       "semilla": 19521108,
       "referencias": [],
-      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A pantry office: a long counter with a washbasin, a wooden board with hanging keys, a small table with an empty silver tray, one hanging lamp. No people. No text, letters or labels anywhere."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A pantry office: a long counter with a washbasin, a wooden board with hanging keys, a small table with an empty silver tray, one hanging lamp. No people. No text, letters or labels anywhere.",
+      "recorte": 0.045
     },
     {
       "ruta": "assets/caso-01/fondos/tocador.webp",
@@ -555,7 +566,8 @@
       "maxKB": 120,
       "semilla": 19521109,
       "referencias": [],
-      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A small guest washroom: a pedestal washbasin, a carved silver mirror, a little wooden cabinet under a towel rail, one wall lamp. No windows or doors to the outside. No people. No text, letters or labels anywhere."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A small guest washroom: a pedestal washbasin, a carved silver mirror, a little wooden cabinet under a towel rail, one wall lamp. No windows or doors to the outside. No people. No text, letters or labels anywhere.",
+      "recorte": 0.045
     },
     {
       "ruta": "assets/caso-01/fondos/galeria.webp",
@@ -579,7 +591,8 @@
       "maxKB": 120,
       "semilla": 19521111,
       "referencias": [],
-      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A storeroom next to the kitchen: wooden shelves with jars and sacks of coffee, a coffee grinder, and on a high shelf one round tin with an intact paper seal. No people. No text, letters or labels anywhere."
+      "prompt": "Wide 16:9 interior background of the same mountain coffee hacienda, point of interest centred, painted with loose brushwork. A storeroom next to the kitchen: wooden shelves with jars and sacks of coffee, a coffee grinder, and on a high shelf one round tin with an intact paper seal. No people. No text, letters or labels anywhere.",
+      "recorte": 0.045
     },
     {
       "ruta": "assets/caso-01/vinetas/lampara-amarilla.webp",
@@ -589,9 +602,10 @@
       "ancho": 1080,
       "alto": 810,
       "maxKB": 120,
-      "semilla": 19521112,
+      "semilla": 19521152,
       "referencias": [],
-      "prompt": "Dramatic comic panel, first person view from an armchair at night: a library table lamp seen through blurred, sickly yellow vision, with several concentric yellow halos around the bulb, edges of the room doubled and swimming. No people. No text."
+      "prompt": "Dramatic comic panel, first person view from an armchair at night: a 1950s ELECTRIC desk lamp with a glass light bulb under a small open shade (no flame, no oil lamp, no candle), on a library desk, seen through blurred sickly yellow vision, with several concentric yellow halos around the bulb and the edges of the room doubled and swimming. No people. No text.",
+      "recorte": 0.04
     },
     {
       "ruta": "assets/caso-01/vinetas/unas-franjas.webp",
@@ -601,9 +615,10 @@
       "ancho": 1080,
       "alto": 810,
       "maxKB": 120,
-      "semilla": 19521113,
+      "semilla": 19521153,
       "referencias": [],
-      "prompt": "Extreme close-up comic panel of an elderly man's still hand resting on a Persian rug under a doctor's hand lamp: every fingernail shows one thin straight pale white band crossing it a few millimetres above the cuticle. Calm, clinical, no blood. No text."
+      "prompt": "Very tight extreme close-up comic panel of the fingertips of an elderly man's still hand resting on a Persian rug under a doctor's hand lamp. The fingernails are large in the frame. Across EVERY fingernail runs one bold, opaque, bright white horizontal stripe, sharply drawn like chalk, a little above the cuticle, clearly visible even at thumbnail size. Calm, clinical, no blood. No text.",
+      "recorte": 0.04
     },
     {
       "ruta": "assets/caso-01/vinetas/sombra-office.webp",
@@ -613,9 +628,10 @@
       "ancho": 1080,
       "alto": 810,
       "maxKB": 120,
-      "semilla": 19521114,
+      "semilla": 19521154,
       "referencias": [],
-      "prompt": "Comic panel in a dark pantry with a washbasin counter: a shadow figure bends over a small silver tray where a little round white wafer capsule lies open with a trace of white powder, lit by a single narrow lamp. The figure is a completely featureless solid black shadow silhouette: no face, no hair, no visible shape of head dress, no skirt or trousers, no shoulders or hips that suggest a man or a woman, wrapped in a shapeless dark mass that merges with the darkness; its hands are also plain dark shapes with no rings, nails or sleeves. It must be impossible to tell who it is or its sex. No text."
+      "prompt": "Comic panel at night: a dark wooden pantry counter with a small silver tray on which a little round white wafer capsule lies split open with a trace of white powder, lit by a narrow pool of lamp light. Seen strictly from directly above, extreme close-up of the surface only. The only trace of the person is two hands reduced to completely flat, solid black shadow shapes entering from the edge of the frame, like cut-out silhouettes: no body, no head, no hair, no arms with sleeves, no clothing, no rings, no nails, no skin. It must be impossible to tell the sex or identity. No mirror. No text.",
+      "recorte": 0.04
     },
     {
       "ruta": "assets/caso-01/vinetas/sombra-tocador.webp",
@@ -625,9 +641,10 @@
       "ancho": 1080,
       "alto": 810,
       "maxKB": 120,
-      "semilla": 19521115,
+      "semilla": 19521155,
       "referencias": [],
-      "prompt": "Comic panel in a small dark washroom: a shadow figure washes a small silver tray under the running tap of a pedestal washbasin, water glinting, reflected only as darkness in the mirror. The figure is a completely featureless solid black shadow silhouette: no face, no hair, no visible shape of head dress, no skirt or trousers, no shoulders or hips that suggest a man or a woman, wrapped in a shapeless dark mass that merges with the darkness; its hands are also plain dark shapes with no rings, nails or sleeves. It must be impossible to tell who it is or its sex. No text."
+      "prompt": "Comic panel at night: a white porcelain washbasin with running tap water splashing over a small round silver tray held under the stream, a thin trail of white powder washing away. Seen strictly from directly above, extreme close-up of the surface only. The only trace of the person is two hands reduced to completely flat, solid black shadow shapes entering from the edge of the frame, like cut-out silhouettes: no body, no head, no hair, no arms with sleeves, no clothing, no rings, no nails, no skin. It must be impossible to tell the sex or identity. No mirror. No text.",
+      "recorte": 0.04
     }
   ],
   "audio": [
