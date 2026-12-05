@@ -69,7 +69,7 @@ test('paso 3: parejas válidas, mentiras menores y el resto', () => {
   assert.equal(menor.objecion, paso.menores.objecion);
   const diploma = responderPaso(estado, caso, { declaracion: 'D12', pista: 'P17' }).resultado;
   assert.equal(diploma.tipo, 'rechazado');
-  assert.equal(diploma.objecion, paso.objecion);
+  assert.equal(diploma.objecion, paso.menores.objecion);
 });
 
 test('paso 5: basta una subrespuesta mal para rechazar', () => {
@@ -77,10 +77,11 @@ test('paso 5: basta una subrespuesta mal para rechazar', () => {
   assert.equal(salida.resultado.tipo, 'rechazado');
 });
 
-test('paso 6: sin objeción en los documentos', () => {
+test('paso 6: un nombre equivocado recibe su objeción', () => {
   const salida = responderPaso(enPaso(6), caso, { opcion: 'beatriz' });
   assert.equal(salida.resultado.tipo, 'rechazado');
-  assert.equal(salida.resultado.objecion, null);
+  assert.equal(salida.resultado.objecion, datos.acusacion.pasos[5].objecion);
+  assert.ok(salida.resultado.objecion);
 });
 
 test('la secuencia correcta resuelve y entrega el desenlace', () => {

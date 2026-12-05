@@ -1,0 +1,593 @@
+{
+  "caso": "caso-01",
+  "salida": "public",
+  "modeloImagen": "gemini-3.1-flash-image",
+  "modeloAudio": "lyria-3-clip-preview",
+  "biblia": "Full-bleed painting that fills the entire canvas edge to edge: no panel border, no black frame line, no paper margin, no vignette frame. Classic mid-century noir graphic novel art, hand painted: fine, thin, nervous ink linework (never heavy uniform comic outlines) over rich painterly ink wash and gouache, clearly visible expressive brushstrokes, soft pigment pooling and subtle aged-paper grain across the whole image, elegant chiaroscuro with deep shadows. Fixed palette: slate night blue, deep charcoal, mahogany wood, warm amber-ochre tungsten lamp light. Setting: a mountain coffee hacienda in Caldas, Colombia, 1952, on a rainy night. Absolutely no 3D render look, no anime, no flat vector shading, no modern photorealism, no neon lighting. No watermark, no caption, no signature.",
+  "imagenes": [
+    {
+      "ruta": "assets/caso-01/retratos/mondragon-neutro.webp",
+      "tipo": "retrato",
+      "ancla": true,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520917,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Inspector Héctor Mondragón, a Colombian police inspector aged 46 to 50. Angular face, calm analytical gaze, thin trimmed moustache, dark hair combed back with grey temples. Grey-brown three-piece suit, ivory shirt, sober dark tie, dark grey trench coat resting over his shoulders. No glasses. Neutral expression, face at rest, calm eyes."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/mondragon-reservado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520918,
+      "referencias": [
+        "assets/caso-01/retratos/mondragon-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/mondragon-alterado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520919,
+      "referencias": [
+        "assets/caso-01/retratos/mondragon-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/mondragon-quebrado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520920,
+      "referencias": [
+        "assets/caso-01/retratos/mondragon-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/beatriz-neutro.webp",
+      "tipo": "retrato",
+      "ancla": true,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520921,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Beatriz Villanueva, a Colombian woman aged 26 to 28. Fine features, elegant and restrained bearing, dark brown hair in soft 1952 waves reaching the neck. Sober wine-red evening dress with an elegant high collar, discreet short pearl necklace. No glasses. Neutral expression, face at rest, calm eyes.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, age, hair, clothing, jewellery, pose, framing and ink-and-gouache technique. Replace the whole background with a plain, dark, neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no doors, windows, walls, wood panelling, furniture or lamp objects. Remove any border, frame line or paper margin so the painting reaches all four edges."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/beatriz-reservado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520922,
+      "referencias": [
+        "assets/caso-01/retratos/beatriz-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/beatriz-alterado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520923,
+      "referencias": [
+        "assets/caso-01/retratos/beatriz-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/beatriz-quebrado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520924,
+      "referencias": [
+        "assets/caso-01/retratos/beatriz-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/isabel-neutro.webp",
+      "tipo": "retrato",
+      "ancla": true,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520925,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Doctora Isabel Montoya, a Colombian woman aged 45 to 48. Serene, warm and firm presence. She wears NO glasses. Black hair with fine silver strands in a tidy low bun. Dark moss-green tailored suit, cream blouse with closed collar, one small golden brooch. Neutral expression, face at rest, calm eyes.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, age, hair, clothing, jewellery, pose, framing and ink-and-gouache technique. Replace the whole background with a plain, dark, neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no doors, windows, walls, wood panelling, furniture or lamp objects. Remove any border, frame line or paper margin so the painting reaches all four edges.",
+      "recorte": 0.035
+    },
+    {
+      "ruta": "assets/caso-01/retratos/isabel-reservado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520926,
+      "referencias": [
+        "assets/caso-01/retratos/isabel-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/isabel-alterado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520927,
+      "referencias": [
+        "assets/caso-01/retratos/isabel-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/isabel-quebrado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520928,
+      "referencias": [
+        "assets/caso-01/retratos/isabel-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/lorenzo-neutro.webp",
+      "tipo": "retrato",
+      "ancla": true,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520929,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Lorenzo Gaviria, a Colombian businessman aged 52 to 56. Somewhat heavy build, weathered face with slight worried bags under the eyes, salt-and-pepper hair combed back. Slightly worn charcoal-grey double-breasted suit, white shirt, burgundy tie with a tie pin. No glasses, clean upper lip. Neutral expression, face at rest, calm eyes.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, age, hair, clothing, jewellery, pose, framing and ink-and-gouache technique. Replace the whole background with a plain, dark, neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no doors, windows, walls, wood panelling, furniture or lamp objects. Remove any border, frame line or paper margin so the painting reaches all four edges.",
+      "recorte": 0.035
+    },
+    {
+      "ruta": "assets/caso-01/retratos/lorenzo-reservado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520930,
+      "referencias": [
+        "assets/caso-01/retratos/lorenzo-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/lorenzo-alterado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520931,
+      "referencias": [
+        "assets/caso-01/retratos/lorenzo-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/lorenzo-quebrado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520932,
+      "referencias": [
+        "assets/caso-01/retratos/lorenzo-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/rodrigo-neutro.webp",
+      "tipo": "retrato",
+      "ancla": true,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520933,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Rodrigo Salcedo, a Colombian lawyer aged 38 to 42. Thin and meticulous, tense expression, black hair with an impeccable side parting. He wears thin 1950s tortoiseshell glasses. Dark navy suit with waistcoat, white shirt, grey-blue tie. Clean shaven. Neutral expression, face at rest, calm eyes.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, age, hair, clothing, jewellery, pose, framing and ink-and-gouache technique. Replace the whole background with a plain, dark, neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no doors, windows, walls, wood panelling, furniture or lamp objects. Remove any border, frame line or paper margin so the painting reaches all four edges.",
+      "recorte": 0.035
+    },
+    {
+      "ruta": "assets/caso-01/retratos/rodrigo-reservado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520934,
+      "referencias": [
+        "assets/caso-01/retratos/rodrigo-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/rodrigo-alterado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520935,
+      "referencias": [
+        "assets/caso-01/retratos/rodrigo-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/rodrigo-quebrado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520936,
+      "referencias": [
+        "assets/caso-01/retratos/rodrigo-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/carmen-neutro.webp",
+      "tipo": "retrato",
+      "ancla": true,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520937,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Carmen Vélez, a Colombian concert pianist aged 31 to 35. Artistic and melancholic air, fair complexion, very dark brown hair in a loose soft updo (looser than a tight bun). Elegant dark petrol-blue recital dress with a light lace shawl over the shoulders. No glasses. Neutral expression, face at rest, calm eyes.",
+      "correccion": "Edit the reference image. Keep exactly the same person, face, age, hair, clothing, jewellery, pose, framing and ink-and-gouache technique. Replace the whole background with a plain, dark, neutral painted wash (slate night blue and deep charcoal) with one soft warm amber halo on the right side: no doors, windows, walls, wood panelling, furniture or lamp objects. Remove any border, frame line or paper margin so the painting reaches all four edges."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/carmen-reservado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520938,
+      "referencias": [
+        "assets/caso-01/retratos/carmen-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/carmen-alterado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520939,
+      "referencias": [
+        "assets/caso-01/retratos/carmen-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/carmen-quebrado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520940,
+      "referencias": [
+        "assets/caso-01/retratos/carmen-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/clodomiro-neutro.webp",
+      "tipo": "retrato",
+      "ancla": true,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520941,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Plain dark neutral painted background with one soft warm halo on one side; no doors, windows, walls or furniture. No text anywhere. Subject: Clodomiro Pérez, an elderly Colombian butler aged 63 to 67. Thin, slightly stooped shoulders, completely white hair, neat white moustache, eyes slightly narrowed from weak near sight. Impeccable black service jacket, white shirt, black bow tie. No glasses. Neutral expression, face at rest, calm eyes.",
+      "recorte": 0.032
+    },
+    {
+      "ruta": "assets/caso-01/retratos/clodomiro-reservado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520942,
+      "referencias": [
+        "assets/caso-01/retratos/clodomiro-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: closed mouth, eyes glancing slightly aside, a guarded posture."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/clodomiro-alterado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520943,
+      "referencias": [
+        "assets/caso-01/retratos/clodomiro-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: furrowed brow, tense jaw, shoulders tight."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/clodomiro-quebrado.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520944,
+      "referencias": [
+        "assets/caso-01/retratos/clodomiro-neutro.webp"
+      ],
+      "prompt": "Using the reference image, keep exactly the same person, face, hair, clothing, framing, lighting, background and ink-and-gouache technique. Change only the facial expression and a subtle posture: lowered gaze, slumped shoulders, an expression of someone whose defence has fallen."
+    },
+    {
+      "ruta": "assets/caso-01/retratos/marulanda-neutro.webp",
+      "tipo": "retrato",
+      "ancla": false,
+      "proporcion": "3:4",
+      "ancho": 600,
+      "alto": 800,
+      "maxKB": 80,
+      "semilla": 19520945,
+      "referencias": [],
+      "prompt": "Vertical 3:4 portrait. Medium close-up (chest and shoulders), three-quarter view, head in the upper third. Dark neutral background with a soft warm halo on one side. No text anywhere. Subject: Doctor Marulanda, a taciturn Colombian forensic physician. Damp dark overcoat, reserved expression. No glasses. Neutral expression, face at rest, calm eyes."
+    },
+    {
+      "ruta": "assets/caso-01/objetos/P04-panuelo-bv.webp",
+      "tipo": "objeto",
+      "ancla": true,
+      "proporcion": "1:1",
+      "ancho": 768,
+      "alto": 768,
+      "maxKB": 60,
+      "semilla": 19520946,
+      "referencias": [],
+      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. An ivory linen handkerchief folded in half, with the initials \"B.V.\" embroidered in dark blue thread in one corner. No other writing."
+    },
+    {
+      "ruta": "assets/caso-01/objetos/P05-borrador.webp",
+      "tipo": "objeto",
+      "ancla": true,
+      "proporcion": "1:1",
+      "ancho": 768,
+      "alto": 768,
+      "maxKB": 60,
+      "semilla": 19520947,
+      "referencias": [],
+      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. An opened cream envelope printed with \"Salcedo, abogados\" and, half pulled out of it, a typewritten 1952 legal draft on aged cream paper. A pencil note reads \"Notaría, jueves 18\". The typed body is only fine indistinct lines.",
+      "recorte": 0.05
+    },
+    {
+      "ruta": "assets/caso-01/objetos/P06-agenda.webp",
+      "tipo": "objeto",
+      "ancla": true,
+      "proporcion": "1:1",
+      "ancho": 768,
+      "alto": 768,
+      "maxKB": 60,
+      "semilla": 19520948,
+      "referencias": [],
+      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. An open desk diary on aged cream paper. The page heading reads \"Miércoles 17\" and, in firm blue-black handwriting, \"8 a. m. Dr. Ocampo. Guardarle un sello. Cigarrera\". No other writing."
+    },
+    {
+      "ruta": "assets/caso-01/objetos/P09-libreta-llamadas.webp",
+      "tipo": "objeto",
+      "ancla": true,
+      "proporcion": "1:1",
+      "ancho": 768,
+      "alto": 768,
+      "maxKB": 60,
+      "semilla": 19520949,
+      "referencias": [],
+      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. A worn hand-stitched brown leather call book lying open, with three neat handwritten entries in blue-black ink and nothing else: \"5:40  Don Augusto, Manizales, Dr. Ocampo\" / \"8:30  Don Lorenzo, Manizales\" / \"11:20  Dr. Salcedo, policía\".",
+      "recorte": 0.045
+    },
+    {
+      "ruta": "assets/caso-01/objetos/P17-carta-bogota.webp",
+      "tipo": "objeto",
+      "ancla": true,
+      "proporcion": "1:1",
+      "ancho": 768,
+      "alto": 768,
+      "maxKB": 60,
+      "semilla": 19520950,
+      "referencias": [],
+      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. A folded official 1952 letter on aged cream paper with a sober letterhead that reads \"Bogotá\" and the typed date \"25 de julio de 1952\". The body is only fine indistinct typewritten lines. A faded round stamp without readable text."
+    },
+    {
+      "ruta": "assets/caso-01/objetos/P19-programa-carmen.webp",
+      "tipo": "objeto",
+      "ancla": true,
+      "proporcion": "1:1",
+      "ancho": 768,
+      "alto": 768,
+      "maxKB": 60,
+      "semilla": 19520951,
+      "referencias": [],
+      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. A 1952 piano recital programme on cream card in classic typography, with these lines only: \"9:15 Mozart, Fantasía en re menor\" / \"9:32 Chopin, dos mazurcas\" / \"9:50 Schubert, Impromptu\" / \"10:10 Chopin, Nocturno\" / \"10:17 Chopin, Polonesa\" where the last time is struck through in pencil and \"10:25\" is pencilled above it. At the top of the card, above the printed list, a handwritten pencil note reads \"Ensayo, 5:30 a 6:55. B. pasa las hojas.\"",
+      "correccion": "Edit the reference image. Keep everything exactly as it is, including every printed line and the pencil correction. Only add, at the top of the card above the printed list, a handwritten pencil note that reads exactly \"Ensayo, 5:30 a 6:55. B. pasa las hojas.\"",
+      "recorte": 0.048
+    },
+    {
+      "ruta": "assets/caso-01/fondos/cap1-biblioteca.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1600,
+      "alto": 900,
+      "maxKB": 180,
+      "semilla": 19520952,
+      "referencias": [
+        "assets/caso-01/objetos/P04-panuelo-bv.webp",
+        "assets/caso-01/objetos/P05-borrador.webp"
+      ],
+      "prompt": "Wide 16:9 scene, point of interest centred. The library of the hacienda at one in the morning: Persian rug, mahogany desk with a full glass of cognac, leather armchair with a small folded ivory handkerchief, a glass door to a covered gallery standing wide open, rain outside, wet strip of carpet. No body, no people. Any object shown in a reference image must appear as exactly that same object."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/cap2-sala-de-estar.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1600,
+      "alto": 900,
+      "maxKB": 180,
+      "semilla": 19520953,
+      "referencias": [],
+      "prompt": "Wide 16:9 scene, point of interest centred. The sitting room at two in the morning: lit fireplace, a coffee service, one chair with its back to the fire, rain on the windows. No people."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/cap3-casa-de-noche.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1600,
+      "alto": 900,
+      "maxKB": 180,
+      "semilla": 19520954,
+      "referencias": [
+        "assets/caso-01/objetos/P09-libreta-llamadas.webp"
+      ],
+      "prompt": "Wide 16:9 scene, point of interest centred. The hacienda hallway at half past three in the morning: a telephone on a small table with an open leather call book, a staircase, lamp light and long shadows. No people. Any object shown in a reference image must appear as exactly that same object."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/cap4-biblioteca-amanecer.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1600,
+      "alto": 900,
+      "maxKB": 180,
+      "semilla": 19520955,
+      "referencias": [],
+      "prompt": "Wide 16:9 scene, point of interest centred. The same library at six in a sunless dawn: gallery door closed, dark damp patch on the rug, several empty chairs placed at different distances. No body, no people."
+    },
+    {
+      "ruta": "assets/caso-01/fondos/epilogo-dispensario.webp",
+      "tipo": "fondo",
+      "ancla": false,
+      "proporcion": "16:9",
+      "ancho": 1600,
+      "alto": 900,
+      "maxKB": 180,
+      "semilla": 19520956,
+      "referencias": [],
+      "prompt": "Wide 16:9 scene, point of interest centred. A rural dispensary on a coffee mountain at early morning, a quiet queue of peasant families waiting, a 1950s black car stopped on the dirt road."
+    }
+  ],
+  "audio": [
+    {
+      "ruta": "assets/caso-01/audio/lluvia-noche.ogg",
+      "formato": "ogg",
+      "bucle": true,
+      "segundos": 30,
+      "prompt": "Seamless ambient loop of steady night rain on a tile roof and window glass in the mountains. No thunder, no voices, no melody."
+    },
+    {
+      "ruta": "assets/caso-01/audio/lluvia-noche.mp3",
+      "formato": "mp3",
+      "bucle": true,
+      "segundos": 30,
+      "prompt": "Seamless ambient loop of steady night rain on a tile roof and window glass in the mountains. No thunder, no voices, no melody."
+    },
+    {
+      "ruta": "assets/caso-01/audio/tension-interrogatorio.ogg",
+      "formato": "ogg",
+      "bucle": true,
+      "segundos": 30,
+      "prompt": "Seamless ambient loop of quiet tension: low sustained strings and slow soft pulses, no recognisable melody, no drums."
+    },
+    {
+      "ruta": "assets/caso-01/audio/tension-interrogatorio.mp3",
+      "formato": "mp3",
+      "bucle": true,
+      "segundos": 30,
+      "prompt": "Seamless ambient loop of quiet tension: low sustained strings and slow soft pulses, no recognisable melody, no drums."
+    },
+    {
+      "ruta": "assets/caso-01/audio/piano.ogg",
+      "formato": "ogg",
+      "bucle": true,
+      "segundos": 30,
+      "prompt": "Seamless loop of slow solo piano in a minor key, melancholic and sparse, an original theme that quotes no existing piece."
+    },
+    {
+      "ruta": "assets/caso-01/audio/piano.mp3",
+      "formato": "mp3",
+      "bucle": true,
+      "segundos": 30,
+      "prompt": "Seamless loop of slow solo piano in a minor key, melancholic and sparse, an original theme that quotes no existing piece."
+    }
+  ]
+}

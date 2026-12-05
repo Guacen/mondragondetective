@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Las Memorias del Inspector Mondragón</title>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="module" src="/src/ui/fuentes.js"></script>
 <style>
 :root {
   --cream:#f5efe2; --cream2:#ede4d0; --cream3:#ddd0b3; --cream4:#c8b898;
@@ -150,36 +150,6 @@ body{background:#0a0804;font-family:'Cormorant Garamond',serif;color:var(--ink);
   <div class="coll-footer">Las Memorias del Inspector Mondragón · Colombia, 1952–1954</div>
 </div>
 
-<script>
-const SAVE_KEY = 'mondragon_save';
-
-function loadStats(){
-  let persistent = { totalScore:0, casesSolved:0, accuracy:[] };
-  try {
-    const s = localStorage.getItem(SAVE_KEY);
-    if(s) persistent = {...persistent, ...JSON.parse(s)};
-  } catch(e){}
-
-  document.getElementById('det-cases-solved').textContent = persistent.casesSolved;
-  document.getElementById('det-total-score').textContent = persistent.totalScore;
-  const acc = persistent.accuracy;
-  document.getElementById('det-accuracy').textContent = acc.length
-    ? Math.round(acc.reduce((a,b)=>a+b,0)/acc.length)+'%' : '—';
-
-  if(persistent.casesSolved > 0){
-    document.getElementById('cc1-solved').style.display = 'block';
-  }
-
-  const pts = persistent.totalScore;
-  const rank = pts < 50 ? 'Detective Novato · Rango I'
-    : pts < 150 ? 'Inspector de Campo · Rango II'
-    : pts < 300 ? 'Inspector Senior · Rango III'
-    : pts < 500 ? 'Inspector Jefe · Rango IV'
-    : 'Inspector Legendario · Rango V';
-  document.getElementById('det-rank').textContent = rank;
-}
-
-loadStats();
-</script>
+<script type="module" src="/src/ui/coleccion.js"></script>
 </body>
 </html>

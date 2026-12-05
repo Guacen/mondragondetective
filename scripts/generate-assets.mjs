@@ -2,9 +2,15 @@
 // Herramienta de desarrollo. La clave se lee de .env.local y nunca se imprime ni llega a Vite.
 // Uso:  node scripts/generate-assets.mjs --preflight
 //       node scripts/generate-assets.mjs --probe=<modelo-de-imagen>
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+//       node scripts/generate-assets.mjs --anclas [--forzar]
+//       node scripts/generate-assets.mjs --solo=<ruta,ruta> [--forzar]
+//       node scripts/generate-assets.mjs --corregir=<ruta,ruta>   (edita la imagen actual)
+//       node scripts/generate-assets.mjs --reconvertir      (recorta y reconvierte; no usa la API)
+//       node scripts/generate-assets.mjs --solo-listar      (no usa la API)
+import { readFileSync, mkdirSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -87,12 +93,124 @@ async function probe(key, model) {
   save('referencia', edit);
 }
 
+const leerPrompts = () => JSON.parse(readFileSync(join(ROOT, 'scripts/assets-prompts.json'), 'utf8'));
+// Los originales se guardan fuera de public/: son la referencia de las variaciones.
+const originalDe = (caso, ruta) => join(ROOT, 'assets-originales', caso, `${basename(ruta, '.webp')}.jpg`);
+
+// Reescribe la lista de archivos que el juego puede pedir.
+function listar(caso) {
+  const publico = join(ROOT, 'public');
+  const base = join(publico, 'assets', caso);
+  const rutas = !existsSync(base) ? [] : readdirSync(base, { recursive: true })
+    .map((n) => join(base, n))
+    .filter((f) => statSync(f).isFile() && /\.(webp|mp3|ogg)$/.test(f))
+    .map((f) => relative(publico, f))
+    .sort();
+  writeFileSync(join(ROOT, 'src/data', caso, 'recursos-disponibles.js'),
+    `export default ${JSON.stringify({ rutas }, null, 2)};\n`);
+  console.log(`Recursos disponibles: ${rutas.length}`);
+}
+
+// Convierte a WebP bajando la calidad hasta respetar el peso máximo.
+function aWebp(origen, destino, { ancho, alto, maxKB, recorte = 0 }) {
+  mkdirSync(dirname(destino), { recursive: true });
+  // `recorte` quita esa fracción de cada borde (marcos que el modelo a veces añade).
+  let corte = [];
+  if (recorte) {
+    const info = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', origen]).toString();
+    const [w, h] = ['pixelWidth', 'pixelHeight'].map((k) => Number(info.match(new RegExp(`${k}: (\\d+)`))[1]));
+    const [x, y] = [Math.round(w * recorte), Math.round(h * recorte)];
+    corte = ['-crop', String(x), String(y), String(w - 2 * x), String(h - 2 * y)];
+  }
+  for (let q = 86; ; q -= 8) {
+    execFileSync('cwebp', ['-quiet', '-q', String(q), ...corte, '-resize', String(ancho), String(alto), origen, '-o', destino]);
+    const kb = statSync(destino).size / 1024;
+    if (kb <= maxKB || q <= 38) return { kb: Math.round(kb), q };
+  }
+}
+
+async function generar(key, { filtro, forzar, corregir = false }) {
+  const cfg = leerPrompts();
+  const lote = cfg.imagenes.filter(filtro);
+  if (!lote.length) throw new Error('Ninguna imagen coincide.');
+  mkdirSync(join(ROOT, 'assets-originales', cfg.caso), { recursive: true });
+  let fallos = 0;
+
+  for (const [i, item] of lote.entries()) {
+    const destino = join(ROOT, cfg.salida, item.ruta);
+    const original = originalDe(cfg.caso, item.ruta);
+    const etiqueta = `[${i + 1}/${lote.length}] ${basename(item.ruta)}`;
+    if (!forzar && existsSync(destino)) { console.log(`${etiqueta}: ya existe`); continue; }
+    try {
+      const referencias = item.referencias.map((r) => {
+        const f = join(ROOT, cfg.salida, r);
+        if (!existsSync(f)) throw new Error(`falta la referencia ${basename(r)}`);
+        return { inlineData: { mimeType: 'image/webp', data: readFileSync(f).toString('base64') } };
+      });
+      if (corregir) {
+        if (!item.correccion) throw new Error('no tiene campo "correccion"');
+        referencias.length = 0;
+        referencias.push({ inlineData: { mimeType: 'image/jpeg', data: readFileSync(original).toString('base64') } });
+      }
+      const data = await conReintentos(() => call(key, `models/${cfg.modeloImagen}:generateContent`, {
+        contents: [{ parts: [...referencias, { text: `${cfg.biblia}\n\n${corregir ? item.correccion : item.prompt}` }] }],
+        generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: item.proporcion }, seed: item.semilla },
+      }));
+      const imagen = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+      if (!imagen) throw new Error(`sin imagen (${data.candidates?.[0]?.finishReason ?? 'sin motivo'})`);
+      writeFileSync(original, Buffer.from(imagen.data, 'base64'));
+      const { kb, q } = aWebp(original, destino, item);
+      console.log(`${etiqueta}: ${kb} KB (calidad ${q})`);
+    } catch (error) {
+      fallos += 1;
+      console.error(`${etiqueta}: ${error.message.replaceAll(key, '[clave]')}`);
+    }
+  }
+  listar(cfg.caso);
+  if (fallos) process.exitCode = 1;
+}
+
+async function conReintentos(fn) {
+  for (let intento = 1; ; intento += 1) {
+    try { return await fn(); } catch (error) {
+      if (intento >= 3 || !/HTTP (429|5\d\d)/.test(error.message)) throw error;
+      await new Promise((r) => setTimeout(r, intento * 15000));
+    }
+  }
+}
+
+// Reaplica recorte y compresión a partir de los originales guardados.
+function reconvertir() {
+  const cfg = leerPrompts();
+  for (const item of cfg.imagenes) {
+    const original = originalDe(cfg.caso, item.ruta);
+    if (existsSync(original)) aWebp(original, join(ROOT, cfg.salida, item.ruta), item);
+  }
+  listar(cfg.caso);
+}
+
 const arg = process.argv[2] ?? '';
+const forzar = process.argv.includes('--forzar');
+if (arg === '--solo-listar') {
+  listar(leerPrompts().caso);
+  process.exit(0);
+}
+if (arg === '--reconvertir') {
+  reconvertir();
+  process.exit(0);
+}
 const key = readKey();
 try {
   if (arg === '--preflight') await preflight(key);
   else if (arg.startsWith('--probe=')) await probe(key, arg.slice('--probe='.length));
-  else console.log('Opciones: --preflight | --probe=<modelo>');
+  else if (arg === '--anclas') await generar(key, { filtro: (i) => i.ancla, forzar });
+  else if (arg.startsWith('--solo=')) {
+    const pedidas = arg.slice('--solo='.length).split(',');
+    await generar(key, { filtro: (i) => pedidas.some((p) => i.ruta.endsWith(p)), forzar });
+  } else if (arg.startsWith('--corregir=')) {
+    const pedidas = arg.slice('--corregir='.length).split(',');
+    await generar(key, { filtro: (i) => pedidas.some((p) => i.ruta.endsWith(p)), forzar: true, corregir: true });
+  } else console.log('Opciones: --preflight | --probe=<modelo> | --anclas | --solo=<rutas> | --corregir=<rutas> | --reconvertir | --solo-listar');
 } catch (error) {
   console.error(error.message.replaceAll(key, '[clave]'));
   process.exit(1);

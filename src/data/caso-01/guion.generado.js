@@ -3,8 +3,8 @@ export default {
   "id": "caso-01",
   "fuentes": {
     "01": "6b5c88b383f026bb9892a7b8d2720c0052261095749cfeb86bfbd1421a13c09c",
-    "02": "59d6ea4a30a2aa067bd8ee9bfa6765dcd9933290689a0133555b926f1ce9caec",
-    "03": "86d1a890e255cbb09030dabafb2fc45ea5e0b250b2012a25025a7d1529d87e22"
+    "02": "442ababb8968efcf4b13f9035dfdbc995ea4d9e2f1bc48e1102206529930d7fe",
+    "03": "7784779c94d926fd59e0e07ef8bd8a752df2ce3e2dab9d832ee3041497265e1e"
   },
   "capitulos": [
     {
@@ -1545,7 +1545,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Isabel",
-          "texto": "*Se quita los lentes y los limpia durante un rato largo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Y de lo primero a lo que usted está pensando hay un trecho que tendrá que caminar.»"
+          "texto": "*Se desprende el broche del cuello, lo mira durante un rato largo y vuelve a prenderlo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Y de lo primero a lo que usted está pensando hay un trecho que tendrá que caminar.»"
         }
       ]
     },
@@ -2685,6 +2685,10 @@ export default {
             [
               "D06",
               "P19"
+            ],
+            [
+              "D12",
+              "P17"
             ]
           ],
           "objecion": "«Una mentira, sí. ¿Es la que importa?»"
@@ -2824,7 +2828,7 @@ export default {
           }
         ],
         "correcta": "isabel",
-        "objecion": null
+        "objecion": "«Sus propias pruebas contradicen ese nombre. Revise quién reúne el método, el momento y el motivo.»"
       }
     ]
   },

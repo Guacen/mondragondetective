@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El Tren de las Tres · Inspector Mondragón</title>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="module" src="/src/ui/fuentes.js"></script>
 <style>
 :root{
   --cream:#f5efe2;--gold:#b8860b;--gold2:#d4a017;
@@ -35,7 +35,7 @@ h1{font-family:'IM Fell English',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:
 
 .notify-form{display:flex;gap:.5rem;margin-bottom:2.5rem;}
 .notify-input{
-  flex:1;background:rgba(245,239,226,.06);border:1px solid rgba(184,134,11,.3);
+  flex:1;min-width:0;min-height:44px;background:rgba(245,239,226,.06);border:1px solid rgba(184,134,11,.3);
   color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:.95rem;
   padding:.65rem .9rem;outline:none;
 }
@@ -75,8 +75,8 @@ h1{font-family:'IM Fell English',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:
     </p>
   </div>
 
-  <form class="notify-form" onsubmit="handleNotify(event)">
-    <input class="notify-input" type="email" placeholder="Su correo para recibir aviso" id="notify-email">
+  <form class="notify-form" data-asunto="Aviso%20Caso%20II" data-cuerpo="Notificarme%20cuando%20El%20Tren%20de%20las%20Tres%20esté%20disponible.%20Email%3A%20">
+    <input class="notify-input" type="email" placeholder="Su correo para recibir aviso" aria-label="Su correo para recibir aviso" id="notify-email">
     <button class="notify-btn" type="submit">Notificarme</button>
   </form>
 
@@ -84,12 +84,6 @@ h1{font-family:'IM Fell English',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:
   <div class="bottom-line"></div>
 </div>
 
-<script>
-function handleNotify(e){
-  e.preventDefault();
-  const email = document.getElementById('notify-email').value;
-  if(email) window.location.href = `mailto:mondragón@ejemplo.com?subject=Aviso%20Caso%20II&body=Notificarme%20cuando%20El%20Tren%20de%20las%20Tres%20esté%20disponible.%20Email%3A%20${encodeURIComponent(email)}`;
-}
-</script>
+<script type="module" src="/src/ui/proximamente.js"></script>
 </body>
 </html>

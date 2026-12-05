@@ -1,0 +1,2 @@
+// Lista pura de acciones de la interfaz (la importan las pruebas).
+export const NOMBRES_ACCIONES = ['abrir-grupo', 'volver-capitulo', 'ver-tema', 'avanzar', 'releer-apertura', 'pestana', 'abrir-prueba', 'elegir-pieza', 'mostrar-prueba', 'relacionar', 'abrir-ayudas', 'pagar-ayuda', 'cerrar-dialogo', 'empezar-de-nuevo', 'confirmar-reinicio', 'abrir-acusacion', 'responder-paso', 'reintentar', 'volver-notas', 'sala-plano', 'abrir-sonido', 'alternar-sonido'];

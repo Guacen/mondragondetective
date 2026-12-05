@@ -326,7 +326,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### CF-ISA-6 · El diploma
 `cap:3 · pide:D12,P17`
 **Mondragón:** «En Bogotá no figura título suyo, ni registrado ni convalidado.»
-**Isabel:** *Se quita los lentes y los limpia durante un rato largo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Y de lo primero a lo que usted está pensando hay un trecho que tendrá que caminar.»
+**Isabel:** *Se desprende el broche del cuello, lo mira durante un rato largo y vuelve a prenderlo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Y de lo primero a lo que usted está pensando hay un trecho que tendrá que caminar.»
 
 ### Confrontación que no encaja
 **Isabel:** «Con gusto le ayudo, pero no veo qué relación tiene.» `conf:-1`

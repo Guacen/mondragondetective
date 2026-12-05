@@ -1,0 +1,96 @@
+/* Tokens heredados de la colección más la paleta noir: lámpara cálida contra lluvia azul. */
+:root {
+  --cream: #f5efe2; --cream2: #ede4d0; --cream3: #ddd0b3; --cream4: #c8b898;
+  --ink: #1c1409; --ink2: #3a2a12; --ink3: #5c4a28;
+  --burgundy: #6b1a2a; --burg2: #8b2a3a;
+  --gold: #b8860b; --gold2: #d4a017; --gold3: #f0c040;
+  --teal: #1a4a4a; --teal2: #2a6a6a; --teal3: #3a8a8a;
+  --shadow: rgba(28, 20, 9, 0.18); --shadow2: rgba(28, 20, 9, 0.08); --shadow3: rgba(28, 20, 9, 0.38);
+  --paper: #fdf6e8; --paper2: #f5ead0;
+
+  --noche: #0c1118;
+  --noche2: #141c28;
+  --lluvia: #1d3350;
+  --lluvia2: #9cb4cf;
+  --lampara: #e0a24a;
+  --claro-tenue: rgba(245, 239, 226, 0.78);
+
+  --f-titulo: 'IM Fell English', serif;
+  --f-texto: 'Cormorant Garamond', serif;
+  --f-rotulo: 'Josefin Sans', sans-serif;
+
+  --toque: 44px;
+  --margen: 0.75rem;
+  --seguro-arriba: env(safe-area-inset-top, 0px);
+  --seguro-abajo: env(safe-area-inset-bottom, 0px);
+  --seguro-izq: env(safe-area-inset-left, 0px);
+  --seguro-der: env(safe-area-inset-right, 0px);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  background: var(--noche);
+  color: var(--cream);
+  font-family: var(--f-texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* Fondo de tinta: la lámpara a la izquierda, la lluvia a la derecha. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 50% at 8% -6%, rgba(224, 162, 74, 0.22), transparent 70%),
+    radial-gradient(ellipse 85% 70% at 108% 28%, rgba(61, 100, 148, 0.34), transparent 70%),
+    repeating-linear-gradient(104deg, transparent 0 17px, rgba(156, 180, 207, 0.035) 17px 18px);
+}
+
+ul, ol { list-style: none; }
+
+img { display: block; max-width: 100%; }
+
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: 400; line-height: 1.2; }
+
+button, input, textarea { font: inherit; color: inherit; }
+
+button, [data-accion], a { min-height: var(--toque); min-width: var(--toque); }
+
+button { cursor: pointer; touch-action: manipulation; }
+
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+a { display: inline-flex; align-items: center; color: inherit; }
+
+fieldset { border: 0; min-width: 0; }
+
+:focus-visible { outline: 3px solid var(--lampara); outline-offset: 2px; }
+
+[tabindex="-1"]:focus:not(button) { outline: none; }
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

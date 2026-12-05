@@ -46,7 +46,8 @@ export default {
       isabel: retratos('isabel'),
       rodrigo: retratos('rodrigo'),
       carmen: retratos('carmen'),
-      marulanda: retratos('marulanda'),
+      marulanda: { neutro: `${R}/retratos/marulanda-neutro.webp` },
+      mondragon: retratos('mondragon'),
     },
     fondos: {
       1: `${R}/fondos/cap1-biblioteca.webp`,

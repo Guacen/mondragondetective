@@ -100,7 +100,7 @@ Objeción: «Me describe una presencia. ¿La demuestra o la supone?»
 Se elige una declaración y una pista.
 
 Valen: D08 con P13, D09 con P12, D10 con P19, D07 con P05, D11 con P14.
-Para D01, D02, D03, D04, D05 o D06 con su desmentido: «Una mentira, sí. ¿Es la que importa?»
+Para D01, D02, D03, D04, D05, D06 o D12 con su desmentido: «Una mentira, sí. ¿Es la que importa?»
 Para cualquier otra pareja: «Una cosa no contradice a la otra.»
 
 ### 4. ¿Qué evitaba, y desde cuándo?
@@ -135,6 +135,8 @@ Objeción: «Mientras eso siga en pie, un juez dudará.»
 
 ### 6. Nombre
 Beatriz Villanueva, Lorenzo Gaviria, **Isabel Montoya**, Rodrigo Salcedo, Carmen Vélez, Clodomiro Pérez.
+
+Objeción: «Sus propias pruebas contradicen ese nombre. Revise quién reúne el método, el momento y el motivo.»
 
 ### Errores
 - Cada paso rechazado suma un error, con la objeción de ese paso. Mondragón no dice si falló la afirmación o las pruebas.

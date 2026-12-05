@@ -22,3 +22,6 @@ dist/
 .claude/
 .vscode/
 .idea/
+
+# Originales sin comprimir de las ilustraciones generadas
+assets-originales/
