@@ -14,7 +14,6 @@ export const UI = {
   defender: 'Defender este paso',
   cancelar: 'Cancelar',
   volverColeccion: 'Volver a la colección',
-  ayudas: 'Ayudas',
   sonido: 'Sonido',
   silencio: 'Silencio',
   volumen: 'Volumen',
@@ -24,9 +23,11 @@ export const UI = {
   visto: 'visto',
   releer: 'Releer la apertura',
   plegar: 'Plegar la apertura',
-  ayudaDel: 'Ayuda del',
   pruebas: 'Pruebas',
   deducciones: 'Deducciones',
+  deduccion: 'Deducción',
+  pista: 'Pista',
+  declaracion: 'Declaración',
   pasosFijados: 'Pasos defendidos',
   errores: 'Errores',
   incompleto: 'Falta completar la respuesta.',
@@ -34,7 +35,51 @@ export const UI = {
   retratoDe: 'Retrato de',
   partidaIlegible: 'No se pudo leer la partida guardada. Empieza una nueva.',
   errorCarga: 'No se pudo abrir el caso. Recargue la página.',
+
+  // Viñetas
+  siguiente: 'Siguiente',
+  verTodo: 'Ver todo',
+  toqueContinuar: 'Toque para continuar',
+  novedad: 'Nuevo',
+  careo: 'Careo',
+  listaObjetos: 'Ver como lista',
+  ocultarLista: 'Ocultar la lista',
+  sombraOffice: 'Una sombra en el office',
+
+  // Libreta
+  preguntas: 'Preguntas',
+  misNotas: 'Mis notas',
+  ranuraVacia: 'Ranura vacía',
+  ayudaSuave: 'Ayuda suave',
+  ayudaDirecta: 'Ayuda directa',
+  primeroSuave: 'Antes hay que ver la suave.',
+  costoAyuda: 'Cada ayuda resta puntaje; la directa, más.',
+  de: 'de',
+
+  // Plano
+  planoTitulo: 'Plano de expediente',
+  horas: 'Hora',
+  loAsegura: 'Lo asegura',
+  versionPropia: 'Versión propia',
+  sombra: 'Sombra',
+  platillo: 'Platillo',
+  nadaALaHora: 'Nada anotado a esta hora.',
+  aEstaHora: 'A esta hora',
+  contradiccion: 'Versiones que se contradicen',
+  leyendaPropio: 'Lo dice la propia persona',
+  leyendaOtro: 'Lo asegura otro',
+  puertaCerrada: 'cerrada',
+  toqueFicha: 'Toque una ficha o una sala.',
+
+  // Desenlace
+  reconstruccion: 'Reconstrucción',
+  verReconstruccion: 'Ver la reconstrucción',
+  verEpilogo: 'Pasar al epílogo',
+  releerDesenlace: 'Releer el desenlace',
 };
+
+// Hora de la portadilla: la misma que dice en palabras el lugar de cada capítulo.
+export const HORA_PORTADILLA = { 1: '01:00', 2: '02:00', 3: '03:30', 4: '06:00', epilogo: '08:00' };
 
 const ENTIDADES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 

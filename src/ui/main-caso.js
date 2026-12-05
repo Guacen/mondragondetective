@@ -1,21 +1,24 @@
 // Arranque de la página de un caso. El caso lo decide <body data-caso="…">.
 import './estilos/base.css';
 import './estilos/caso.css';
+import './estilos/vinetas.css';
+import './estilos/plano.css';
 import { prepararCaso } from '../engine/caso.js';
-import { ayudasRestantes } from '../engine/reglas.js';
 import { crearPartida } from '../app/partida.js';
 import { crearNube } from '../app/nube.js';
-import { conectarAcciones } from './acciones.js';
+import { abrirPortadilla, conectarAcciones } from './acciones.js';
 import { crearAudio } from './audio.js';
-import { esAncho, h, porId, sinMovimiento } from './dom.js';
+import { h, porId, sinMovimiento } from './dom.js';
 import { conectarNativo, decidirAtras } from './nativo.js';
 import { crearRecursos } from './recursos.js';
 import { UI } from './texto.js';
-import { pintarAcusacion, pintarFinal } from './vistas/acusacion.js';
+import { senalarPestana } from './vinetas.js';
+import { pintarAcusacion } from './vistas/acusacion.js';
 import { pintarCapitulo } from './vistas/capitulo.js';
 import {
-  abrirDialogo, cerrarDialogo, montarDialogos, pintarAyudas, pintarSalida,
+  abrirDialogo, actualizarMudo, cerrarDialogo, dialogoSuperior, montarDialogos, pintarPlano, pintarSalida,
 } from './vistas/dialogos.js';
+import { pintarFinal } from './vistas/final.js';
 import { pintarGrupo } from './vistas/grupo.js';
 import {
   montarPestanas, mostrarPestana, pintarPestanas, vaciarNotas,
@@ -48,19 +51,23 @@ const uiInicial = () => ({
   vista: 'capitulo',
   grupo: null,
   respuesta: null,
+  respuestas: 0,
   cierre: null,
   aperturaAbierta: true,
   aviso: null,
   avisoPartida: false,
   pestana: null,
-  sala: null,
-  piezasLibreta: [],
+  lista: false,
+  pasos: {},
+  tablero: { vivo: {}, final: {} },
+  pregunta: null,
+  seleccion: {},
   avisoLibreta: null,
   piezasPrueba: [],
   borrador: null,
   objecion: null,
   incompleto: false,
-  disparador: null,
+  etapa: 'desenlace',
   enfocar: null,
 });
 
@@ -71,11 +78,6 @@ function contextoDeAudio(ctx, estado) {
   }
   if (ui.vista === 'acusacion') return estado.acusacion.estado === 'en-curso' ? 'acusacion' : 'final';
   return ui.vista === 'final' ? 'final' : 'capitulo';
-}
-
-function pintarCabecera(ctx, estado) {
-  porId('texto-ayudas').textContent = UI.ayudas;
-  porId('ayudas-restantes').textContent = String(ayudasRestantes(estado, ctx.caso));
 }
 
 function aplicarFoco(ctx) {
@@ -100,54 +102,73 @@ function pintar(ctx) {
   }
   document.body.dataset.vista = ui.vista;
   PINTORES[ui.vista](ctx, estado);
-  pintarCabecera(ctx, estado);
   pintarPestanas(ctx, estado);
-  if (porId('dlg-ayudas').open) pintarAyudas(ctx, estado);
+  if (porId('dlg-plano').open) pintarPlano(ctx, estado);
+  actualizarMudo(ctx);
   ctx.audio.contexto(contextoDeAudio(ctx, estado));
   aplicarFoco(ctx);
 }
 
+function nuevaRespuesta(ctx, resultado, piezas = []) {
+  ctx.ui.respuestas += 1;
+  return {
+    n: ctx.ui.respuestas,
+    tipo: resultado.tipo,
+    temaId: resultado.temaId,
+    titulo: ctx.caso.indice.temas.get(resultado.temaId)?.titulo,
+    bloques: resultado.bloques,
+    nuevos: resultado.nuevos,
+    piezas,
+  };
+}
+
 // Traduce el resultado de una acción del motor a lo que se ve.
 function reflejar(ctx, accion, resultado) {
-  const { ui, caso } = ctx;
+  const { ui } = ctx;
   const { tipo } = resultado;
 
   switch (accion) {
     case 'verTema':
       if (tipo === 'invalida') return;
-      ui.respuesta = {
-        tipo,
-        titulo: caso.indice.temas.get(resultado.temaId)?.titulo,
-        bloques: resultado.bloques,
-        nuevos: resultado.nuevos,
-      };
+      ui.respuesta = nuevaRespuesta(ctx, resultado);
       ui.enfocar = { selector: '#respuesta', desplazar: '#respuesta' };
+      ctx.audio.efecto('pagina');
       break;
     case 'confrontar':
       // Sin texto narrativo, el diálogo se queda abierto.
       if (!['acierto', 'fallo', 'repetida'].includes(tipo)) return;
-      ui.disparador = null;
-      cerrarDialogo('dlg-prueba');
-      ui.respuesta = {
-        tipo,
-        titulo: caso.indice.temas.get(resultado.temaId)?.titulo,
-        bloques: resultado.bloques,
-        nuevos: resultado.nuevos,
-      };
-      // Se desplaza hasta el retrato para que se vea el cambio de gesto.
-      ui.enfocar = { selector: '#respuesta', desplazar: '#ficha-cabeza' };
+      cerrarDialogo('dlg-prueba', { sinFoco: true });
+      ui.respuesta = nuevaRespuesta(ctx, resultado, [...ui.piezasPrueba]);
+      // Con acierto se ve el impacto; si no, se vuelve al retrato para ver el cambio de gesto.
+      ui.enfocar = { selector: '#respuesta', desplazar: tipo === 'acierto' ? '#respuesta' : '#ficha-cabeza' };
+      ctx.audio.efecto(tipo === 'acierto' ? 'impacto' : 'pagina');
       break;
     case 'relacionar':
+      if (tipo === 'invalida') return;
       ui.avisoLibreta = resultado;
-      if (tipo === 'deduccion') ui.piezasLibreta = [];
-      ui.enfocar = { selector: '#resultado-libreta' };
+      if (tipo === 'deduccion') {
+        delete ui.seleccion[resultado.id];
+        ui.pregunta = null;
+        ui.enfocar = { selector: `#pregunta-${resultado.id}`, desplazar: `#pregunta-${resultado.id}` };
+        ctx.audio.efecto('pista');
+        senalarPestana('libreta');
+      } else {
+        ui.enfocar = { selector: '#resultado-libreta' };
+      }
       break;
     case 'avanzarCapitulo':
       if (tipo === 'avanza') {
-        Object.assign(ui, { cierre: resultado.cierre, aperturaAbierta: true, aviso: null, avisoPartida: false });
-        ui.enfocar = { selector: '#titulo-capitulo' };
+        Object.assign(ui, {
+          cierre: resultado.cierre, aperturaAbierta: true, aviso: null, avisoPartida: false,
+        });
+        ui.enfocar = { selector: resultado.cierre ? '#titulo-cierre' : '#titulo-capitulo' };
         scrollTo(0, 0);
-      } else if (tipo === 'bloqueado') {
+        ctx.pintar();
+        // Si hay cierre, la portadilla sale al terminar de leerlo.
+        if (!resultado.cierre) ctx.abrirPortadilla(resultado.capitulo);
+        return;
+      }
+      if (tipo === 'bloqueado') {
         ui.aviso = resultado.texto;
         ui.enfocar = { selector: '#aviso-capitulo' };
       }
@@ -158,13 +179,17 @@ function reflejar(ctx, accion, resultado) {
       if (tipo === 'resuelto') {
         ui.vista = 'final';
         ui.pestana = null;
+        ui.etapa = 'desenlace';
+        delete ui.pasos.desenlace;
         ui.enfocar = { selector: '#titulo-final' };
         scrollTo(0, 0);
+        ctx.audio.efecto('impacto');
       } else if (tipo === 'no-probado') {
         ui.enfocar = { selector: '#titulo-fracaso' };
         scrollTo(0, 0);
       } else if (tipo === 'aceptado') {
         ui.enfocar = { selector: '#titulo-paso', desplazar: '#titulo-paso' };
+        ctx.audio.efecto('pagina');
       } else {
         ui.enfocar = { selector: '#objecion' };
       }
@@ -176,9 +201,10 @@ function reflejar(ctx, accion, resultado) {
       break;
     case 'reiniciar':
       Object.assign(ui, uiInicial());
-      ui.enfocar = { selector: '#titulo-capitulo' };
       scrollTo(0, 0);
-      break;
+      ctx.pintar();
+      ctx.abrirPortadilla(1);
+      return;
     default:
       break;
   }
@@ -186,10 +212,10 @@ function reflejar(ctx, accion, resultado) {
 }
 
 function atrasEnCaso(ctx) {
-  const dialogo = document.querySelector('dialog[open]');
+  const dialogo = dialogoSuperior();
   const decision = decidirAtras({
     dialogoAbierto: Boolean(dialogo),
-    panelAbierto: !esAncho() && ctx.ui.pestana !== null,
+    panelAbierto: ctx.ui.pestana !== null,
     vista: ctx.ui.vista,
   });
   if (decision === 'cerrar-dialogo') dialogo.close();
@@ -202,7 +228,7 @@ function atrasEnCaso(ctx) {
     location.href = '../index.html';
   } else {
     pintarSalida();
-    abrirDialogo(ctx, 'dlg-confirmar', null);
+    abrirDialogo('dlg-confirmar');
   }
 }
 
@@ -221,6 +247,7 @@ async function arrancar() {
     ui: uiInicial(),
   };
   ctx.pintar = () => pintar(ctx);
+  ctx.abrirPortadilla = (clave) => abrirPortadilla(ctx, clave);
   ctx.irA = (vista, cambios = {}, selector = null) => {
     Object.assign(ctx.ui, {
       vista, respuesta: null, cierre: null, aviso: null, avisoPartida: false, pestana: null,
@@ -232,13 +259,15 @@ async function arrancar() {
   };
 
   const { acusacion } = partida.estado;
-  if (acusacion.estado === 'resuelto') ctx.ui.vista = 'final';
-  else if (acusacion.estado === 'no-probado') ctx.ui.vista = 'acusacion';
+  if (acusacion.estado === 'resuelto') {
+    ctx.ui.vista = 'final';
+    ctx.ui.pasos.desenlace = Infinity;
+  } else if (acusacion.estado === 'no-probado') ctx.ui.vista = 'acusacion';
   ctx.ui.aperturaAbierta = !partida.restaurada;
   ctx.ui.avisoPartida = partida.aviso !== null;
 
   montarPestanas(ctx);
-  montarDialogos(ctx);
+  montarDialogos();
   conectarAcciones(ctx);
   porId('abrir-sonido').hidden = !ctx.audio.estado.hayAudio;
   partida.suscribir(({ accion, resultado }) => {
@@ -246,6 +275,8 @@ async function arrancar() {
     if (accion !== 'escribirNotas') reflejar(ctx, accion, resultado);
   });
   ctx.pintar();
+  // Una partida nueva se abre con la portadilla del primer capítulo.
+  if (!partida.restaurada) ctx.abrirPortadilla(1);
   conectarNativo(() => atrasEnCaso(ctx)).catch((error) => console.warn('[Nativo]', error));
 }
 

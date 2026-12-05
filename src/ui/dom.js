@@ -1,5 +1,5 @@
 // Ayudas mínimas para crear elementos. No registran eventos: eso es cosa de acciones.js.
-import { enLinea } from './texto.js';
+import { UI, enLinea } from './texto.js';
 
 export function h(etiqueta, atributos = {}, ...hijos) {
   const el = document.createElement(etiqueta);
@@ -25,7 +25,7 @@ export function boton(accion, contenido, atributos = {}) {
   return el;
 }
 
-// Pieza seleccionable (pista o declaración). Todas se ven iguales.
+// Pieza seleccionable (pista, declaración o deducción). Todas se ven iguales.
 export function chip(ambito, id, texto, pulsada) {
   return boton('elegir-pieza', rico('span', texto), {
     class: 'chip', 'data-ambito': ambito, 'data-id': id, 'aria-pressed': String(pulsada),
@@ -40,7 +40,14 @@ export function textoPieza(caso, id) {
   return caso.indice.deducciones.get(id)?.conclusion ?? '';
 }
 
+// Huecos numerados donde se van colocando las piezas elegidas.
+export function ranuras(caso, id, cuantas, elegidas) {
+  return h('ol', { class: 'ranuras', id, 'data-ranuras': String(cuantas), 'aria-live': 'polite' },
+    Array.from({ length: cuantas }, (_, i) => (elegidas[i]
+      ? rico('li', textoPieza(caso, elegidas[i]), { class: 'ranura ranura--llena' })
+      : h('li', { class: 'ranura' }, UI.ranuraVacia))));
+}
+
 export const porId = (id) => document.getElementById(id);
 
 export const sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const esAncho = () => matchMedia('(min-width: 900px)').matches;

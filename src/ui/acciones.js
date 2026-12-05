@@ -1,31 +1,44 @@
 // Delegación de eventos: un solo listener por tipo de evento para toda la página.
 import { NOMBRES_ACCIONES } from './acciones-nombres.js';
-import { esAncho, porId } from './dom.js';
+import { porId, ranuras, sinMovimiento } from './dom.js';
+import { crearTablero } from './plano.js';
+import { avanzarSecuencia } from './vinetas.js';
 import { respuestaDe } from './vistas/acusacion.js';
 import {
-  PIEZAS_POR_PRUEBA, abrirDialogo, cerrarDialogo, pintarAyudas, pintarConfirmar, pintarPrueba,
-  pintarSonido, pintarSalida, pintarVisor,
+  PIEZAS_POR_PRUEBA, abrirDialogo, actualizarMudo, cerrarDialogo, pintarConfirmar, pintarPlano,
+  pintarPortadilla, pintarPrueba, pintarSonido, pintarVisor, pintarVisorVineta,
 } from './vistas/dialogos.js';
 import {
-  PESTANAS, descartarNotas, mostrarPestana, pintarPlano, programarNotas, vaciarNotas,
+  PESTANAS, descartarNotas, mostrarPestana, pintarPestanas, programarNotas, vaciarNotas,
 } from './vistas/pestanas.js';
 
 const alternar = (lista, id) => (lista.includes(id) ? lista.filter((x) => x !== id) : [...lista, id]);
+
+// Cambia las ranuras en sitio y activa el botón solo si están todas llenas.
+function llenarRanuras(ctx, idRanuras, idBoton, seleccion) {
+  const caja = porId(idRanuras);
+  const cuantas = Number(caja.dataset.ranuras);
+  caja.replaceWith(ranuras(ctx.caso, idRanuras, cuantas, seleccion));
+  porId(idBoton).disabled = seleccion.length !== cuantas;
+}
 
 // Cambia la selección en sitio, sin repintar, para no perder foco ni desplazamiento.
 function elegirPieza(ctx, el) {
   const { ambito, id } = el.dataset;
   const { ui } = ctx;
   let seleccion;
-  if (ambito === 'libreta') {
-    seleccion = ui.piezasLibreta = alternar(ui.piezasLibreta, id);
-    porId('boton-relacionar').disabled = seleccion.length === 0;
+  if (ambito === 'pregunta') {
+    const cuantas = Number(porId('ranuras-pregunta').dataset.ranuras);
+    seleccion = ui.seleccion[ui.pregunta] = alternar(ui.seleccion[ui.pregunta] ?? [], id).slice(-cuantas);
+    llenarRanuras(ctx, 'ranuras-pregunta', 'boton-relacionar', seleccion);
   } else if (ambito === 'prueba') {
     seleccion = ui.piezasPrueba = alternar(ui.piezasPrueba, id).slice(-PIEZAS_POR_PRUEBA);
     porId('boton-mostrar').disabled = seleccion.length !== PIEZAS_POR_PRUEBA;
     porId('cuenta-prueba').textContent = `${seleccion.length} / ${PIEZAS_POR_PRUEBA}`;
   } else if (ambito === 'piezas') {
-    seleccion = ui.borrador.piezas = alternar(ui.borrador.piezas, id);
+    const cuantas = Number(porId('ranuras-acusacion').dataset.ranuras);
+    seleccion = ui.borrador.piezas = alternar(ui.borrador.piezas, id).slice(-cuantas);
+    llenarRanuras(ctx, 'ranuras-acusacion', 'boton-defender', seleccion);
   } else {
     // 'declaracion' o 'pista' del paso de pareja: una sola de cada una.
     seleccion = ui.borrador[ambito] = ui.borrador[ambito].includes(id) ? [] : [id];
@@ -44,52 +57,93 @@ function elegirPestana(ctx, id) {
     if (anterior) porId(`tab-${anterior}`).focus();
     return;
   }
-  ui.pestana = !esAncho() && ui.pestana === id ? null : id;
+  ui.pestana = ui.pestana === id ? null : id;
   mostrarPestana(ctx);
 }
 
+// Repinta solo el plano, conservando el desplazamiento y el foco.
+function tocarTablero(ctx, el, cambios, selector) {
+  const tablero = el.closest('[data-tablero]');
+  const ambito = tablero.dataset.tablero;
+  Object.assign(ctx.ui.tablero[ambito], { ficha: null, puerta: null, sala: null }, cambios);
+  const nuevo = crearTablero(ctx, ctx.partida.estado, ambito);
+  tablero.replaceWith(nuevo);
+  nuevo.querySelector(selector)?.focus({ preventScroll: true });
+}
+
+function verLamina(ctx, el) {
+  abrirDialogo('dlg-visor', el);
+}
+
 const MANEJADORES = {
-  'abrir-grupo': (ctx, el) => ctx.irA('grupo', { grupo: el.dataset.grupo }, '#titulo-grupo'),
+  'abrir-grupo': (ctx, el) => ctx.irA('grupo', { grupo: el.dataset.grupo, lista: false }, '#titulo-grupo'),
   'volver-capitulo': (ctx) => ctx.irA('capitulo', {}, `[data-grupo="${ctx.ui.grupo}"]`),
   'ver-tema': (ctx, el) => ctx.partida.ejecutar('verTema', el.dataset.id),
+  'alternar-lista': (ctx) => {
+    ctx.ui.lista = !ctx.ui.lista;
+    ctx.ui.enfocar = { selector: '[data-accion="alternar-lista"]' };
+    ctx.pintar();
+  },
   'avanzar': (ctx) => ctx.partida.ejecutar('avanzarCapitulo'),
+  'pasar-capitulo': (ctx) => {
+    ctx.ui.cierre = null;
+    scrollTo(0, 0);
+    ctx.pintar();
+    ctx.abrirPortadilla(ctx.partida.estado.capitulo);
+  },
   'releer-apertura': (ctx) => {
     ctx.ui.aperturaAbierta = !ctx.ui.aperturaAbierta;
+    // Al releer se muestra entera.
+    if (ctx.ui.aperturaAbierta) ctx.ui.pasos[`apertura-${ctx.partida.estado.capitulo}`] = Infinity;
     ctx.ui.enfocar = { selector: '[data-accion="releer-apertura"]' };
     ctx.pintar();
   },
+  'siguiente-vineta': (ctx, el) => avanzarSecuencia(ctx, el.closest('[data-secuencia]')),
+  'ver-todo': (ctx, el) => avanzarSecuencia(ctx, el.closest('[data-secuencia]'), true),
   'pestana': (ctx, el) => elegirPestana(ctx, el.dataset.id),
+  'abrir-pregunta': (ctx, el) => {
+    const { id } = el.dataset;
+    ctx.ui.pregunta = ctx.ui.pregunta === id ? null : id;
+    ctx.ui.avisoLibreta = null;
+    pintarPestanas(ctx, ctx.partida.estado);
+    document.querySelector(`[data-accion="abrir-pregunta"][data-id="${id}"]`)?.focus();
+  },
+  'elegir-pieza': elegirPieza,
+  'relacionar': (ctx, el) => {
+    const { id } = el.dataset;
+    ctx.partida.ejecutar('relacionar', id, [...(ctx.ui.seleccion[id] ?? [])]);
+  },
+  'pagar-ayuda': (ctx, el) => {
+    const { id, nivel } = el.dataset;
+    ctx.ui.enfocar = { selector: `.ayuda--pagada[data-ayuda="${id}-${nivel}"]` };
+    ctx.partida.ejecutar('pagarAyuda', id, nivel);
+  },
   'abrir-prueba': (ctx, el) => {
     ctx.ui.piezasPrueba = [];
     pintarPrueba(ctx, ctx.partida.estado);
-    abrirDialogo(ctx, 'dlg-prueba', el);
+    abrirDialogo('dlg-prueba', el);
   },
-  'elegir-pieza': elegirPieza,
   'mostrar-prueba': (ctx) => {
     if (ctx.ui.piezasPrueba.length !== PIEZAS_POR_PRUEBA) return;
     ctx.partida.ejecutar('confrontar', ctx.ui.grupo, [...ctx.ui.piezasPrueba]);
   },
-  'relacionar': (ctx) => {
-    if (ctx.ui.piezasLibreta.length) ctx.partida.ejecutar('relacionar', [...ctx.ui.piezasLibreta]);
+  'abrir-plano': (ctx, el) => {
+    pintarPlano(ctx, ctx.partida.estado);
+    abrirDialogo('dlg-plano', el);
+    ctx.audio.efecto('pagina');
   },
-  'abrir-ayudas': (ctx, el) => {
-    pintarAyudas(ctx, ctx.partida.estado);
-    abrirDialogo(ctx, 'dlg-ayudas', el);
+  'hora-plano': (ctx, el) => {
+    const { hora } = el.dataset;
+    tocarTablero(ctx, el, { hora }, `[data-hora="${hora}"]`);
+    ctx.audio.efecto('pagina');
   },
-  'pagar-ayuda': (ctx, el) => {
-    ctx.ui.enfocar = { selector: `[data-ayuda="${el.dataset.id}"]` };
-    ctx.partida.ejecutar('pagarAyuda', el.dataset.id);
+  'ficha-plano': (ctx, el) => {
+    const { id, puerta } = el.dataset;
+    tocarTablero(ctx, el, id ? { ficha: id } : { puerta }, id ? `.ficha[data-id="${id}"]` : '.toque-puerta');
   },
-  'cerrar-dialogo': (ctx, el) => el.closest('dialog').close(),
-  'empezar-de-nuevo': (ctx, el) => {
-    pintarConfirmar();
-    abrirDialogo(ctx, 'dlg-confirmar', el);
-  },
-  'confirmar-reinicio': (ctx) => {
-    ctx.ui.disparador = null;
-    cerrarDialogo('dlg-confirmar');
-    descartarNotas();
-    ctx.partida.reiniciar();
+  'sala-plano': (ctx, el) => {
+    const { id } = el.dataset;
+    tocarTablero(ctx, el, { sala: id }, `.sala[data-id="${id}"]`);
   },
   'abrir-acusacion': (ctx) => (ctx.partida.estado.resuelto
     ? ctx.irA('final', {}, '#titulo-final')
@@ -99,18 +153,39 @@ const MANEJADORES = {
   },
   'reintentar': (ctx) => ctx.partida.ejecutar('reintentarReconstruccion'),
   'volver-notas': (ctx) => ctx.irA('capitulo', { pestana: 'libreta' }, '#tab-libreta'),
-  'sala-plano': (ctx, el) => {
-    const { id } = el.dataset;
-    ctx.ui.sala = id;
-    pintarPlano(ctx, ctx.partida.estado);
-    document.querySelector(`.sala[data-id="${id}"]`)?.focus({ preventScroll: true });
+  'etapa-final': (ctx, el) => {
+    const { etapa } = el.dataset;
+    ctx.ui.etapa = etapa;
+    if (etapa === 'desenlace') ctx.ui.pasos.desenlace = Infinity;
+    ctx.ui.enfocar = { selector: etapa === 'desenlace' ? '#titulo-final' : '#titulo-etapa' };
+    window.scrollTo({ top: 0, behavior: sinMovimiento() ? 'auto' : 'smooth' });
+    ctx.pintar();
+    if (etapa === 'epilogo') ctx.abrirPortadilla('epilogo');
   },
   'ver-objeto': (ctx, el) => {
     pintarVisor(ctx, el.dataset.id);
-    abrirDialogo(ctx, 'dlg-visor', el);
+    verLamina(ctx, el);
+  },
+  'ver-vineta': (ctx, el) => {
+    pintarVisorVineta(ctx, el.dataset.id, el.querySelector('img')?.alt ?? '');
+    verLamina(ctx, el);
   },
   'alternar-zoom': (ctx, el) => {
     el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true'));
+  },
+  'cerrar-dialogo': (ctx, el) => {
+    const dialogo = el.closest('dialog');
+    if (dialogo.id === 'dlg-portadilla') ctx.audio.efecto('pagina');
+    dialogo.close();
+  },
+  'empezar-de-nuevo': (ctx, el) => {
+    pintarConfirmar();
+    abrirDialogo('dlg-confirmar', el);
+  },
+  'confirmar-reinicio': (ctx) => {
+    cerrarDialogo('dlg-confirmar', { sinFoco: true });
+    descartarNotas();
+    ctx.partida.reiniciar();
   },
   'salir-portada': (ctx) => {
     vaciarNotas(ctx);
@@ -118,13 +193,21 @@ const MANEJADORES = {
   },
   'abrir-sonido': (ctx, el) => {
     pintarSonido(ctx);
-    abrirDialogo(ctx, 'dlg-sonido', el);
+    abrirDialogo('dlg-sonido', el);
   },
   'alternar-sonido': (ctx) => {
     ctx.audio.alternarSilencio();
-    pintarSonido(ctx);
+    actualizarMudo(ctx);
+    if (porId('dlg-sonido').open) pintarSonido(ctx);
   },
 };
+
+// La portadilla vive con las demás capas; aquí se ofrece al arranque y a las acciones.
+export function abrirPortadilla(ctx, clave) {
+  pintarPortadilla(ctx, clave);
+  const titulo = clave === 'epilogo' ? porId('titulo-etapa') : porId('titulo-capitulo');
+  abrirDialogo('dlg-portadilla', titulo);
+}
 
 function comprobarNombres() {
   const claves = Object.keys(MANEJADORES);
@@ -154,7 +237,7 @@ function alPulsarTecla(ctx, evento) {
     }
   }
 
-  if (evento.key === 'Escape' && !document.querySelector('dialog[open]') && !esAncho() && ctx.ui.pestana) {
+  if (evento.key === 'Escape' && !document.querySelector('dialog[open]') && ctx.ui.pestana) {
     elegirPestana(ctx, '');
     return;
   }
@@ -195,5 +278,4 @@ export function conectarAcciones(ctx) {
     if (document.hidden) vaciarNotas(ctx);
   });
   addEventListener('pagehide', () => vaciarNotas(ctx));
-  matchMedia('(min-width: 900px)').addEventListener('change', () => mostrarPestana(ctx));
 }

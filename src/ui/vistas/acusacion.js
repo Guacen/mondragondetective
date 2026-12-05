@@ -1,8 +1,10 @@
-// Acusación progresiva y pantalla final. Solo pinta lo que entrega vistaAcusacion;
-// el desenlace no se toca hasta que el caso está resuelto.
+// Acusación progresiva. Solo pinta lo que entrega vistaAcusacion.
 import { vistaAcusacion } from '../../engine/acusacion.js';
-import { boton, chip, h, porId, rico, textoPieza } from '../dom.js';
+import {
+  boton, chip, h, porId, ranuras, rico, textoPieza,
+} from '../dom.js';
 import { UI } from '../texto.js';
+import { beatsDeTexto, panorama } from '../vinetas.js';
 
 // Lo que el jugador lleva marcado en el paso actual; sobrevive a los repintados.
 function borradorDe(ctx, estado, paso) {
@@ -56,11 +58,20 @@ function selector(caso, titulo, ambito, ids, elegidas) {
       : h('p', { class: 'vacio' }, UI.vacio));
 }
 
-function camposDelPaso(ctx, estado, paso) {
+// Ranuras exactas: como prueba valen las pistas anotadas y las deducciones logradas.
+function pruebas(ctx, estado, paso, borrador) {
   const { caso } = ctx;
-  const borrador = borradorDe(ctx, estado, paso);
-  const pruebas = () => selector(caso, UI.pruebas, 'piezas', estado.pistas, borrador.piezas);
+  const validas = [...estado.pistas, ...estado.deducciones];
+  borrador.piezas = borrador.piezas.filter((id) => validas.includes(id)).slice(-paso.ranuras);
+  return h('div', { class: 'pruebas' },
+    h('h4', { class: 'subtitulo' }, UI.pruebas),
+    ranuras(caso, 'ranuras-acusacion', paso.ranuras, borrador.piezas),
+    selector(caso, caso.textos.pestanas[0], 'piezas', estado.pistas, borrador.piezas),
+    selector(caso, UI.deducciones, 'piezas', estado.deducciones, borrador.piezas));
+}
 
+function camposDelPaso(ctx, estado, paso, borrador) {
+  const { caso } = ctx;
   switch (paso.tipo) {
     case 'pareja':
       return [
@@ -71,24 +82,28 @@ function camposDelPaso(ctx, estado, paso) {
       return [
         ...paso.subpreguntas.map((s, i) =>
           opciones(s.titulo, s.titulo, s.opciones, borrador.subrespuestas[i], i)),
-        pruebas(),
+        pruebas(ctx, estado, paso, borrador),
       ];
     case 'nombre':
       return [opciones(paso.pregunta, null, paso.opciones, borrador.opcion)];
     default:
-      return [opciones(paso.pregunta, null, paso.opciones, borrador.opcion), pruebas()];
+      return [
+        opciones(paso.pregunta, null, paso.opciones, borrador.opcion),
+        pruebas(ctx, estado, paso, borrador),
+      ];
   }
 }
 
-const inspector = (ctx, clase = '') => h('div', { class: `inspector ${clase}`.trim() },
+export const inspector = (ctx, clase = '') => h('div', { class: `vineta inspector ${clase}`.trim() },
   ctx.recursos.retrato(ctx.caso.meta.inspector.id, 'neutro'));
 
 function pintarFracaso(ctx) {
   const { fracaso } = ctx.caso.desenlace;
   const [volverNotas, reintentar] = fracaso.botones;
+  const cartuchos = beatsDeTexto(fracaso.parrafos);
   return [
-    inspector(ctx),
-    h('div', { class: 'hoja' }, fracaso.parrafos.map((p) => rico('p', p))),
+    inspector(ctx, 'inspector--grande'),
+    ...cartuchos,
     h('h2', { class: 'veredicto', id: 'titulo-fracaso', tabindex: '-1' }, fracaso.titulo),
     h('div', { class: 'acciones' },
       boton('volver-notas', volverNotas, { class: 'boton' }),
@@ -108,17 +123,20 @@ export function pintarAcusacion(ctx, estado) {
 
   const capitulo = caso.capitulos.find((c) => c.abreAcusacion);
   const partes = [
+    // Dentro del flujo, arriba: no flota sobre las pruebas.
     boton('volver-notas', caso.desenlace.fracaso.botones[0], { class: 'boton boton--tenue' }),
-    inspector(ctx),
-    h('header', { class: 'encabezado' },
-      h('p', { class: 'etiqueta' }, capitulo.etiqueta),
-      h('h2', { id: 'titulo-acusacion', tabindex: '-1' }, capitulo.titulo)),
+    panorama(ctx, 4, capitulo.lugar),
+    h('div', { class: 'composicion composicion--acusacion' },
+      inspector(ctx),
+      h('header', { class: 'cartucho cartucho--titulo' },
+        h('p', { class: 'etiqueta' }, capitulo.etiqueta),
+        h('h2', { id: 'titulo-acusacion', tabindex: '-1' }, capitulo.titulo))),
   ];
 
   if (vista.fijados.length) {
     partes.push(
       h('h3', { class: 'solo-lector' }, UI.pasosFijados),
-      h('ol', { class: 'fijados' }, vista.fijados.map((f) => h('li', {},
+      h('ol', { class: 'fijados' }, vista.fijados.map((f) => h('li', { class: 'cartucho' },
         rico('strong', `${f.n}. ${f.pregunta}`),
         rico('span', f.resumen)))),
     );
@@ -126,36 +144,25 @@ export function pintarAcusacion(ctx, estado) {
 
   const { paso } = vista;
   if (paso) {
+    const borrador = borradorDe(ctx, estado, paso);
+    const campos = camposDelPaso(ctx, estado, paso, borrador);
+    const defender = boton('responder-paso', UI.defender, {
+      class: 'boton boton--principal', id: 'boton-defender',
+    });
+    // Con ranuras sin llenar no se puede defender: contaría como error.
+    defender.disabled = Boolean(paso.ranuras) && borrador.piezas.length !== paso.ranuras;
+
     partes.push(h('div', { class: 'hoja paso' },
       rico('h3', `${paso.n}. ${paso.pregunta}`, { id: 'titulo-paso', tabindex: '-1' }),
       paso.instruccion ? rico('p', paso.instruccion, { class: 'instruccion' }) : null,
-      camposDelPaso(ctx, estado, paso),
+      campos,
       h('div', { class: 'objecion', id: 'objecion', role: 'status', tabindex: '-1' },
         ui.objecion ? inspector(ctx, 'inspector--mini') : null,
-        ui.objecion ? rico('p', ui.objecion) : null,
+        ui.objecion ? rico('p', ui.objecion, { class: 'globo' }) : null,
         ui.incompleto ? h('p', {}, UI.incompleto) : null,
         h('p', { class: 'contador' }, `${UI.errores}: ${vista.errores} / ${vista.maxErrores}`)),
-      boton('responder-paso', UI.defender, { class: 'boton boton--principal' })));
+      defender));
   }
 
   contenedor.replaceChildren(...partes);
-}
-
-export function pintarFinal(ctx, estado) {
-  const { caso, recursos } = ctx;
-  if (!estado.resuelto) return;
-  const { exito, epilogo } = caso.desenlace;
-
-  porId('vista-final').replaceChildren(
-    h('h2', { class: 'solo-lector', id: 'titulo-final', tabindex: '-1' },
-      caso.capitulos.at(-1).titulo),
-    inspector(ctx),
-    h('div', { class: 'hoja' }, exito.map((p) => rico('p', p))),
-    recursos.fondo('epilogo'),
-    h('h2', { class: 'veredicto' }, epilogo.titulo),
-    h('div', { class: 'hoja' }, epilogo.parrafos.map((p) => rico('p', p))),
-    h('div', { class: 'acciones' },
-      h('a', { class: 'boton', href: '../index.html' }, UI.volverColeccion),
-      boton('empezar-de-nuevo', UI.empezarDeNuevo, { class: 'boton boton--principal' })),
-  );
 }

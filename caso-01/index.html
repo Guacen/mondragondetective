@@ -10,39 +10,55 @@
 <body data-caso="caso-01">
 
 <header class="cabecera">
-  <a class="cabecera-volver" href="../index.html">← Colección</a>
+  <a class="icono-boton" href="../index.html" aria-label="Volver a la colección">←</a>
   <h1>El Último Invitado</h1>
-  <div class="cabecera-botones">
-    <button type="button" class="boton" data-accion="abrir-ayudas"><span id="texto-ayudas">Ayudas</span> <span id="ayudas-restantes" class="contador-ayudas"></span></button>
-    <button type="button" class="boton" data-accion="abrir-sonido" id="abrir-sonido" hidden>Sonido</button>
-    <button type="button" class="boton" data-accion="empezar-de-nuevo">Empezar de nuevo</button>
-  </div>
+  <button type="button" class="icono-boton boton-mudo" data-accion="alternar-sonido" aria-label="Silencio" aria-pressed="false" hidden>
+    <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ondas" d="M16 9c1.5 1.5 1.5 4.5 0 6M19 6.5c3 3 3 8 0 11"/><path class="tachado" d="M16 9l5 6M21 9l-5 6"/></svg></span>
+  </button>
+  <button type="button" class="icono-boton" data-accion="empezar-de-nuevo" aria-label="Empezar de nuevo">
+    <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M6.5 3v4.4h4.4"/></svg></span>
+  </button>
 </header>
 
-<div class="marco">
-  <main id="principal">
-    <section id="vista-capitulo"></section>
-    <section id="vista-grupo" hidden></section>
-    <section id="vista-acusacion" hidden></section>
-    <section id="vista-final" hidden></section>
-  </main>
+<main id="principal">
+  <section id="vista-capitulo"></section>
+  <section id="vista-grupo" hidden></section>
+  <section id="vista-acusacion" hidden></section>
+  <section id="vista-final" hidden></section>
+</main>
 
-  <div class="lateral">
-    <nav class="pestanas" role="tablist">
-      <button type="button" role="tab" id="tab-pistas" data-accion="pestana" data-id="pistas">Pistas</button>
-      <button type="button" role="tab" id="tab-declaraciones" data-accion="pestana" data-id="declaraciones">Declaraciones</button>
-      <button type="button" role="tab" id="tab-libreta" data-accion="pestana" data-id="libreta">Libreta</button>
-      <button type="button" role="tab" id="tab-plano" data-accion="pestana" data-id="plano">Plano</button>
-    </nav>
-    <section class="panel" role="tabpanel" id="panel-pistas" aria-labelledby="tab-pistas" hidden></section>
-    <section class="panel" role="tabpanel" id="panel-declaraciones" aria-labelledby="tab-declaraciones" hidden></section>
-    <section class="panel" role="tabpanel" id="panel-libreta" aria-labelledby="tab-libreta" hidden></section>
-    <section class="panel" role="tabpanel" id="panel-plano" aria-labelledby="tab-plano" hidden></section>
+<nav class="barra" aria-label="Dossier">
+  <button type="button" class="barra-boton" id="abrir-plano" data-accion="abrir-plano" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>
+    <span>Plano</span>
+  </button>
+  <div class="barra-pestanas" role="tablist">
+    <button type="button" class="barra-boton" role="tab" id="tab-pistas" data-accion="pestana" data-id="pistas">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>
+      <span>Pistas</span>
+    </button>
+    <button type="button" class="barra-boton" role="tab" id="tab-declaraciones" data-accion="pestana" data-id="declaraciones">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>
+      <span>Declaraciones</span>
+    </button>
+    <button type="button" class="barra-boton" role="tab" id="tab-libreta" data-accion="pestana" data-id="libreta">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h13v18H6zM6 7H4M6 12H4M6 17H4M10 8h5M10 12h5"/></svg>
+      <span>Libreta</span>
+    </button>
   </div>
-</div>
+  <button type="button" class="barra-boton" id="abrir-sonido" data-accion="abrir-sonido" aria-haspopup="dialog" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    <span>Sonido</span>
+  </button>
+</nav>
 
-<dialog id="dlg-ayudas" aria-labelledby="titulo-ayudas"></dialog>
+<section class="panel" role="tabpanel" id="panel-pistas" aria-labelledby="tab-pistas" hidden></section>
+<section class="panel" role="tabpanel" id="panel-declaraciones" aria-labelledby="tab-declaraciones" hidden></section>
+<section class="panel" role="tabpanel" id="panel-libreta" aria-labelledby="tab-libreta" hidden></section>
+
+<dialog id="dlg-plano" aria-labelledby="titulo-plano"></dialog>
 <dialog id="dlg-prueba" aria-labelledby="titulo-prueba"></dialog>
+<dialog id="dlg-portadilla" aria-labelledby="titulo-portadilla"></dialog>
 <dialog id="dlg-confirmar" aria-labelledby="titulo-confirmar"></dialog>
 <dialog id="dlg-sonido" aria-labelledby="titulo-sonido"></dialog>
 <dialog id="dlg-visor" aria-labelledby="titulo-visor"></dialog>

@@ -1,12 +1,14 @@
-// Pistas, declaraciones, libreta y plano. En móvil se abren como hoja; en ancho, panel fijo.
+// Dossier: pistas, declaraciones y libreta con sus preguntas. Cada uno se abre como hoja.
 import {
-  declaracionesObtenidas, deduccionesObtenidas, pistasObtenidas,
+  declaracionesObtenidas, pistasObtenidas, preguntasDe,
 } from '../../engine/reglas.js';
-import { boton, chip, esAncho, h, porId, rico, textoPieza } from '../dom.js';
-import { montarPlano } from '../plano.js';
+import {
+  boton, chip, h, porId, ranuras, rico, textoPieza,
+} from '../dom.js';
 import { UI } from '../texto.js';
+import { VINETA_DE_PISTA, officeVisible, vinetaAmpliable } from '../vinetas.js';
 
-export const PESTANAS = ['pistas', 'declaraciones', 'libreta', 'plano'];
+export const PESTANAS = ['pistas', 'declaraciones', 'libreta'];
 const ESPERA_NOTAS_MS = 500;
 
 let temporizador = null;
@@ -17,22 +19,25 @@ export function montarPestanas(ctx) {
   PESTANAS.forEach((id, i) => {
     const etiqueta = caso.textos.pestanas[i];
     const tab = porId(`tab-${id}`);
-    tab.textContent = etiqueta;
+    tab.querySelector('span').textContent = etiqueta;
     tab.setAttribute('aria-controls', `panel-${id}`);
     porId(`panel-${id}`).replaceChildren(
       h('div', { class: 'panel-cabeza' },
         h('h2', {}, etiqueta),
-        boton('pestana', UI.cerrar, { class: 'boton boton--papel cerrar-panel', 'data-id': '' })),
+        boton('pestana', UI.cerrar, { class: 'boton boton--papel', 'data-id': '' })),
       h('div', { class: 'panel-cuerpo', id: `cuerpo-${id}` }),
     );
   });
+  porId('abrir-plano').querySelector('span').textContent = caso.textos.pestanas[3];
 
   const area = h('textarea', {
     id: 'notas', class: 'notas', rows: '8', 'data-control': 'notas',
-    'aria-label': caso.textos.pestanas[2],
   });
   area.value = partida.estado.notas;
-  porId('cuerpo-libreta').append(area, h('div', { id: 'libreta-relacionar' }));
+  porId('cuerpo-libreta').append(
+    h('div', { id: 'libreta-preguntas' }),
+    h('label', { class: 'subtitulo', for: 'notas' }, UI.misNotas),
+    area);
 }
 
 export function programarNotas(ctx) {
@@ -61,58 +66,118 @@ function pintarPistas(ctx, estado) {
   const { caso, recursos } = ctx;
   const pistas = pistasObtenidas(estado, caso);
   porId('cuerpo-pistas').replaceChildren(pistas.length
-    ? h('ol', { class: 'lista' }, pistas.map((p) => h('li', { class: 'nota' },
-      recursos.tieneObjeto(p.id) ? recursos.objeto(p.id) : null,
-      h('div', {},
-        rico('h3', p.nombre),
-        rico('p', p.descripcion)))))
+    ? h('ol', { class: 'lista' }, pistas.map((p) => {
+      let lamina = null;
+      if (VINETA_DE_PISTA[p.id]) lamina = vinetaAmpliable(ctx, VINETA_DE_PISTA[p.id]);
+      else if (recursos.tieneObjeto(p.id)) lamina = recursos.objeto(p.id);
+      return h('li', { class: 'nota' }, lamina, h('div', {}, rico('h3', p.nombre), rico('p', p.descripcion)));
+    }))
     : vacio());
 }
 
 function pintarDeclaraciones(ctx, estado) {
   const declaraciones = declaracionesObtenidas(estado, ctx.caso);
   porId('cuerpo-declaraciones').replaceChildren(declaraciones.length
-    ? h('ol', { class: 'lista' }, declaraciones.map((d) => h('li', { class: 'nota' },
-      h('div', {}, h('h3', {}, d.quien), rico('p', d.dice)))))
+    ? h('ol', { class: 'lista' }, declaraciones.map((d) => h('li', { class: 'turno' },
+      h('span', { class: 'vineta turno-mini', 'aria-hidden': 'true' }, ctx.recursos.retrato(d.grupo, 'neutro')),
+      h('div', { class: 'globo globo--cola' }, h('h3', { class: 'quien' }, d.quien), rico('p', d.dice)))))
     : vacio());
 }
 
-function pintarRelacionar(ctx, estado) {
+function ayuda(pregunta, nivel, rotulo) {
+  const dato = pregunta.ayudas[nivel];
+  const marca = `${pregunta.id}-${nivel}`;
+  if (dato.pagada) {
+    return h('div', { class: 'ayuda ayuda--pagada', 'data-ayuda': marca, tabindex: '-1' },
+      h('span', { class: 'quien' }, rotulo), rico('p', dato.texto));
+  }
+  const pagar = boton('pagar-ayuda', rotulo, {
+    class: 'boton boton--papel', 'data-id': pregunta.id, 'data-nivel': nivel, 'data-ayuda': marca,
+  });
+  pagar.disabled = !dato.disponible;
+  return h('div', { class: 'ayuda' }, pagar,
+    nivel === 'directa' && !dato.disponible ? h('small', {}, UI.primeroSuave) : null);
+}
+
+function cuerpoPregunta(ctx, estado, pregunta) {
   const { caso, ui } = ctx;
-  const piezas = [...estado.pistas, ...estado.declaraciones];
-  ui.piezasLibreta = ui.piezasLibreta.filter((id) => piezas.includes(id));
-  const { avisoLibreta } = ui;
-  const mensaje = avisoLibreta?.conclusion ?? avisoLibreta?.texto ?? '';
-  const deducciones = deduccionesObtenidas(estado, caso);
+  const validas = [...estado.pistas, ...estado.declaraciones];
+  const elegidas = (ui.seleccion[pregunta.id] ?? []).filter((id) => validas.includes(id));
+  ui.seleccion[pregunta.id] = elegidas;
+
+  const grupo = (titulo, ids) => (ids.length
+    ? h('fieldset', {},
+      h('legend', { class: 'subtitulo' }, titulo),
+      h('div', { class: 'chips' }, ids.map((id) =>
+        chip('pregunta', id, textoPieza(caso, id), elegidas.includes(id)))))
+    : null);
 
   const relacionar = boton('relacionar', UI.relacionar, {
-    class: 'boton boton--principal', id: 'boton-relacionar',
+    class: 'boton boton--principal', id: 'boton-relacionar', 'data-id': pregunta.id,
   });
-  relacionar.disabled = ui.piezasLibreta.length === 0;
+  relacionar.disabled = elegidas.length !== pregunta.ranuras;
 
-  porId('libreta-relacionar').replaceChildren(
-    h('h3', { class: 'subtitulo' }, UI.relacionar),
-    piezas.length
-      ? h('div', { class: 'chips' }, piezas.map((id) =>
-        chip('libreta', id, textoPieza(caso, id), ui.piezasLibreta.includes(id))))
-      : vacio(),
+  const aviso = ui.avisoLibreta?.id === pregunta.id && ui.avisoLibreta.tipo === 'no-casan'
+    ? ui.avisoLibreta : null;
+
+  return h('div', { class: 'pregunta-cuerpo', id: `cuerpo-${pregunta.id}` },
+    ranuras(caso, 'ranuras-pregunta', pregunta.ranuras, elegidas),
+    grupo(caso.textos.pestanas[0], estado.pistas),
+    grupo(caso.textos.pestanas[1], estado.declaraciones),
+    h('div', { class: 'encaje', id: 'resultado-libreta', role: 'status', tabindex: '-1' },
+      aviso ? h('strong', {}, `${aviso.encajan} ${UI.de} ${aviso.de}`) : null,
+      aviso ? rico('p', aviso.texto) : null),
     relacionar,
-    rico('p', mensaje, { class: 'aviso aviso--papel', id: 'resultado-libreta', role: 'status', tabindex: '-1' }),
-    h('h3', { class: 'subtitulo' }, UI.deducciones),
-    deducciones.length
-      ? h('ol', { class: 'lista' }, deducciones.map((d) => h('li', { class: 'nota' },
-        h('div', {},
-          rico('p', d.conclusion, { class: 'conclusion' }),
-          rico('p', d.piezas.map((id) => textoPieza(caso, id)).join(' · '), { class: 'piezas' })))))
+    h('div', { class: 'ayudas' },
+      ayuda(pregunta, 'suave', UI.ayudaSuave),
+      ayuda(pregunta, 'directa', UI.ayudaDirecta),
+      h('small', {}, UI.costoAyuda)));
+}
+
+function pintarPregunta(ctx, estado, pregunta) {
+  const { caso, ui } = ctx;
+  const atributos = { id: `pregunta-${pregunta.id}`, tabindex: '-1' };
+
+  if (pregunta.resuelta) {
+    const recien = ui.avisoLibreta?.tipo === 'deduccion' && ui.avisoLibreta.id === pregunta.id;
+    // La viñeta del office acompaña a la deducción que completó el par.
+    const completaPar = officeVisible(estado)
+      && [...estado.deducciones].reverse().find((id) => id === 'X6' || id === 'X7') === pregunta.id;
+    return h('li', {
+      class: recien ? 'pregunta pregunta--resuelta pregunta--recien' : 'pregunta pregunta--resuelta',
+      ...atributos,
+    },
+    h('span', { class: 'recorte-sello' }, UI.deduccion),
+    rico('h4', pregunta.pregunta),
+    rico('p', pregunta.conclusion, { class: 'conclusion' }),
+    rico('p', pregunta.piezas.map((id) => textoPieza(caso, id)).join(' · '), { class: 'piezas' }),
+    completaPar ? vinetaAmpliable(ctx, 'office') : null);
+  }
+
+  const abierta = ui.pregunta === pregunta.id;
+  return h('li', { class: 'pregunta', ...atributos },
+    boton('abrir-pregunta', [
+      rico('span', pregunta.pregunta),
+      h('span', { class: 'huecos', 'aria-hidden': 'true' },
+        Array.from({ length: pregunta.ranuras }, () => h('i'))),
+    ], {
+      class: 'pregunta-titulo', 'data-id': pregunta.id, 'aria-expanded': String(abierta),
+    }),
+    abierta ? cuerpoPregunta(ctx, estado, pregunta) : null);
+}
+
+function pintarLibreta(ctx, estado) {
+  const preguntas = preguntasDe(estado, ctx.caso);
+  porId('libreta-preguntas').replaceChildren(
+    h('h3', { class: 'subtitulo' }, UI.preguntas),
+    preguntas.length
+      ? h('ol', { class: 'preguntas' }, preguntas.map((p) => pintarPregunta(ctx, estado, p)))
       : vacio(),
   );
 }
 
-export const pintarPlano = (ctx, estado) =>
-  montarPlano(porId('cuerpo-plano'), ctx.caso, estado, ctx.ui.sala);
-
 export function mostrarPestana(ctx) {
-  const activa = ctx.ui.pestana ?? (esAncho() ? PESTANAS[0] : null);
+  const activa = ctx.ui.pestana;
   PESTANAS.forEach((id) => {
     const tab = porId(`tab-${id}`);
     const elegida = id === activa;
@@ -125,7 +190,6 @@ export function mostrarPestana(ctx) {
 export function pintarPestanas(ctx, estado) {
   pintarPistas(ctx, estado);
   pintarDeclaraciones(ctx, estado);
-  pintarRelacionar(ctx, estado);
-  pintarPlano(ctx, estado);
+  pintarLibreta(ctx, estado);
   mostrarPestana(ctx);
 }

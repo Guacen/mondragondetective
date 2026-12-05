@@ -1,5 +1,5 @@
-// Retratos, fondos y objetos. Solo se pide un archivo que figure en la lista de disponibles;
-// si no, sale directamente el marcador noir, con la misma proporción y sin peticiones.
+// Retratos, fondos, viñetas y objetos. Solo se pide un archivo que figure en la lista de
+// disponibles; si no, sale directamente el marcador noir, con la misma proporción y sin peticiones.
 import { boton, h } from './dom.js';
 import { UI } from './texto.js';
 
@@ -22,20 +22,23 @@ const BUSTO = '<svg viewBox="0 0 60 80" preserveAspectRatio="xMidYMax meet" aria
 
 export function crearRecursos(caso) {
   const base = import.meta.env.BASE_URL;
-  const { retratos, fondos, objetos } = caso.meta.recursos;
+  const {
+    retratos, fondos, objetos, vinetas, escenas,
+  } = caso.meta.recursos;
   const { inspector } = caso.meta;
   const disponible = (ruta) => Boolean(ruta) && caso.indice.disponibles.has(ruta);
+  const url = (ruta) => (disponible(ruta) ? `${base}${ruta}` : null);
 
   function marco(tipo, ruta, alt, marcador) {
     const el = h('div', { class: `recurso recurso--${tipo}` });
     const ponerMarcador = () => el.replaceChildren(marcador());
-    if (!ruta || !caso.indice.disponibles.has(ruta)) {
+    if (!disponible(ruta)) {
       ponerMarcador();
       return el;
     }
     const img = h('img', { alt, loading: 'lazy', decoding: 'async' });
     img.addEventListener('error', ponerMarcador, { once: true });
-    img.src = `${base}${ruta}`;
+    img.src = url(ruta);
     el.append(img);
     return el;
   }
@@ -47,11 +50,18 @@ export function crearRecursos(caso) {
     h('span', { class: 'marcador-texto' }, texto),
   );
 
+  const nombreDe = (id) => (id === inspector?.id ? inspector.nombre : null)
+    ?? caso.personas.find((p) => p.id === id)?.nombre
+    ?? caso.indice.grupos.get(id)?.titulo ?? '';
+
+  const lamina = (tipo, ruta, alt) => marco(tipo, ruta, alt, marcador(alt, null, alt));
+
   return {
+    nombreDe,
+    url,
+
     retrato(grupoId, estado) {
-      const nombre = (grupoId === inspector?.id ? inspector.nombre : null)
-        ?? caso.personas.find((p) => p.id === grupoId)?.nombre
-        ?? caso.indice.grupos.get(grupoId)?.titulo ?? '';
+      const nombre = nombreDe(grupoId);
       const rutas = retratos[grupoId] ?? {};
       // Mientras no exista el gesto pedido, se muestra el neutro antes que una silueta.
       const ruta = disponible(rutas[estado]) ? rutas[estado] : rutas.neutro;
@@ -62,12 +72,25 @@ export function crearRecursos(caso) {
       return el;
     },
 
-    // clave: número de capítulo o 'epilogo'.
-    fondo(clave) {
-      const lugar = clave === 'epilogo'
-        ? caso.desenlace.epilogo.titulo
-        : caso.capitulos.find((c) => c.n === clave)?.lugar ?? '';
-      return marco('fondo', fondos[clave], lugar, marcador(lugar, null, lugar));
+    // clave: 'biblioteca' (la escena), o una de meta.recursos.fondos (2, 3, 4, 'epilogo', 'salon'…).
+    ambiente(clave, alt) {
+      const ruta = clave === 'biblioteca' ? escenas.biblioteca : fondos[clave];
+      const el = lamina('fondo', ruta, alt);
+      el.dataset.ambiente = String(clave);
+      return el;
+    },
+
+    // La biblioteca entera, en su proporción 3:4 (sobre ella van los pines).
+    escena(alt) {
+      return lamina('escena', escenas.biblioteca, alt);
+    },
+
+    vineta(nombre, alt) {
+      return lamina('vineta', vinetas[nombre], alt);
+    },
+
+    urlVineta(nombre) {
+      return url(vinetas[nombre]);
     },
 
     tieneObjeto(pistaId) {
@@ -76,16 +99,16 @@ export function crearRecursos(caso) {
 
     objeto(pistaId) {
       const nombre = caso.indice.pistas.get(pistaId)?.nombre ?? '';
-      const lamina = marco('objeto', objetos[pistaId], nombre, marcador(nombre, null, nombre));
-      if (!disponible(objetos[pistaId])) return lamina;
-      return boton('ver-objeto', lamina, {
+      const imagen = lamina('objeto', objetos[pistaId], nombre);
+      if (!disponible(objetos[pistaId])) return imagen;
+      return boton('ver-objeto', imagen, {
         class: 'ver-objeto', 'data-id': pistaId, 'aria-label': `${UI.ampliar}: ${nombre}`,
       });
     },
 
     // Ruta pública de la lámina, o null si aún no existe.
     urlObjeto(pistaId) {
-      return disponible(objetos[pistaId]) ? `${base}${objetos[pistaId]}` : null;
+      return url(objetos[pistaId]);
     },
   };
 }

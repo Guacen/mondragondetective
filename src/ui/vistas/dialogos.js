@@ -1,62 +1,65 @@
-// Diálogos: ayudas, careo con dos piezas, confirmar reinicio y sonido.
-import { ayudasDe, ayudasRestantes } from '../../engine/reglas.js';
-import { boton, chip, h, porId, rico, textoPieza } from '../dom.js';
-import { UI } from '../texto.js';
+// Capas sobre la página: careo, plano, portadilla, visor, sonido y confirmaciones.
+// Todas son <dialog>: Escape y «Atrás» cierran primero la de arriba.
+import {
+  boton, chip, h, porId, rico, textoPieza,
+} from '../dom.js';
+import { crearTablero } from '../plano.js';
+import { HORA_PORTADILLA, UI } from '../texto.js';
+import { claveDeCapitulo } from './capitulo.js';
 
 export const PIEZAS_POR_PRUEBA = 2;
 
-const cabeza = (idTitulo, titulo) => h('div', { class: 'dialogo-cabeza' },
+const SILENCIO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+  + '<path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ondas" d="M16 9c1.5 1.5 1.5 4.5 0 6M19 6.5c3 3 3 8 0 11"/>'
+  + '<path class="tachado" d="M16 9l5 6M21 9l-5 6"/></svg>';
+
+const pila = [];
+const disparadores = new WeakMap();
+
+export function botonMudo(ctx) {
+  const { silencio, hayAudio } = ctx.audio.estado;
+  return boton('alternar-sonido', h('span', { class: 'icono', html: SILENCIO }), {
+    class: 'icono-boton boton-mudo', 'aria-label': UI.silencio, 'aria-pressed': String(silencio), hidden: !hayAudio,
+  });
+}
+
+const cabeza = (idTitulo, titulo, extra = null) => h('div', { class: 'dialogo-cabeza' },
   h('h2', { id: idTitulo }, titulo),
+  extra,
   boton('cerrar-dialogo', UI.cerrar, { class: 'boton boton--papel' }));
 
-// Al cerrar (botón o Escape) el foco vuelve a quien lo abrió.
-export function montarDialogos(ctx) {
+// Al cerrar (botón, Escape o «Atrás») el foco vuelve a quien abrió la capa.
+export function montarDialogos() {
   for (const dialogo of document.querySelectorAll('dialog')) {
     dialogo.addEventListener('close', () => {
-      if (ctx.ui.disparador?.isConnected) ctx.ui.disparador.focus();
-      ctx.ui.disparador = null;
+      const i = pila.lastIndexOf(dialogo);
+      if (i >= 0 && !dialogo.open) pila.splice(i, 1);
+      const destino = disparadores.get(dialogo);
+      disparadores.delete(dialogo);
+      if (destino?.isConnected) destino.focus({ preventScroll: true });
     });
   }
 }
 
-export function abrirDialogo(ctx, id, disparador) {
+export function abrirDialogo(id, disparador = null) {
   const dialogo = porId(id);
   if (dialogo.open) return;
-  ctx.ui.disparador = disparador;
+  disparadores.set(dialogo, disparador);
+  pila.push(dialogo);
   dialogo.showModal();
 }
 
-export function cerrarDialogo(id) {
+export function cerrarDialogo(id, { sinFoco = false } = {}) {
   const dialogo = porId(id);
+  if (sinFoco) disparadores.delete(dialogo);
   if (dialogo.open) dialogo.close();
 }
 
-export function pintarAyudas(ctx, estado) {
-  const { caso } = ctx;
-  const ayudas = ayudasDe(estado, caso);
-  const quedan = ayudasRestantes(estado, caso);
-  const capitulos = caso.capitulos.filter((c) => ayudas.some((a) => a.capitulo === c.n));
-
-  const secciones = capitulos.map((c) => {
-    const etiqueta = c.etiqueta.charAt(0).toLowerCase() + c.etiqueta.slice(1);
-    return h('section', {},
-      h('h3', { class: 'subtitulo' }, c.etiqueta),
-      ayudas.filter((a) => a.capitulo === c.n).map((ayuda) => {
-        if (ayuda.pagada) {
-          return rico('p', ayuda.texto, { class: 'nota', 'data-ayuda': ayuda.id, tabindex: '-1' });
-        }
-        const pagar = boton('pagar-ayuda', `${UI.ayudaDel} ${etiqueta}`, {
-          class: 'tema', 'data-id': ayuda.id,
-        });
-        pagar.disabled = quedan === 0;
-        return pagar;
-      }));
-  });
-
-  porId('dlg-ayudas').replaceChildren(
-    cabeza('titulo-ayudas', `${UI.ayudas} · ${quedan} / ${caso.maxAyudas}`),
-    ...secciones,
-  );
+export function dialogoSuperior() {
+  for (let i = pila.length - 1; i >= 0; i -= 1) {
+    if (pila[i].open) return pila[i];
+  }
+  return document.querySelector('dialog[open]');
 }
 
 export function pintarPrueba(ctx, estado) {
@@ -83,6 +86,38 @@ export function pintarPrueba(ctx, estado) {
   );
 }
 
+export function pintarPlano(ctx, estado) {
+  porId('dlg-plano').replaceChildren(
+    cabeza('titulo-plano', UI.planoTitulo, botonMudo(ctx)),
+    crearTablero(ctx, estado, 'vivo'),
+  );
+}
+
+// clave: número de capítulo o 'epilogo'. Un toque en cualquier parte la pasa.
+export function pintarPortadilla(ctx, clave) {
+  const { caso, recursos } = ctx;
+  const capitulo = caso.capitulos.find((c) => c.n === clave);
+  const [etiqueta, titulo] = capitulo
+    ? [capitulo.etiqueta, capitulo.titulo]
+    : caso.desenlace.epilogo.titulo.split(' · ');
+  const lugar = capitulo?.lugar ?? null;
+  const fondo = recursos.ambiente(capitulo ? claveDeCapitulo(clave) : 'epilogo', lugar ?? titulo);
+
+  porId('dlg-portadilla').replaceChildren(
+    boton('cerrar-dialogo', [
+      fondo,
+      h('span', { class: 'lluvia', 'aria-hidden': 'true' }),
+      h('span', { class: 'luz', 'aria-hidden': 'true' }),
+      h('span', { class: 'portadilla-cartucho' },
+        h('span', { class: 'etiqueta' }, `${etiqueta} · ${HORA_PORTADILLA[clave]}`),
+        h('span', { class: 'portadilla-titulo', id: 'titulo-portadilla' }, titulo),
+        lugar ? h('span', { class: 'lugar' }, lugar) : null),
+      h('span', { class: 'portadilla-toque' }, UI.toqueContinuar),
+    ], { class: 'portadilla', autofocus: true }),
+    botonMudo(ctx),
+  );
+}
+
 export function pintarConfirmar() {
   porId('dlg-confirmar').replaceChildren(
     h('h2', { id: 'titulo-confirmar' }, UI.empezarDeNuevo),
@@ -94,16 +129,24 @@ export function pintarConfirmar() {
 }
 
 // Lámina a pantalla completa; un toque sobre ella la amplía y permite recorrerla.
-export function pintarVisor(ctx, pistaId) {
-  const pista = ctx.caso.indice.pistas.get(pistaId);
-  porId('dlg-visor').replaceChildren(
-    cabeza('titulo-visor', pista.nombre),
+function pintarLamina(titulo, ruta, pie) {
+  porId('dlg-visor').replaceChildren(...[
+    cabeza('titulo-visor', titulo),
     h('div', { class: 'visor-lienzo' },
-      boton('alternar-zoom', h('img', { src: ctx.recursos.urlObjeto(pistaId), alt: pista.nombre }), {
+      boton('alternar-zoom', h('img', { src: ruta, alt: titulo }), {
         class: 'visor-imagen', 'aria-pressed': 'false', 'aria-label': UI.acercar,
       })),
-    rico('p', pista.descripcion, { class: 'visor-pie' }),
-  );
+    pie ? rico('p', pie, { class: 'visor-pie' }) : null,
+  ].filter(Boolean));
+}
+
+export function pintarVisor(ctx, pistaId) {
+  const pista = ctx.caso.indice.pistas.get(pistaId);
+  pintarLamina(pista.nombre, ctx.recursos.urlObjeto(pistaId), pista.descripcion);
+}
+
+export function pintarVisorVineta(ctx, nombre, titulo) {
+  pintarLamina(titulo, ctx.recursos.urlVineta(nombre), null);
 }
 
 export function pintarSalida() {
@@ -133,4 +176,13 @@ export function pintarSonido(ctx) {
   }
   porId('boton-silencio').setAttribute('aria-pressed', String(silencio));
   porId('volumen').value = String(volumen);
+}
+
+// Mantiene al día todos los botones de silencio (cabecera, plano y portadilla).
+export function actualizarMudo(ctx) {
+  const { silencio, hayAudio } = ctx.audio.estado;
+  for (const el of document.querySelectorAll('.boton-mudo')) {
+    el.setAttribute('aria-pressed', String(silencio));
+    el.hidden = !hayAudio;
+  }
 }

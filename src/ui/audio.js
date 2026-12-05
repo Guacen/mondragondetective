@@ -1,5 +1,5 @@
-// Un bucle a la vez, con fundido. Nada se crea ni se pide antes del primer gesto,
-// y solo se usan archivos que figuran como disponibles.
+// Un bucle a la vez, con fundido, y efectos sueltos. Nada se crea ni se pide antes del
+// primer gesto, y solo se usan archivos que figuran como disponibles.
 import { leerPreferencias, guardarPreferencias } from '../engine/preferencias.js';
 import { sinMovimiento } from './dom.js';
 
@@ -7,17 +7,19 @@ const FUNDIDO_MS = 800;
 const PASO_MS = 50;
 
 export function crearAudio({ caso, almacen }) {
-  const { bucles, contextos } = caso.meta.recursos.audio;
+  const { bucles, contextos, efectos = {} } = caso.meta.recursos.audio;
   const { disponibles } = caso.indice;
   const base = import.meta.env.BASE_URL;
   const hayAudio = Object.values(bucles)
-    .some((b) => disponibles.has(b.ogg) || disponibles.has(b.mp3));
+    .some((b) => disponibles.has(b.ogg) || disponibles.has(b.mp3))
+    || Object.values(efectos).some((ruta) => disponibles.has(ruta));
 
   let preferencias = leerPreferencias(almacen);
   let deseado = null;
   let desbloqueado = false;
   const elementos = new Map();
   const fundidos = new Map();
+  const sonidos = new Map();
 
   function rutaDe(nombre) {
     const bucle = bucles[nombre];
@@ -93,6 +95,7 @@ export function crearAudio({ caso, almacen }) {
         clearInterval(fundidos.get(el));
         el.pause();
       }
+      for (const el of sonidos.values()) el.pause();
     });
   }
 
@@ -104,8 +107,23 @@ export function crearAudio({ caso, almacen }) {
       aplicar();
     },
 
+    // Efecto suelto: 'pagina', 'pista' o 'impacto'. Respeta silencio, volumen y el primer gesto.
+    efecto(nombre) {
+      if (!desbloqueado || preferencias.silencio || document.hidden) return;
+      const ruta = efectos[nombre];
+      if (!ruta || !disponibles.has(ruta)) return;
+      if (!sonidos.has(nombre)) sonidos.set(nombre, new Audio(`${base}${ruta}`));
+      const el = sonidos.get(nombre);
+      el.volume = preferencias.volumen;
+      el.currentTime = 0;
+      el.play()?.catch(() => {});
+    },
+
     alternarSilencio() {
       preferencias = guardarPreferencias(almacen, { silencio: !preferencias.silencio });
+      if (preferencias.silencio) {
+        for (const el of sonidos.values()) el.pause();
+      }
       aplicar();
     },
 
