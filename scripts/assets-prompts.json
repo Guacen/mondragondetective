@@ -591,5 +591,11 @@
       "segundos": 30,
       "prompt": "Seamless loop of slow solo piano in a minor key, melancholic and sparse, an original theme that quotes no existing piece."
     }
-  ]
+  ],
+  "icono": {
+    "salida": "resources/icono-maestro.png",
+    "proporcion": "1:1",
+    "semilla": 19521000,
+    "prompt": "Square app icon emblem. A single classic 1950s magnifying glass with a brass rim and dark wooden handle, held diagonally, perfectly centred, its lens glowing with warm amber tungsten light, against a plain flat deep slate-blue night background (#0c1118) that reaches all four edges. Bold, simple, instantly readable shape at very small size. The whole object sits inside the central 60 percent of the canvas with generous empty margin. No text, no letters, no numbers, no people, no border, no rounded-square frame. Hand painted exactly like a noir graphic novel panel: loose visible gouache and ink-wash brushstrokes, thin broken ink linework, rough paper grain, deep chiaroscuro, warm amber light spilling from the lens onto the dark blue around it, worn brass with painted highlights. It must look painted, never like a flat vector sticker, never with a thick uniform outline."
+  }
 }

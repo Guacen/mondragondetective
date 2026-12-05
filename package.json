@@ -11,15 +11,22 @@
     "test": "node --test tests/*.test.mjs",
     "datos": "node scripts/convertir-guion.mjs",
     "local": "bash scripts/probar-fuera-de-drive.sh",
-    "assets": "node scripts/generate-assets.mjs"
+    "assets": "node scripts/generate-assets.mjs",
+    "apk": "bash scripts/construir-apk.sh"
   },
   "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/splash-screen": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/im-fell-english": "^5.3.0",
     "@fontsource/josefin-sans": "^5.3.0",
     "@supabase/supabase-js": "^2.45.4"
   },
   "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
     "vite": "^5.4.10"
   }
 }

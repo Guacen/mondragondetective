@@ -7,6 +7,7 @@
 //       node scripts/generate-assets.mjs --corregir=<ruta,ruta>   (edita la imagen actual)
 //       node scripts/generate-assets.mjs --reconvertir      (recorta y reconvierte; no usa la API)
 //       node scripts/generate-assets.mjs --solo-listar      (no usa la API)
+//       node scripts/generate-assets.mjs --icono            (imagen maestra del ícono)
 import { readFileSync, mkdirSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -179,6 +180,22 @@ async function conReintentos(fn) {
   }
 }
 
+async function generarIcono(key) {
+  const cfg = leerPrompts();
+  const data = await conReintentos(() => call(key, `models/${cfg.modeloImagen}:generateContent`, {
+    contents: [{ parts: [{ text: `${cfg.biblia}\n\n${cfg.icono.prompt}` }] }],
+    generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: cfg.icono.proporcion }, seed: cfg.icono.semilla },
+  }));
+  const imagen = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+  if (!imagen) throw new Error('sin imagen');
+  const destino = join(ROOT, cfg.icono.salida);
+  mkdirSync(dirname(destino), { recursive: true });
+  const temporal = join(tmpdir(), 'icono-mondragon.jpg');
+  writeFileSync(temporal, Buffer.from(imagen.data, 'base64'));
+  execFileSync('sips', ['-s', 'format', 'png', '-z', '1024', '1024', temporal, '--out', destino]);
+  console.log(`Ícono maestro: ${cfg.icono.salida}`);
+}
+
 // Reaplica recorte y compresión a partir de los originales guardados.
 function reconvertir() {
   const cfg = leerPrompts();
@@ -203,6 +220,7 @@ const key = readKey();
 try {
   if (arg === '--preflight') await preflight(key);
   else if (arg.startsWith('--probe=')) await probe(key, arg.slice('--probe='.length));
+  else if (arg === '--icono') await generarIcono(key);
   else if (arg === '--anclas') await generar(key, { filtro: (i) => i.ancla, forzar });
   else if (arg.startsWith('--solo=')) {
     const pedidas = arg.slice('--solo='.length).split(',');

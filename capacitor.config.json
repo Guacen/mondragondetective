@@ -1,0 +1,22 @@
+{
+  "appId": "co.nebulanoir.mondragon",
+  "appName": "Inspector Mondragón",
+  "webDir": "dist",
+  "backgroundColor": "#0c1118",
+  "android": {
+    "backgroundColor": "#0c1118"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 2500,
+      "backgroundColor": "#0c1118",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0c1118"
+    }
+  }
+}

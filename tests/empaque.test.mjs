@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import meta from '../src/data/caso-01/meta.js';
 import disponibles from '../src/data/caso-01/recursos-disponibles.js';
 import { NOMBRES_ACCIONES } from '../src/ui/acciones-nombres.js';
+import { decidirAtras } from '../src/ui/nativo.js';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const leer = (ruta) => readFileSync(join(RAIZ, ruta), 'utf8');
@@ -71,4 +72,14 @@ test('la clave de generación no sale de .env.local', () => {
   }
   assert.match(leer('.gitignore'), /^\.env\.local$/m);
   assert.match(leer('.gitignore'), /^assets-originales\/$/m);
+});
+
+test('«Atrás» cierra lo que tapa antes de retroceder y nunca sale de golpe', () => {
+  const base = { dialogoAbierto: false, panelAbierto: false, vista: 'capitulo' };
+  assert.equal(decidirAtras({ ...base, dialogoAbierto: true, panelAbierto: true }), 'cerrar-dialogo');
+  assert.equal(decidirAtras({ ...base, panelAbierto: true, vista: 'grupo' }), 'cerrar-panel');
+  assert.equal(decidirAtras({ ...base, vista: 'grupo' }), 'al-capitulo');
+  assert.equal(decidirAtras({ ...base, vista: 'acusacion' }), 'al-capitulo');
+  assert.equal(decidirAtras({ ...base, vista: 'final' }), 'a-portada');
+  assert.equal(decidirAtras(base), 'preguntar-salida');
 });

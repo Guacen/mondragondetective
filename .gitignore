@@ -25,3 +25,7 @@ dist/
 
 # Originales sin comprimir de las ilustraciones generadas
 assets-originales/
+
+# APK de prueba
+entregas/
+*.apk

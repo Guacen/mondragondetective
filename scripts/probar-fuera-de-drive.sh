@@ -20,7 +20,14 @@ if [ -d "$DESTINO" ] && [ -n "$(ls -A "$DESTINO")" ] && ! grep -qs '"mondragon-d
 fi
 
 mkdir -p "$DESTINO"
-rsync -a --delete --exclude node_modules --exclude dist --exclude .git "$ORIGEN"/ "$DESTINO"/
+rsync -a --delete --exclude node_modules --exclude dist --exclude .git \
+  --exclude .env.local --exclude assets-originales --exclude entregas \
+  --exclude android/.gradle --exclude android/build --exclude android/app/build \
+  --exclude android/capacitor-cordova-android-plugins --exclude android/local.properties \
+  "$ORIGEN"/ "$DESTINO"/
+# A la copia solo pasan las variables públicas que usa Vite: la clave de generación se queda aquí.
+rm -f "$DESTINO/.env.local"
+if [ -f "$ORIGEN/.env.local" ]; then grep '^VITE_' "$ORIGEN/.env.local" > "$DESTINO/.env.local" || true; fi
 cd "$DESTINO"
 
 if [ ! -f node_modules/.package-lock.json ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then

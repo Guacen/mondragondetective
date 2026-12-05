@@ -1,5 +1,7 @@
 // Estadísticas de la portada de la colección.
 import './fuentes.js';
+import { conectarNativo } from './nativo.js';
+import { UI } from './texto.js';
 import { leerEstadisticas } from '../engine/estadisticas.js';
 
 function almacen() {
@@ -35,3 +37,19 @@ poner('det-rank', RANGOS.find(([tope]) => totalScore < tope)?.[1] ?? RANGOS.at(-
 if (resueltos.includes('caso-01') || (!resueltos.length && casesSolved > 0)) {
   document.getElementById('cc1-solved').style.display = 'block';
 }
+
+// En la portada, «Atrás» sale de la app solo si se pulsa dos veces seguidas.
+let ultimoAtras = 0;
+conectarNativo((App) => {
+  if (Date.now() - ultimoAtras < 2000) {
+    App.exitApp();
+    return;
+  }
+  ultimoAtras = Date.now();
+  const aviso = document.createElement('p');
+  aviso.textContent = UI.salirOtraVez;
+  aviso.setAttribute('role', 'status');
+  aviso.style.cssText = 'position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);width:max-content;max-width:90%;padding:.6rem 1rem;background:#141c28;color:#f5efe2;border:1px solid #e0a24a;text-align:center;z-index:50';
+  document.body.append(aviso);
+  setTimeout(() => aviso.remove(), 2000);
+}).catch((error) => console.warn('[Nativo]', error));

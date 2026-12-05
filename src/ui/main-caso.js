@@ -7,14 +7,19 @@ import { crearPartida } from '../app/partida.js';
 import { crearNube } from '../app/nube.js';
 import { conectarAcciones } from './acciones.js';
 import { crearAudio } from './audio.js';
-import { h, porId, sinMovimiento } from './dom.js';
+import { esAncho, h, porId, sinMovimiento } from './dom.js';
+import { conectarNativo, decidirAtras } from './nativo.js';
 import { crearRecursos } from './recursos.js';
 import { UI } from './texto.js';
 import { pintarAcusacion, pintarFinal } from './vistas/acusacion.js';
 import { pintarCapitulo } from './vistas/capitulo.js';
-import { cerrarDialogo, montarDialogos, pintarAyudas } from './vistas/dialogos.js';
+import {
+  abrirDialogo, cerrarDialogo, montarDialogos, pintarAyudas, pintarSalida,
+} from './vistas/dialogos.js';
 import { pintarGrupo } from './vistas/grupo.js';
-import { montarPestanas, pintarPestanas } from './vistas/pestanas.js';
+import {
+  montarPestanas, mostrarPestana, pintarPestanas, vaciarNotas,
+} from './vistas/pestanas.js';
 
 const cargadores = import.meta.glob('../data/*/index.js');
 
@@ -180,6 +185,27 @@ function reflejar(ctx, accion, resultado) {
   ctx.pintar();
 }
 
+function atrasEnCaso(ctx) {
+  const dialogo = document.querySelector('dialog[open]');
+  const decision = decidirAtras({
+    dialogoAbierto: Boolean(dialogo),
+    panelAbierto: !esAncho() && ctx.ui.pestana !== null,
+    vista: ctx.ui.vista,
+  });
+  if (decision === 'cerrar-dialogo') dialogo.close();
+  else if (decision === 'cerrar-panel') {
+    ctx.ui.pestana = null;
+    mostrarPestana(ctx);
+  } else if (decision === 'al-capitulo') ctx.irA('capitulo');
+  else if (decision === 'a-portada') {
+    vaciarNotas(ctx);
+    location.href = '../index.html';
+  } else {
+    pintarSalida();
+    abrirDialogo(ctx, 'dlg-confirmar', null);
+  }
+}
+
 async function arrancar() {
   const casoId = document.body.dataset.caso;
   const { default: datos } = await cargadores[`../data/${casoId}/index.js`]();
@@ -220,6 +246,7 @@ async function arrancar() {
     if (accion !== 'escribirNotas') reflejar(ctx, accion, resultado);
   });
   ctx.pintar();
+  conectarNativo(() => atrasEnCaso(ctx)).catch((error) => console.warn('[Nativo]', error));
 }
 
 arrancar().catch((error) => {
