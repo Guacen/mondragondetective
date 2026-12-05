@@ -1,0 +1,15 @@
+// API pública del motor. Funciones puras: sin DOM, reloj ni azar propios.
+export { prepararCaso } from './caso.js';
+export { crearEstado, normalizarEstado } from './estado.js';
+export {
+  tiene, cumple, confianzaDe, gruposVisibles, temasDe, verTema, confrontar, relacionar,
+  puedeAvanzar, avanzarCapitulo, ayudasDe, ayudasRestantes, pagarAyuda, escribirNotas,
+  notaPlanoVisible, pistasObtenidas, declaracionesObtenidas, deduccionesObtenidas,
+} from './reglas.js';
+export { vistaAcusacion, responderPaso, reintentarReconstruccion, barajar } from './acusacion.js';
+export {
+  VERSION_GUARDADO, claveGuardado, cargarPartida, guardarPartida, borrarPartida,
+} from './guardado.js';
+export { leerEstadisticas, registrarResolucion, calcularResultado } from './estadisticas.js';
+export { leerPreferencias, guardarPreferencias } from './preferencias.js';
+export { validarCaso, simular } from './validador.js';

@@ -13,10 +13,9 @@ Juego detective narrativo ambientado en la Colombia de 1952. Caso a caso, el jug
 ```bash
 cp .env.example .env.local
 # Edita .env.local con tus keys de Supabase
-
-npm install
-npm run dev          # http://localhost:4242
 ```
+
+Para instalar y levantar el juego, ver «Probar en local».
 
 ### Variables de entorno
 
@@ -36,6 +35,20 @@ npm run dev          # http://localhost:4242
 
 ---
 
+## Probar en local
+
+La carpeta del proyecto vive en Google Drive, así que **no se corre `npm install` dentro de ella**. El script `scripts/probar-fuera-de-drive.sh` la copia a `~/mondragon-local` (o a `$MONDRAGON_COPIA`) y trabaja allí.
+
+```bash
+npm test               # Pruebas del motor y los datos. No usa dependencias: se puede correr en Drive
+npm run local          # Copia, instala, construye y prueba
+npm run local -- dev   # Copia y levanta el servidor en http://localhost:4242
+```
+
+También existe `npm run local -- preview`, que construye y sirve el build en :4243.
+
+---
+
 ## Estructura
 
 ```
@@ -43,14 +56,20 @@ mondragon/
 ├── index.html                 # Página de colección (entrypoint)
 ├── caso-01/index.html         # Caso I — El Último Invitado
 ├── caso-02/ caso-03/          # Próximos casos (coming-soon)
+├── docs/caso-01/              # Canon, guion y acusación aprobados (fuente del texto)
 ├── src/
-│   ├── caso-01/game.js        # Lógica completa del caso I
+│   ├── engine/                # Motor genérico: lógica pura, probada en Node
+│   ├── app/                   # Controlador de partida y adaptador de la nube
+│   ├── data/caso-01/          # Datos del caso (guion.generado.js no se edita a mano)
+│   ├── ui/                    # Interfaz
 │   └── supabase/
 │       ├── client.js          # Client singleton
 │       ├── auth.js            # Sesión anónima + promoción a email
 │       └── sync.js            # Save progress, record completion, leaderboard
+├── public/assets/             # Ilustraciones y audio locales
+├── scripts/                   # Conversor del guion, prueba fuera de Drive, generador de recursos
+├── tests/                     # node --test
 ├── supabase/schema.sql        # Esquema completo para Supabase
-├── assets/                    # Fuentes, imágenes
 └── vite.config.js
 ```
 
@@ -62,6 +81,9 @@ mondragon/
 npm run dev      # Vite dev server con HMR en :4242
 npm run build    # Build producción → dist/
 npm run preview  # Servir build localmente en :4243
+npm test         # node --test tests/*.test.mjs
+npm run datos    # Regenera src/data/caso-01/guion.generado.js desde docs/caso-01/
+npm run assets   # Generador de ilustraciones y audio (lee GEMINI_API_KEY de .env.local)
 ```
 
 Para deploy a GitHub Pages (bajo `/mondragondetective/`):
