@@ -13,7 +13,7 @@ El jueves 7 de agosto Isabel empieza a poner arsénico en los sellos que prepara
 
 El jueves 11 de septiembre añade digital a los sellos y lo anota en su libreta, a la vista. Es tratamiento para el corazón de Augusto y también su coartada química.
 
-El martes 16, a las 17:40, Augusto llama al doctor Ocampo, de Manizales, para que lo examine al día siguiente. A la cena pide café para las ocho. Isabel pregunta quién viene. Entre las 20:00 y las 20:08, mientras Clodomiro está en la bodega y la cocina, arma en el lavadero del office un sello nuevo con una cantidad grande de digital, de su maletín, y lo deja en el platillo.
+El martes 16, a las 17:40, Augusto llama al doctor Ocampo, de Manizales, para que lo examine al día siguiente. A la cena pide café para las ocho. Isabel pregunta quién viene. Entre las 20:00 y las 20:08, mientras Clodomiro está en la bodega y la cocina, arma en el lavadero del cuarto de servicio un sello nuevo con una cantidad grande de digital, de su maletín, y lo deja en el platillo.
 
 Augusto lo toma a las 20:15. Ella espera que suba a las diez, como siempre, que muera dormido y que por la mañana ella certifique «el corazón» antes de que llegue Ocampo. El malestar lo retiene en la biblioteca. Muere hacia las 22:10, con la puerta de la galería abierta.
 
@@ -26,9 +26,9 @@ Augusto lo toma a las 20:15. Ella espera que suba a las diez, como siempre, que 
 | Síntomas previos | Cansancio, hormigueo en los dedos y estómago revuelto, que ceden entre el 28 de agosto y el 3 de septiembre |
 | Estudios de Isabel | Medicina en Quito, tesis sin terminar |
 | Rutina de las diez | Augusto sube a las 22:00; Beatriz y Rodrigo cuentan con la biblioteca vacía |
-| Platillo | El polvo del sello recién armado quedó en la plata; lo lava en el tocador para no cruzarse con Clodomiro |
+| Platillo | El polvo del sello recién armado quedó en la plata; lo lava en el baño de visitas para no cruzarse con Clodomiro |
 | Cadáver | A las 23:05 Rodrigo impide moverlo |
-| Café de las ocho | Saca a Clodomiro del office (va por grano y lo muele) y despierta la pregunta sobre la visita |
+| Café de las ocho | Saca a Clodomiro del cuarto de servicio (va por grano y lo muele) y despierta la pregunta sobre la visita |
 
 ## Decisiones mías que debes aprobar
 
@@ -70,9 +70,9 @@ Como nota para el autor: las fuentes consultadas sitúan las complicaciones card
 | 19:40 | «Café para las ocho, Clodomiro» | Todos |
 | 19:50 | Se levanta la mesa; Augusto va a la biblioteca | CLO |
 | 19:52 | Isabel y Rodrigo preguntan, por separado, quién viene | P13 |
-| 19:55 | Clodomiro deja el platillo con el sello en el office | P08 |
+| 19:55 | Clodomiro deja el platillo con el sello en el cuarto de servicio | P08 |
 | 20:00 | Empieza a llover. Clodomiro baja a la bodega por café y ve la lata sellada | P15 |
-| 20:00 a 20:08 | Isabel, sola en el office, cambia el sello | Deducción |
+| 20:00 a 20:08 | Isabel, sola en el cuarto de servicio, cambia el sello | Deducción |
 | 20:08 | Clodomiro la encuentra en el lavadero, «lavándose las manos» | CLO |
 | 20:10 | Beatriz toma la llave de la galería | CLO |
 | 20:15 | Sello y coñac. Clodomiro cierra la puerta de la galería y arregla la butaca: no hay pañuelo | P08 |
@@ -82,7 +82,7 @@ Como nota para el autor: las fuentes consultadas sitúan las complicaciones card
 | 21:15 | Empieza el recital | P19 |
 | 21:40 | Isabel deja el salón | CAR |
 | 21:45 a 21:52 | Isabel toma el pulso a Augusto y retira el platillo | ISA |
-| 21:52 a 21:55 | Lo lava en el tocador | P14 |
+| 21:52 a 21:55 | Lo lava en el baño de visitas | P14 |
 | 21:56 | Vuelve al salón y no se mueve hasta las 23:00 | CAR, LOR |
 | 22:00 | Clodomiro toca. Augusto, sin abrir: no sube todavía y la lámpara está amarilla | P10 |
 | 22:02 | Con náuseas, Augusto abre la puerta de la galería | Deducción |
@@ -106,14 +106,15 @@ Como nota para el autor: las fuentes consultadas sitúan las complicaciones card
 ```
                           NORTE
  ┌──────────────┬──────────────┬───────────┬──────────────┐
- │ SALA DE      │   COMEDOR    │  OFFICE   │ COCINA       │
- │ ESTAR        │              │  llaves,  │ y BODEGA     │
- │              │              │  lavadero │              │
+ │ SALA DE      │   COMEDOR    │ CUARTO DE │ COCINA       │
+ │ ESTAR        │              │ SERVICIO  │ y BODEGA     │
+ │              │              │ llaves,   │              │
+ │              │              │ lavadero  │              │
  ├──────────────┼──────────────┼───────────┴──────────────┤
  │              │  VESTÍBULO      CORREDOR ESTE           │
  │  SALÓN DE    │  escalera,   ├───────────┬──────────────┤
- │  MÚSICA      │  teléfono    │  TOCADOR  │  BIBLIOTECA  │
- │  (piano)     │              │           │              │
+ │  MÚSICA      │  teléfono    │  BAÑO DE  │  BIBLIOTECA  │
+ │  (piano)     │              │  VISITAS  │              │
  ├─────[P1]─────┴──────────────┴───────────┴─────[P2]─────┤
  │             GALERÍA CUBIERTA, hacia el jardín          │
  └────────────────────────────────────────────────────────┘
@@ -126,7 +127,7 @@ A la cocina se va desde el salón por la sala de estar y el comedor. Quien sale 
 |---|---|
 | Biblioteca con P2 abierta | Clarísimo |
 | Biblioteca con P2 cerrada | Apenas un rumor |
-| Tocador y corredor | Apagado |
+| Baño de visitas y corredor | Apagado |
 
 ## Personas
 

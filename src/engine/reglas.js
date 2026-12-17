@@ -191,7 +191,7 @@ export function confrontar(estado, caso, grupoId, piezas) {
 }
 
 // Una pregunta aparece en la libreta cuando se tiene su primera pieza.
-const preguntaVisible = (estado, caso, deduccion) => estado.deducciones.includes(deduccion.id)
+export const preguntaVisible = (estado, caso, deduccion) => estado.deducciones.includes(deduccion.id)
   || deduccion.piezas.some((id) => tiene(estado, caso, id));
 
 // Se prueba una pregunta llenando todas sus ranuras. Se dice cuántas encajan, nunca cuáles.

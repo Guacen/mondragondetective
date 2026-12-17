@@ -34,7 +34,7 @@ function textos(valor, ruta = [], salida = []) {
 const ORIGEN_DE = {
   capitulos: 'md02', grupos: 'md02', temas: 'md02', desenlace: 'md02',
   pistas: 'md03', declaraciones: 'md03', deducciones: 'md03', deduccionFallida: 'md03',
-  acusacion: 'md03', textos: 'md03',
+  acusacion: 'md03', textos: 'md03', objetivos: 'md03', bandeja: 'md03',
   personas: 'md01', acustica: 'md01',
 };
 

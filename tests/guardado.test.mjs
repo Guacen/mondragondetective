@@ -128,12 +128,12 @@ test('puntaje y precisión', () => {
 });
 
 test('preferencias: por defecto, ida y vuelta, límites y JSON roto', () => {
-  const porDefecto = { version: 1, silencio: false, volumen: 0.5 };
+  const porDefecto = { version: 1, silencio: false, volumen: 0.5, modo: 'guiado' };
   const almacen = crearAlmacen();
   assert.deepStrictEqual(leerPreferencias(almacen), porDefecto);
   guardarPreferencias(almacen, { silencio: true });
   guardarPreferencias(almacen, { volumen: 0.2 });
-  assert.deepStrictEqual(leerPreferencias(almacen), { version: 1, silencio: true, volumen: 0.2 });
+  assert.deepStrictEqual(leerPreferencias(almacen), { version: 1, silencio: true, volumen: 0.2, modo: 'guiado' });
   assert.equal(guardarPreferencias(almacen, { volumen: 7 }).volumen, 1);
   assert.equal(guardarPreferencias(almacen, { volumen: -1 }).volumen, 0);
   almacen.setItem('mondragon.preferencias', '{roto');
@@ -142,7 +142,7 @@ test('preferencias: por defecto, ida y vuelta, límites y JSON roto', () => {
 
 test('reiniciar la partida no toca preferencias ni estadísticas', () => {
   const almacen = crearAlmacen();
-  guardarPreferencias(almacen, { silencio: true, volumen: 0.3 });
+  guardarPreferencias(almacen, { silencio: true, volumen: 0.3, modo: 'detective' });
   registrarResolucion(almacen, { casoId: 'a', puntaje: 1, precision: 1 });
   const antes = almacen.getItem('mondragon_save');
 
@@ -153,7 +153,7 @@ test('reiniciar la partida no toca preferencias ni estadísticas', () => {
   assert.equal(almacen.getItem(CLAVE), null);
   assert.deepStrictEqual(partida.estado.vistos, []);
   assert.equal(almacen.getItem('mondragon_save'), antes);
-  assert.deepStrictEqual(leerPreferencias(almacen), { version: 1, silencio: true, volumen: 0.3 });
+  assert.deepStrictEqual(leerPreferencias(almacen), { version: 1, silencio: true, volumen: 0.3, modo: 'detective' });
 });
 
 test('un almacén que siempre lanza no rompe nada', (t) => {

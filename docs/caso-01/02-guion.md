@@ -10,7 +10,7 @@ Confianza: **cerrado**, **cauto**, **abierto**. Cerrado, el personaje rehúsa la
 # Capítulo I · La biblioteca
 ### Villa Cipreses, miércoles 17 de septiembre, una de la madrugada
 
-La lluvia llevaba cinco horas sobre la cordillera cuando el automóvil de la policía de Manizales se detuvo frente a Villa Cipreses. El inspector Héctor Mondragón bajó con el gabán abotonado hasta el cuello. Detrás venía el doctor Marulanda, legista, que no había dicho palabra en todo el camino.
+La lluvia llevaba cinco horas sobre la cordillera cuando el automóvil de la policía de Manizales se detuvo frente a Villa Cipreses. El inspector Héctor Mondragón bajó con el gabán abotonado hasta el cuello. Detrás venía el doctor Marulanda, médico forense, que no había dicho palabra en todo el camino.
 
 En la biblioteca, don Augusto Villanueva Leal yacía boca abajo sobre la alfombra, a dos pasos de la puerta que daba a la galería. La puerta estaba abierta y el aire de la montaña había enfriado el cuarto hasta empañar el vidrio del reloj.
 
@@ -25,7 +25,7 @@ Mondragón miró el reloj, luego el cuerpo, y abrió su libreta por una página 
 
 ### ESC-01 · Las manos
 `cap:1 · da:P01`
-Marulanda acerca la lámpara a los dedos. En cada uña, a unos milímetros de la cutícula, cruza una franja blanca, pareja, como trazada con regla.
+Marulanda acerca la lámpara a los dedos. En cada uña, a unos milímetros de la base, cruza una franja blanca, pareja, como trazada con regla.
 **Marulanda:** «Algo le entró en el cuerpo y marcó la uña mientras crecía. Por la distancia, empezó hace cinco o seis semanas. No me pida el nombre antes de ver un laboratorio.»
 
 ### ESC-02 · El escritorio
@@ -46,15 +46,15 @@ Sobre de «Salcedo, abogados», abierto. Dentro, un borrador fechado el 16 de se
 
 *Texto del borrador, legible completo:*
 > Primero. A mi sobrina Beatriz Villanueva, una renta mensual mientras permanezca soltera.
-> Segundo. Retiro mi aval a las obligaciones de la trilladora Gaviria.
-> Tercero. Nombro albacea a un banco de Medellín, que revisará las cuentas administradas hasta hoy.
+> Segundo. Retiro mi garantía a las deudas de la trilladora (la planta de café) Gaviria.
+> Tercero. Nombro encargado de la herencia a un banco de Medellín, que revisará las cuentas administradas hasta hoy.
 > Cuarto. Cesa la beca que sostengo a la señorita Carmen Vélez.
 > Quinto. A don Clodomiro Pérez, la casa pequeña del cafetal.
 > Sexto. El resto, a la Sociedad de San Vicente de Paúl.
 
 ### ESC-06 · La agenda
 `cap:1 · da:P06`
-En la hoja del miércoles 17, con letra firme: «8 a. m. Dr. Ocampo. Guardarle un sello. Cigarrera».
+En la hoja del miércoles 17, con letra firme: «8 a. m. Dr. Ocampo. Guardarle una cápsula. Cigarrera».
 
 ### ESC-07 · El cuerpo
 `cap:1 · pide:ESC-03 · da:P07`
@@ -87,14 +87,14 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### CLO-02 · La ronda de las ocho y cuarto
 `cap:2 · pide:CLO-01 · da:P08`
 **Mondragón:** «Cuénteme la noche desde la cena, sin saltarse nada que le parezca bobo.»
-**Clodomiro:** «A las ocho menos cinco puse en el platillo de plata el sello de la noche, de la caja que deja la doctora. Lo dejé en el office y bajé por café, que el patrón quería recibir visita temprano. Molí lo de dos cafeteras. A las ocho y cuarto le llevé el sello y el coñac. Cerré la puerta de la galería, porque ya llovía. De afuera no se abre sin llave. Sacudí la butaca y acomodé los cojines.»
+**Clodomiro:** «A las ocho menos cinco puse en el platillo de plata la cápsula de la noche, de la caja que deja la doctora. La dejé en el cuarto de servicio y bajé por café, que el patrón quería recibir visita temprano. Molí lo de dos cafeteras. A las ocho y cuarto le llevé la cápsula y el coñac. Cerré la puerta de la galería, porque ya llovía. De afuera no se abre sin llave. Sacudí la butaca y acomodé los cojines.»
 **Mondragón:** «¿Había algo en la butaca?»
-**Clodomiro:** «Nada, señor. La dejé como un altar. Él se tomó el sello delante de mí. Desde hace unos días me pedía que me quedara a ver.»
+**Clodomiro:** «Nada, señor. La dejé como un altar. Él se tomó la cápsula delante de mí. Desde hace unos días me pedía que me quedara a ver.»
 
 ### CLO-03 · El café de las ocho
 `cap:2 · pide:CLO-02`
 **Mondragón:** «¿Café para las ocho de la mañana?»
-**Clodomiro:** «Lo dijo en la mesa, bien alto, cuando traían el postre. La cocinera no madruga, así que me toca dejar el grano molido. Cuando subí de la bodega, la doctora estaba en el lavadero del office, lavándose las manos. Me preguntó si se me ofrecía ayuda. A las ocho y diez entró la señorita Beatriz y se llevó la llave de la galería. No le pregunté para qué.»
+**Clodomiro:** «Lo dijo en la mesa, bien alto, cuando traían el postre. La cocinera no madruga, así que me toca dejar el grano molido. Cuando subí de la bodega, la doctora estaba en el lavadero del cuarto de servicio, lavándose las manos. Me preguntó si se me ofrecía ayuda. A las ocho y diez entró la señorita Beatriz y se llevó la llave de la galería. No le pregunté para qué.»
 
 ### CLO-04 · Quién preguntó
 `cap:2 · pide:CLO-03 · da:P13`
@@ -137,12 +137,12 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### BEA-01 · La velada
 `cap:2 · da:D01`
 **Mondragón:** «¿Dónde estuvo mientras duró el recital?»
-**Beatriz:** «En el salón. Salí una vez al tocador, cosa de quince minutos, hacia las diez y cuarto. No miré el reloj.»
+**Beatriz:** «En el salón. Salí una vez al baño de visitas, cosa de quince minutos, hacia las diez y cuarto. No miré el reloj.»
 
 ### BEA-02 · El recital
 `cap:2 · pide:BEA-01 · da:P20`
 **Mondragón:** «¿Se perdió mucho de la música?»
-**Beatriz:** «Casi nada. Desde el tocador se oía clarísimo. Carmen sostuvo el último compás del Nocturno tanto que pensé que se le había olvidado soltar el pedal.»
+**Beatriz:** «Casi nada. Desde el baño de visitas se oía clarísimo. Carmen sostuvo el último compás del Nocturno tanto que pensé que se le había olvidado soltar el pedal.»
 
 ### BEA-03 · El pañuelo
 `cap:2 · pide:ESC-04 · da:D03`
@@ -159,7 +159,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### BEA-05 · Los domingos
 `cap:2`
 **Mondragón:** «¿Qué hacía aquí los domingos?»
-**Beatriz:** «Acompañarlo. Clodomiro sale, así que yo le sirvo la comida y le llevo el sello con un vaso de agua. De la caja de la doctora, uno por noche. No sé qué tienen. Nunca se me ocurrió preguntar.»
+**Beatriz:** «Acompañarlo. Clodomiro sale, así que yo le sirvo la comida y le llevo la cápsula con un vaso de agua. De la caja de la doctora, una por noche. No sé qué tienen. Nunca se me ocurrió preguntar.»
 
 ### BEA-06 · Aguadas
 `cap:2 · pide:CLO-10 · da:D02 · conf:-1`
@@ -171,16 +171,16 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 **Mondragón:** «¿Qué le debe a la señorita Vélez?»
 **Beatriz:** «Todo lo que no se paga. Cuando éramos niñas ella cargaba con mis travesuras y yo la dejaba. Ya es hora de que alguien me lo reproche.»
 
-### CF-BEA-1 · El tocador
+### CF-BEA-1 · El baño de visitas
 `cap:3 · pide:D01,P20`
-**Mondragón:** «Desde el tocador el piano llega apagado. Solo hay un cuarto desde donde se oye como usted lo contó, y con una puerta abierta.»
-**Beatriz:** *Tarda en contestar.* «Entré por la galería. Contaba con que ya habría subido. Quería leer ese papel antes de que existiera de verdad. Llevaba la llave. No me hizo falta: la puerta estaba abierta.»
+**Mondragón:** «Desde el baño de visitas el piano llega apagado. Solo hay un cuarto desde donde se oye como usted lo contó, y con una puerta abierta.»
+**Beatriz:** *Tarda en contestar.* «Entré por la galería. Contaba con que ya habría subido. Quería leer ese papel antes de que se firmara. Llevaba la llave. No me hizo falta: la puerta estaba abierta.»
 `da:D14`
 
 ### CF-BEA-2 · Lo que vio
 `cap:3 · pide:D14,P18`
 **Mondragón:** «Salió a las diez y diez. Dígame qué encontró.»
-**Beatriz:** «Estaba en el suelo, con la cara contra la alfombra. No respiraba, o yo no quise acercarme lo suficiente para saberlo. Busqué el sobre de todos modos. Eso es lo peor que he hecho en mi vida. Oí el picaporte del corredor, me quedé quieta, y cuando la manija volvió a su sitio salí corriendo bajo la lluvia.»
+**Beatriz:** «Estaba en el suelo, con la cara contra la alfombra. No respiraba, o yo no quise acercarme lo suficiente para saberlo. Busqué el sobre de todos modos. Eso es lo peor que he hecho en mi vida. Oí el picaporte del corredor y me quedé quieta. Cuando la manija volvió a su sitio, salí corriendo bajo la lluvia.»
 `da:D15`
 
 ### CF-BEA-3 · El pañuelo
@@ -190,7 +190,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 
 ### CF-BEA-4 · La lata
 `cap:3 · pide:D02,P15`
-**Mondragón:** «Hay en la bodega una lata de veneno para ratas con el sello de la farmacia de Aguadas. Sin abrir.»
+**Mondragón:** «Hay en la bodega una lata de veneno para ratas con el precinto de la farmacia de Aguadas. Sin abrir.»
 **Beatriz:** «Fui. La compré para Clodomiro. Cuando oí a la doctora decir arsénico, supe lo que iban a pensar.»
 
 ### Confrontación que no encaja
@@ -207,7 +207,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### LOR-02 · El salón
 `cap:2 · da:P18`
 **Mondragón:** «¿Quién salió durante el recital?»
-**Lorenzo:** «Yo fumaba en la puerta que da a la galería. A las diez y diez, cuando empezó esa pieza lenta, la señorita Beatriz pasó a mi lado y cogió galería adelante, hacia el oriente. A las diez y cuarto se levantó Salcedo, que por hielo, y salió al vestíbulo. A la cocina se va por el comedor, pero no soy yo quién para enseñarle la casa a un abogado.»
+**Lorenzo:** «Yo fumaba en la puerta que da a la galería. A las diez y diez, cuando empezó esa pieza lenta, la señorita Beatriz pasó a mi lado y cogió galería adelante, hacia el oriente. A las diez y cuarto se levantó Salcedo, que iba por hielo, y salió al vestíbulo. A la cocina se va por el comedor, pero no soy yo quién para enseñarle la casa a un abogado.»
 
 ### LOR-03 · La doctora
 `cap:2`
@@ -216,13 +216,13 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 
 ### LOR-04 · La trilladora
 `cap:2 · pide:ESC-05`
-**Mondragón:** «El borrador retira el aval de su trilladora.»
+**Mondragón:** «El borrador retira la garantía de su trilladora.»
 **Lorenzo:** «Y con eso el Banco me la quita antes de Navidad. Me lo advirtió a principios de mes. Treinta familias comen de esa trilladora, inspector. No se lo digo para ablandarlo. Se lo digo porque es lo que me tiene sin dormir.»
 
 ### LOR-05 · La llamada
 `cap:2 · pide:CLO-06`
 **Mondragón:** «A las ocho y media telefoneó a Manizales.»
-**Lorenzo:** «A mi señora. Le dije que tenía que ser esta noche. Hablaba de la prórroga.»
+**Lorenzo:** «A mi señora. Le dije que tenía que ser esta noche. Hablaba del plazo extra.»
 
 ### LOR-06 · La casa
 `cap:2`
@@ -232,7 +232,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### CF-LOR-1 · La biblioteca
 `cap:3 · pide:D04,P09`
 **Mondragón:** «Usted anunció por teléfono que sería esta noche, y esta noche él no salió de la biblioteca.»
-**Lorenzo:** *Saca un papel doblado del bolsillo interior.* «Entré a las nueve menos veinticinco. Le puse la prórroga delante. Me dijo que firmara el Niño Dios. Ahí tiene: sin firma. Si la hubiera falsificado no la andaría cargando.»
+**Lorenzo:** *Saca un papel doblado del bolsillo interior.* «Entré a las nueve menos veinticinco. Le puse delante el papel del plazo extra. Me dijo que firmara el Niño Dios. Ahí tiene: sin firma. Si la hubiera falsificado no la andaría cargando.»
 `da:P23`
 
 ### CF-LOR-2 · Cómo lo dejó
@@ -243,7 +243,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### LOR-07 · Después de encontrarlo
 `cap:3`
 **Mondragón:** «¿Qué pasó cuando Clodomiro gritó?»
-**Lorenzo:** «La doctora se arrodilló, le tomó el cuello y dijo: fue el corazón, subámoslo a su cama. Yo ya le había metido las manos bajo los hombros cuando Salcedo me paró en seco. Que había una puerta abierta y un pañuelo de mujer, y que ahí nadie movía nada.»
+**Lorenzo:** «La doctora se arrodilló, le tomó el cuello y dijo: fue el corazón, subámoslo a su cama. Yo ya le había metido las manos bajo los hombros cuando Salcedo me paró en seco. Dijo que había una puerta abierta y un pañuelo de mujer, y que ahí nadie movía nada.»
 
 ### Confrontación que no encaja
 **Lorenzo:** «¿Y eso qué tiene que ver conmigo? Sírvase otro café y piénselo.» `conf:-1`
@@ -254,7 +254,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### ISA-01 · Su paciente
 `cap:2`
 **Mondragón:** «¿De qué padecía?»
-**Isabel:** «Del corazón, desde el cuarenta y ocho. Desde agosto, además, cansancio, hormigueo en los dedos y el estómago revuelto. Lo atribuí a los años y al genio. El jueves pasado le añadí digital a los sellos. Aquí está mi libreta, con la fecha. Léala usted mismo.»
+**Isabel:** «Del corazón, desde el cuarenta y ocho. Desde agosto, además, cansancio, hormigueo en los dedos y el estómago revuelto. Lo atribuí a los años y al genio. El jueves pasado le añadí digital a las cápsulas. Aquí está mi libreta, con la fecha. Léala usted mismo.»
 
 ### ISA-02 · La visita de las diez menos cuarto
 `cap:2 · da:D11`
@@ -320,13 +320,13 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 
 ### CF-ISA-5 · El platillo
 `cap:3 · pide:D11,P14`
-**Mondragón:** «El platillo apareció lavado en el tocador, que queda entre la biblioteca y el salón.»
-**Isabel:** «Por ese tocador pasó más de una mujer. Pregúntele a la señorita, que dice haber estado allí.»
+**Mondragón:** «El platillo apareció lavado en el baño de visitas, que queda entre la biblioteca y el salón.»
+**Isabel:** «Por ese baño pasó más de una mujer. Pregúntele a la señorita, que dice haber estado allí.»
 
 ### CF-ISA-6 · El diploma
 `cap:3 · pide:D12,P17`
-**Mondragón:** «En Bogotá no figura título suyo, ni registrado ni convalidado.»
-**Isabel:** *Se desprende el broche del cuello, lo mira durante un rato largo y vuelve a prenderlo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Y de lo primero a lo que usted está pensando hay un trecho que tendrá que caminar.»
+**Mondragón:** «En Bogotá no figura título suyo, ni registrado ni reconocido.»
+**Isabel:** *Se desprende el broche del cuello, lo mira durante un rato largo y vuelve a prenderlo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Entre eso y lo que usted está pensando hay un trecho, y le toca caminarlo.»
 
 ### Confrontación que no encaja
 **Isabel:** «Con gusto le ayudo, pero no veo qué relación tiene.» `conf:-1`
@@ -337,7 +337,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### ROD-01 · El borrador
 `cap:2 · pide:ESC-05`
 **Mondragón:** «Ese sobre es suyo.»
-**Rodrigo:** «Se lo entregué a las ocho y veinte y salí a las ocho y media. Lo íbamos a firmar el jueves. El contenido ya lo leyó, de manera que no violo nada confirmándolo.»
+**Rodrigo:** «Se lo entregué a las ocho y veinte y salí a las ocho y media. Lo íbamos a firmar el jueves. El contenido ya lo leyó, así que no violo nada confirmándolo.»
 
 ### ROD-02 · El hielo
 `cap:2 · da:D05`
@@ -380,7 +380,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### ROD-07 · Lo que sabía de la doctora
 `cap:3 · pide:P17`
 **Mondragón:** «Esa carta la pidió usted.»
-**Rodrigo:** «Para constituir el legado necesitaba su registro. Cuando llegó la respuesta, don Augusto me prohibió hablar. Le pregunté cómo podía seguir tragando sus sellos. Me contestó: veinte años me ha tenido vivo sin diploma, que me aguante hasta el dieciocho. Después le pedí que quitáramos el legado, y estuvo de acuerdo. Callé por él, y esta noche seguí callando por mí.»
+**Rodrigo:** «Para formalizar el legado necesitaba su registro. Cuando llegó la respuesta, don Augusto me prohibió hablar. Le pregunté cómo podía seguir tragando sus cápsulas. Me contestó: veinte años me ha tenido vivo sin diploma, que me aguante hasta el dieciocho. Después le pedí que quitáramos el legado, y estuvo de acuerdo. Callé por él, y esta noche seguí callando por mí.»
 
 ### Confrontación que no encaja
 **Rodrigo:** «Objeción, si me permite el chiste. Eso no prueba lo que usted insinúa.» `conf:-1`
@@ -409,7 +409,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 ### CAR-03 · La sala
 `cap:2`
 **Mondragón:** «¿Se oye el piano en el resto de la casa?»
-**Carmen:** «En el corredor y en el tocador llega tapado, como detrás de una cobija. En la biblioteca, con la puerta de la galería abierta, suena como si el piano estuviera adentro. Cerrada es apenas un rumor. Don Augusto la mandaba cerrar cuando yo estudiaba.»
+**Carmen:** «En el corredor y en el baño de visitas llega tapado, como detrás de una cobija. En la biblioteca, con la puerta de la galería abierta, suena como si el piano estuviera adentro. Cerrada es apenas un rumor. Don Augusto la mandaba cerrar cuando yo estudiaba.»
 
 ### CAR-04 · La doctora
 `cap:2`
@@ -442,7 +442,7 @@ Mondragón pidió café, se sentó de espaldas a la chimenea y avisó que hablar
 
 ---
 
-# Capítulo III · Registros y careos
+# Capítulo III · Registros y pruebas
 ### Tres y media de la madrugada
 `pide:P08,P09,P10,P18,P19`
 
@@ -450,28 +450,28 @@ Mondragón subió a lavarse la cara. Cuando bajó traía la libreta abierta por 
 
 ## Registros
 
-### REG-01 · El tocador
+### REG-01 · El baño de visitas
 `cap:3 · pide:CLO-07 · da:P14`
 En el armario bajo el lavamanos, envuelto en una toalla de manos, el platillo de plata. Está lavado y todavía húmedo. En el borde del grabado queda una raya de polvo blanco que el agua no alcanzó.
 
 ### REG-02 · La bodega
 `cap:3 · pide:CLO-10 · da:P15`
-En el estante alto, una lata de veneno para ratas con la etiqueta de una farmacia de Aguadas, fechada el 12 de agosto. El sello de papel está entero.
+En el estante alto, una lata de veneno para ratas con la etiqueta de una farmacia de Aguadas, fechada el 12 de agosto. El precinto de papel está entero.
 **Clodomiro:** «Así estaba a las ocho de la noche cuando bajé por el café. No la he querido abrir: les tengo más miedo a esos polvos que a las ratas.»
 
 ### REG-03 · El maletín y las cuentas de la botica
 `cap:3 · pide:ISA-01 · da:P16`
 La doctora entrega el maletín sin que se lo pidan dos veces. Las facturas de la botica las guarda Clodomiro, porque las paga la casa.
-Desde agosto el dispensario pide preparados de arsénico en mayor cantidad que en todo el semestre anterior. El lunes 15 se despachó un frasco nuevo de digital. La libreta de la doctora anota lo que gastó en los sellos de la semana. En el frasco falta mucho más que eso.
+Desde agosto el dispensario pide preparados de arsénico en mayor cantidad que en todo el semestre anterior. El lunes 15 se despachó un frasco nuevo de digital. La libreta de la doctora anota lo que gastó en las cápsulas de la semana. En el frasco falta mucho más que eso.
 **Isabel:** «Atendí dos urgencias. No todo se apunta.»
 
 ### REG-04 · La caja del escritorio
 `cap:3 · pide:CLO-09 · da:P17`
-Clodomiro entrega la llave. Bajo las escrituras hay una carta con membrete de Bogotá, fechada el 25 de julio y recibida el 28: «En respuesta a la consulta del doctor Salcedo, no figura en esta oficina título de médico, registrado ni convalidado, a nombre de la señora Isabel Montoya.»
+Clodomiro entrega la llave. Bajo las escrituras hay una carta con membrete de Bogotá, fechada el 25 de julio y recibida el 28: «En respuesta a la consulta del doctor Salcedo, no figura en esta oficina título de médico, registrado ni reconocido, a nombre de la señora Isabel Montoya.»
 
 ### REG-05 · La cigarrera
 `cap:3 · pide:ESC-06`
-Entre dos tabacos, envuelto en un papel de seda con la fecha «sáb. 13», un sello de los de la doctora.
+Entre dos tabacos, envuelta en un papel de seda con la fecha «sáb. 13», una cápsula de las de la doctora.
 **Marulanda:** «Eso se va para el laboratorio. No me pida resultado antes del mediodía.»
 
 ## Más sobre la salud del patrón
@@ -479,14 +479,14 @@ Entre dos tabacos, envuelto en un papel de seda con la fecha «sáb. 13», un se
 ### CLO-11 · La semana buena
 `cap:3 · pide:ISA-01 · da:P11`
 **Mondragón:** «Desde agosto estuvo enfermo. ¿Hubo algún respiro?»
-**Clodomiro:** «La semana que la doctora estuvo por fuera, de fines de agosto al tres de septiembre. Los sellos los mandó la botica. Don Augusto dejó de quejarse de las manos y pidió fríjoles dos días seguidos. El domingo de esa semana se los sirvió la señorita, como siempre. Cuando la doctora volvió, volvió el mal.»
+**Clodomiro:** «La semana que la doctora estuvo por fuera, de fines de agosto al tres de septiembre. Las cápsulas las mandó la botica. Don Augusto dejó de quejarse de las manos y pidió fríjoles dos días seguidos. El domingo de esa semana se los sirvió la señorita, como siempre. Cuando la doctora volvió, volvió el mal.»
 
-### CLO-12 · Los sellos contados
+### CLO-12 · Las cápsulas contadas
 `cap:3 · pide:ESC-06`
-**Mondragón:** «¿Por qué guardaría un sello?»
-**Clodomiro:** «El seis me mandó contarlos. Estaban completos. Después me pidió que me quedara mirando mientras se tomaba el de cada noche. No me dijo qué temía.»
+**Mondragón:** «¿Por qué guardaría una cápsula?»
+**Clodomiro:** «El seis me mandó contarlas. Estaban completas. Después me pidió que me quedara mirando mientras se tomaba la de cada noche. No me dijo qué temía.»
 
-## El legista
+## El médico forense
 
 ### MAR-01 · La puerta abierta
 `cap:3 · pide:X1`
@@ -496,7 +496,7 @@ Entre dos tabacos, envuelto en un papel de seda con la fecha «sáb. 13», un se
 ### MAR-02 · La lámpara amarilla
 `cap:3 · pide:P10,ISA-01`
 **Mondragón:** «Vio amarillo, con un cerco, bajo una bombilla nueva.»
-**Marulanda:** «La digitalina, cuando sobra, puede hacer ver así. Y fíjese que esto no es un hombre sano envenenado de golpe. La libreta de la doctora la apunta desde el jueves: cinco días acumulándose, porque el cuerpo la suelta muy despacio, en un corazón que ya venía sensible y descompensado por semanas de lo que le marcó las uñas, que me huele a arsénico. Sobre eso, una sola toma concentrada lo remata en un par de horas. Lo apuntado en la libreta no explica esa última toma.»
+**Marulanda:** «La digitalina, cuando sobra, puede hacer ver así. Y fíjese que no es un hombre sano envenenado de golpe. La libreta de la doctora la anota desde el jueves: cinco días acumulándose, porque el cuerpo la suelta muy despacio. Además, el corazón ya venía sensible y descompensado por semanas de lo que le marcó las uñas, que me huele a arsénico. Sobre eso, una sola toma concentrada lo remata en un par de horas. Lo que dice la libreta no explica esa última toma.»
 
 ### MAR-03 · La copa
 `cap:3 · pide:P02`
@@ -512,7 +512,7 @@ Amanecía sin sol. Habían retirado el cuerpo y cerrado la puerta de la galería
 
 «Voy a contar lo que pasó», dijo. «Si en algún punto me equivoco, el propio relato se va a atascar. Los relatos falsos siempre se atascan.»
 
-*Se abre la acusación razonada (ver documento 03). El jugador puede volver a los registros y a los careos en cualquier momento.*
+*Se abre la acusación razonada (ver documento 03). El jugador puede volver a los registros y a los enfrentamientos en cualquier momento.*
 
 ---
 
@@ -536,7 +536,7 @@ Isabel escuchó hasta el final con las manos en el regazo.
 
 ### Epílogo · Ocho de la mañana
 
-El doctor Ocampo llegó puntual y encontró el café molido. Miró las uñas del muerto, preguntó desde cuándo y pidió el sello de la cigarrera. En la tarde el laboratorio confirmó arsénico. Marulanda dejó escrito en su informe que no hubo una intoxicación aguda desde cero: cinco días de digitalina acumulada, desde el jueves 11, sobre un corazón sensibilizado y descompensado por semanas de arsénico, y al final una dosis concentrada que ese corazón ya no podía resistir.
+El doctor Ocampo llegó puntual y encontró el café molido. Miró las uñas del muerto, preguntó desde cuándo y pidió la cápsula de la cigarrera. En la tarde el laboratorio confirmó arsénico. Marulanda dejó escrito en su informe que no hubo una intoxicación aguda desde cero. Fueron cinco días de digitalina acumulada, desde el jueves 11, sobre un corazón sensibilizado y descompensado por semanas de arsénico, y al final una dosis concentrada que ese corazón ya no podía resistir.
 
 El lunes siguiente hubo fila en el dispensario desde las cinco. Nadie les había avisado. Mondragón, que pasaba camino de Manizales, hizo detener el automóvil, la miró un momento y le pidió al chofer que siguiera.
 

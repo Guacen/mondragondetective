@@ -29,17 +29,23 @@ const META_PERMITIDA = {
     '- Desde ahí hay dos botones: *Volver a mis notas y pistas* e *Intentar otra reconstrucción*. La nueva empieza en el paso 1 con el contador en cero y conserva todo lo investigado.',
     '- El jugador puede salir a revisar notas a mitad de la reconstrucción; los pasos fijados y los errores se mantienen y se guardan.',
     'Dos niveles por pregunta abierta, sin límite de cantidad. La directa exige haber visto la suave. Cada una se paga una sola vez y queda visible: la suave resta 3 puntos y la directa 7.',
+    'Cada capítulo tiene sus objetivos y solo se muestran los del capítulo actual. Uno queda hecho cuando se cumple lo que dice la última columna, que es para el motor: `tiene` lo ya hecho (temas, pistas, declaraciones), `uno de cada` al menos un tema visto de cada grupo, `algún careo` cualquier confrontación vista, `deducciones` cuántas como mínimo y `acusación` algún paso defendido o fijado.',
+    'Cada pregunta de la libreta y cada paso de la acusación con ranuras ofrece seis piezas: las correctas y señuelos plausibles del mismo tipo. En modo guiado se muestran las candidatas que el jugador ya tiene; en modo detective, todas las que tiene y que admite la ranura. El modo no cambia las reglas de la acusación ni el puntaje.',
+    'El jugador elige entre guiado (por defecto) y detective. Se guarda con las preferencias de sonido y no se borra al empezar de nuevo. El modo solo cambia qué piezas se ofrecen en la bandeja.',
   ],
 };
 
 // Líneas meta que además deciden algo.
-const ABRE_ACUSACION = '*Se abre la acusación razonada (ver documento 03). El jugador puede volver a los registros y a los careos en cualquier momento.*';
+const ABRE_ACUSACION = [
+  '*Se abre la acusación razonada (ver documento 03). El jugador puede volver a los registros y a los careos en cualquier momento.*',
+  '*Se abre la acusación razonada (ver documento 03). El jugador puede volver a los registros y a los enfrentamientos en cualquier momento.*',
+];
 const SI_SE_SOSTIENE = '### Si la reconstrucción se sostiene';
 const SI_NO_SE_SOSTIENE = '### Si no se sostiene (tercer error acumulado)';
 const RESTO_NO_PROBADO = 'No se revela al culpable.';
 const RESTO_BOTONES = 'Se conservan pistas, declaraciones, deducciones y notas. La reconstrucción vuelve a empezar en el paso 1 con el contador de errores en cero.';
 
-const ENCABEZADOS_GRUPO = ['Examen de la escena', 'Registros', 'El legista'];
+const ENCABEZADOS_GRUPO = ['Examen de la escena', 'Registros', 'El legista', 'El médico forense'];
 const ENCABEZADOS_SIN_GRUPO = ['Más sobre la salud del patrón'];
 
 // Constantes de reglas y la frase del doc 03 que las respalda.
@@ -53,6 +59,9 @@ const CABECERAS = {
   deducciones: '| ID | Pregunta | Piezas | Conclusión que escribe Mondragón |',
   ayudas: '| ID | Ayuda suave | Ayuda directa |',
   textos: '| Lugar | Texto |',
+  objetivos: '| Cap. | Objetivo | Se cumple cuando |',
+  bandejaPreguntas: '| Pregunta | Piezas ofrecidas |',
+  bandejaPasos: '| Paso | Piezas ofrecidas |',
 };
 
 const ROMANOS = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
@@ -114,7 +123,7 @@ function leerGuion(md, meta, sinClasificar) {
     if (linea === '---') return cortar();
 
     if (META_PERMITIDA['02'].includes(linea)) return undefined;
-    if (linea === ABRE_ACUSACION) {
+    if (ABRE_ACUSACION.includes(linea)) {
       if (!capitulo) return falla();
       capitulo.abreAcusacion = true;
       return undefined;
@@ -327,6 +336,8 @@ function leerSolucion(md, meta, temas, sinClasificar) {
     pestanas: null, confrontar: null, confianza: {}, ajustaGenero: [],
     capituloBloqueado: null, planoNota: null,
   };
+  const objetivos = [];
+  const bandeja = { preguntas: {}, pasos: {} };
   let deduccionFallida = null;
   let seccion = null;
   let paso = null;
@@ -347,6 +358,22 @@ function leerSolucion(md, meta, temas, sinClasificar) {
     return true;
   }
 
+  // Condición de un objetivo, escrita entre `comillas` en la última columna.
+  function condicion(texto) {
+    const m = texto.match(/^`(tiene|uno de cada|deducciones): (.+)`$/);
+    if (m && m[1] === 'tiene') return { tipo: 'tiene', ids: lista(m[2]) };
+    if (m && m[1] === 'uno de cada') return { tipo: 'uno-de-cada', grupos: lista(m[2]) };
+    if (m && /^\d+$/.test(m[2])) return { tipo: 'deducciones', minimo: Number(m[2]) };
+    if (texto === '`algún careo`') return { tipo: 'algun-careo' };
+    if (texto === '`acusación`') return { tipo: 'acusacion' };
+    return null;
+  }
+
+  function filaDeBandejaPaso(n, texto) {
+    const m = texto.match(/^declaraciones: (.+); pistas: (.+)$/);
+    bandeja.pasos[n] = m ? { declaraciones: lista(m[1]), pistas: lista(m[2]) } : lista(texto);
+  }
+
   function fila(linea) {
     if (linea === CABECERAS[seccion] || esSeparadorTabla(linea)) return true;
     const c = celdas(linea);
@@ -364,6 +391,16 @@ function leerSolucion(md, meta, temas, sinClasificar) {
       deduccion.ayudas = { suave: c[1], directa: c[2] };
     } else if (seccion === 'textos' && c.length === 2) {
       return filaDeTexto(c[0], c[1]);
+    } else if (seccion === 'objetivos' && c.length === 3 && /^\d+$/.test(c[0])) {
+      const cuando = condicion(c[2]);
+      if (!cuando || !/^«.+»$/.test(c[1])) return false;
+      const capitulo = Number(c[0]);
+      const orden = objetivos.filter((o) => o.capitulo === capitulo).length + 1;
+      objetivos.push({ id: `O${capitulo}-${orden}`, capitulo, texto: sinComillas(c[1]), cuando });
+    } else if (seccion === 'bandejaPreguntas' && c.length === 2) {
+      bandeja.preguntas[c[0]] = lista(c[1]);
+    } else if (seccion === 'bandejaPasos' && c.length === 2 && /^\d+$/.test(c[0])) {
+      filaDeBandejaPaso(c[0], c[1]);
     } else {
       return false;
     }
@@ -439,6 +476,11 @@ function leerSolucion(md, meta, temas, sinClasificar) {
     if (linea === '## La acusación') { seccion = 'acusacion'; return; }
     if (linea === '### Errores') { seccion = 'errores'; return; }
     if (linea === '## Ayudas') { seccion = 'ayudas'; return; }
+    if (linea === '## Objetivos de la noche') { seccion = 'objetivos'; return; }
+    if (linea === '## Bandeja de piezas') { seccion = 'bandeja'; return; }
+    if (linea === '### Preguntas de la libreta') { seccion = 'bandejaPreguntas'; return; }
+    if (linea === '### Pasos de la acusación') { seccion = 'bandejaPasos'; return; }
+    if (linea === '## Modos de juego') { seccion = 'modos'; return; }
     if (linea === '## Textos de interfaz') { seccion = 'textos'; return; }
     if (seccion === 'acusacion' && (m = linea.match(/^### (\d+)\. (.+)$/))) {
       paso = {
@@ -488,6 +530,9 @@ function leerSolucion(md, meta, temas, sinClasificar) {
     || !textos.planoNota || Object.keys(textos.confianza).length !== 3) {
     throw new Error('El doc 03 está incompleto (textos de interfaz o deducciones).');
   }
+  if (!objetivos.length || !Object.keys(bandeja.preguntas).length || !Object.keys(bandeja.pasos).length) {
+    throw new Error('El doc 03 está incompleto (objetivos o bandeja de piezas).');
+  }
   const sinAyudas = deducciones.filter((d) => !d.ayudas).map((d) => d.id);
   if (sinAyudas.length) throw new Error(`Deducciones sin ayudas: ${sinAyudas.join(', ')}.`);
 
@@ -497,6 +542,8 @@ function leerSolucion(md, meta, temas, sinClasificar) {
     deducciones,
     deduccionFallida,
     acusacion: { maxErrores: REGLAS.maxErrores.valor, pasos: pasosFinales },
+    objetivos,
+    bandeja,
     textos,
   };
 }
@@ -558,6 +605,8 @@ export function convertir({ md01, md02, md03, meta, casoId = 'caso-01' }) {
     deducciones: solucion.deducciones,
     deduccionFallida: solucion.deduccionFallida,
     acusacion: solucion.acusacion,
+    objetivos: solucion.objetivos,
+    bandeja: solucion.bandeja,
     textos: solucion.textos,
     desenlace: guion.desenlace,
     personas: canon.personas,

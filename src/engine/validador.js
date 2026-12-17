@@ -175,6 +175,86 @@ function revisarEscena(caso, errores) {
   }
 }
 
+// Bandeja de candidatas: toda pieza necesaria está en su lista y ningún señuelo rompe las reglas
+// (mismo tipo que la solución: pista o declaración en la libreta; pista o deducción en la acusación).
+function revisarBandeja(caso, sim, errores) {
+  const alcanzados = [...sim.pistas, ...sim.declaraciones, ...sim.deducciones];
+  const { bandeja } = caso;
+  if (!bandeja) return;
+  const revisar = (donde, lista, tipos, necesarias, ranuras) => {
+    if (!Array.isArray(lista)) {
+      errores.push(`${donde}: no tiene lista de piezas.`);
+      return;
+    }
+    if (new Set(lista).size !== lista.length) errores.push(`${donde}: hay piezas repetidas.`);
+    if (lista.length <= ranuras) errores.push(`${donde}: no ofrece señuelos.`);
+    for (const id of lista) {
+      if (!tipos.includes(caso.tipoDe(id))) {
+        errores.push(`${donde}: «${id}» no existe o no es de un tipo que admita la ranura.`);
+      } else if (!alcanzados.includes(id)) {
+        errores.push(`${donde}: «${id}» no se puede obtener.`);
+      }
+    }
+    for (const id of necesarias) {
+      if (!lista.includes(id)) errores.push(`${donde}: falta la pieza necesaria ${id}.`);
+    }
+  };
+  for (const d of caso.deducciones) {
+    revisar(`bandeja ${d.id}`, bandeja.preguntas?.[d.id], ['pista', 'declaracion'], d.piezas, d.piezas.length);
+  }
+  for (const paso of caso.acusacion.pasos) {
+    const lista = bandeja.pasos?.[paso.n];
+    if (paso.tipo === 'pareja') {
+      const donde = `bandeja acusación ${paso.n}`;
+      if (!lista || Array.isArray(lista)) {
+        errores.push(`${donde}: necesita una lista de declaraciones y otra de pistas.`);
+        continue;
+      }
+      revisar(`${donde} declaraciones`, lista.declaraciones, ['declaracion'],
+        paso.validas.map(([d]) => d), 1);
+      revisar(`${donde} pistas`, lista.pistas, ['pista'], paso.validas.map(([, p]) => p), 1);
+    } else if (paso.exige?.length) {
+      revisar(`bandeja acusación ${paso.n}`, lista, ['pista', 'deduccion'], paso.exige, paso.exige.length);
+    } else if (lista) {
+      errores.push(`bandeja acusación ${paso.n}: el paso no lleva ranuras.`);
+    }
+  }
+  for (const id of Object.keys(bandeja.preguntas ?? {})) {
+    if (!caso.indice.deducciones.has(id)) errores.push(`bandeja: la pregunta «${id}» no existe.`);
+  }
+  for (const n of Object.keys(bandeja.pasos ?? {})) {
+    if (!caso.acusacion.pasos.some((p) => p.n === Number(n))) errores.push(`bandeja: el paso ${n} no existe.`);
+  }
+}
+
+// Objetivos: referencias válidas y que, con la partida completa, se puedan cumplir.
+function revisarObjetivos(caso, errores, completa) {
+  const capitulos = new Set(caso.capitulos.map((c) => c.n));
+  for (const o of caso.objetivos ?? []) {
+    const donde = `objetivo ${o.id}`;
+    if (!capitulos.has(o.capitulo)) errores.push(`${donde}: el capítulo ${o.capitulo} no existe.`);
+    if (!o.texto) errores.push(`${donde}: no tiene texto.`);
+    const { cuando } = o;
+    for (const id of cuando.ids ?? []) {
+      if (!caso.tipoDe(id)) errores.push(`${donde}: «${id}» no existe.`);
+    }
+    for (const g of cuando.grupos ?? []) {
+      if (!caso.indice.grupos.has(g)) errores.push(`${donde}: el grupo «${g}» no existe.`);
+    }
+    if (cuando.tipo === 'deducciones' && cuando.minimo > caso.deducciones.length) {
+      errores.push(`${donde}: pide más deducciones de las que hay.`);
+    }
+    if (cuando.tipo === 'tiene' && !cumple(completa, caso, cuando.ids)) {
+      errores.push(`${donde}: no se puede cumplir.`);
+    }
+  }
+  for (const c of caso.capitulos) {
+    if (!(caso.objetivos ?? []).some((o) => o.capitulo === c.n)) {
+      errores.push(`Capítulo ${c.n}: no tiene objetivos.`);
+    }
+  }
+}
+
 function revisarHuerfanos(caso, errores, avisos) {
   const dan = (id) => caso.temas.filter((t) => t.da.includes(id));
 
@@ -235,6 +315,8 @@ export function validarCaso(datos) {
   revisarHuerfanos(caso, errores, avisos);
 
   const completa = simular(caso);
+  revisarBandeja(caso, completa.alcanzados, errores);
+  revisarObjetivos(caso, errores, completa.estado);
   revisarAlcance(caso, completa, errores, { titulo: 'Partida completa' });
   for (const paso of caso.acusacion.pasos) {
     const exigido = [...(paso.exige ?? []), ...(paso.validas ?? []).flat()];

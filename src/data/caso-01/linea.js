@@ -20,7 +20,7 @@ export default {
     persona('F02', '20:00', 'isabel', 'office', [fuente('Clodomiro', 'CLO-03')]),
     persona('F03', '20:00', 'beatriz', 'office', [fuente('Clodomiro', 'CLO-03')]),
     { id: 'F04', hora: '20:00', tipo: 'objeto', objeto: 'platillo', sala: 'office', fuentes: [fuente('Clodomiro', 'P08')] },
-    sombra('F05', '20:00', 'office', [fuente('Las cuentas y el sello', 'X6', 'X7')], {
+    sombra('F05', '20:00', 'office', [fuente('Las cuentas y la cápsula', 'X6', 'X7')], {
       objeto: 'platillo', accion: 'con el platillo',
     }),
 
@@ -86,7 +86,7 @@ export default {
   reconstruccion: {
     horas: ['20:00', '21:45', '21:52', '22:10', '22:18'],
     fichas: [
-      { id: 'R1', hora: '20:00', persona: 'isabel', sala: 'office', accion: 'cambia el sello' },
+      { id: 'R1', hora: '20:00', persona: 'isabel', sala: 'office', accion: 'cambia la cápsula' },
       { id: 'R2', hora: '21:45', persona: 'isabel', sala: 'biblioteca', accion: 'en la biblioteca' },
       { id: 'R3', hora: '21:52', persona: 'isabel', sala: 'tocador', accion: 'lava el platillo' },
       { id: 'R4', hora: '22:10', persona: 'beatriz', sala: 'biblioteca', puerta: 'P2', accion: 'entra por P2' },

@@ -2,9 +2,9 @@
 export default {
   "id": "caso-01",
   "fuentes": {
-    "01": "6b5c88b383f026bb9892a7b8d2720c0052261095749cfeb86bfbd1421a13c09c",
-    "02": "442ababb8968efcf4b13f9035dfdbc995ea4d9e2f1bc48e1102206529930d7fe",
-    "03": "88864a5b4088f388c719ec171784c1e2a0d38342f64a40285f9e328059ece7b3"
+    "01": "1266bf8b4768b635c474fafd2b42c7757439c6eb00e20f90d33228f7aaa5d348",
+    "02": "b7ec6c929ccc8fa9b34f1b9a904b4dcd6643e37d71e52d18aa1119028685881b",
+    "03": "7c626f3767ec5e2dfbdc398681a4319d0880bf1a781dadc3ce62352adc25070c"
   },
   "capitulos": [
     {
@@ -13,7 +13,7 @@ export default {
       "titulo": "La biblioteca",
       "lugar": "Villa Cipreses, miércoles 17 de septiembre, una de la madrugada",
       "apertura": [
-        "La lluvia llevaba cinco horas sobre la cordillera cuando el automóvil de la policía de Manizales se detuvo frente a Villa Cipreses. El inspector Héctor Mondragón bajó con el gabán abotonado hasta el cuello. Detrás venía el doctor Marulanda, legista, que no había dicho palabra en todo el camino.",
+        "La lluvia llevaba cinco horas sobre la cordillera cuando el automóvil de la policía de Manizales se detuvo frente a Villa Cipreses. El inspector Héctor Mondragón bajó con el gabán abotonado hasta el cuello. Detrás venía el doctor Marulanda, médico forense, que no había dicho palabra en todo el camino.",
         "En la biblioteca, don Augusto Villanueva Leal yacía boca abajo sobre la alfombra, a dos pasos de la puerta que daba a la galería. La puerta estaba abierta y el aire de la montaña había enfriado el cuarto hasta empañar el vidrio del reloj.",
         "En el vestíbulo esperaban cinco personas. La sobrina del muerto, su socio, su abogado, una pianista y la médica que lo atendía desde hacía veinte años. El mayordomo, don Clodomiro Pérez, permanecía aparte, de pie.",
         "«Don Augusto subía a las diez», dijo Clodomiro desde el umbral. «Todas las noches, desde que yo sirvo en esta casa.»",
@@ -50,7 +50,7 @@ export default {
     {
       "n": 3,
       "etiqueta": "Capítulo III",
-      "titulo": "Registros y careos",
+      "titulo": "Registros y pruebas",
       "lugar": "Tres y media de la madrugada",
       "apertura": [
         "Mondragón subió a lavarse la cara. Cuando bajó traía la libreta abierta por una página con dos columnas. En una había puesto lo que cada cual decía. En la otra, las horas. «Hasta aquí me han contado una velada», les dijo. «Ahora vamos a ver la casa.»"
@@ -203,7 +203,7 @@ export default {
     },
     {
       "id": "marulanda",
-      "titulo": "El legista",
+      "titulo": "El médico forense",
       "tipo": "testigo",
       "confianzaInicial": null,
       "rehuso": null,
@@ -226,7 +226,7 @@ export default {
       "bloques": [
         {
           "tipo": "narracion",
-          "texto": "Marulanda acerca la lámpara a los dedos. En cada uña, a unos milímetros de la cutícula, cruza una franja blanca, pareja, como trazada con regla."
+          "texto": "Marulanda acerca la lámpara a los dedos. En cada uña, a unos milímetros de la base, cruza una franja blanca, pareja, como trazada con regla."
         },
         {
           "tipo": "dialogo",
@@ -317,8 +317,8 @@ export default {
           "tipo": "documento",
           "lineas": [
             "Primero. A mi sobrina Beatriz Villanueva, una renta mensual mientras permanezca soltera.",
-            "Segundo. Retiro mi aval a las obligaciones de la trilladora Gaviria.",
-            "Tercero. Nombro albacea a un banco de Medellín, que revisará las cuentas administradas hasta hoy.",
+            "Segundo. Retiro mi garantía a las deudas de la trilladora (la planta de café) Gaviria.",
+            "Tercero. Nombro encargado de la herencia a un banco de Medellín, que revisará las cuentas administradas hasta hoy.",
             "Cuarto. Cesa la beca que sostengo a la señorita Carmen Vélez.",
             "Quinto. A don Clodomiro Pérez, la casa pequeña del cafetal.",
             "Sexto. El resto, a la Sociedad de San Vicente de Paúl."
@@ -341,7 +341,7 @@ export default {
       "bloques": [
         {
           "tipo": "narracion",
-          "texto": "En la hoja del miércoles 17, con letra firme: «8 a. m. Dr. Ocampo. Guardarle un sello. Cigarrera»."
+          "texto": "En la hoja del miércoles 17, con letra firme: «8 a. m. Dr. Ocampo. Guardarle una cápsula. Cigarrera»."
         }
       ]
     },
@@ -413,7 +413,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Clodomiro",
-          "texto": "«A las ocho menos cinco puse en el platillo de plata el sello de la noche, de la caja que deja la doctora. Lo dejé en el office y bajé por café, que el patrón quería recibir visita temprano. Molí lo de dos cafeteras. A las ocho y cuarto le llevé el sello y el coñac. Cerré la puerta de la galería, porque ya llovía. De afuera no se abre sin llave. Sacudí la butaca y acomodé los cojines.»"
+          "texto": "«A las ocho menos cinco puse en el platillo de plata la cápsula de la noche, de la caja que deja la doctora. La dejé en el cuarto de servicio y bajé por café, que el patrón quería recibir visita temprano. Molí lo de dos cafeteras. A las ocho y cuarto le llevé la cápsula y el coñac. Cerré la puerta de la galería, porque ya llovía. De afuera no se abre sin llave. Sacudí la butaca y acomodé los cojines.»"
         },
         {
           "tipo": "dialogo",
@@ -423,7 +423,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Clodomiro",
-          "texto": "«Nada, señor. La dejé como un altar. Él se tomó el sello delante de mí. Desde hace unos días me pedía que me quedara a ver.»"
+          "texto": "«Nada, señor. La dejé como un altar. Él se tomó la cápsula delante de mí. Desde hace unos días me pedía que me quedara a ver.»"
         }
       ]
     },
@@ -448,7 +448,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Clodomiro",
-          "texto": "«Lo dijo en la mesa, bien alto, cuando traían el postre. La cocinera no madruga, así que me toca dejar el grano molido. Cuando subí de la bodega, la doctora estaba en el lavadero del office, lavándose las manos. Me preguntó si se me ofrecía ayuda. A las ocho y diez entró la señorita Beatriz y se llevó la llave de la galería. No le pregunté para qué.»"
+          "texto": "«Lo dijo en la mesa, bien alto, cuando traían el postre. La cocinera no madruga, así que me toca dejar el grano molido. Cuando subí de la bodega, la doctora estaba en el lavadero del cuarto de servicio, lavándose las manos. Me preguntó si se me ofrecía ayuda. A las ocho y diez entró la señorita Beatriz y se llevó la llave de la galería. No le pregunté para qué.»"
         }
       ]
     },
@@ -652,7 +652,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Beatriz",
-          "texto": "«En el salón. Salí una vez al tocador, cosa de quince minutos, hacia las diez y cuarto. No miré el reloj.»"
+          "texto": "«En el salón. Salí una vez al baño de visitas, cosa de quince minutos, hacia las diez y cuarto. No miré el reloj.»"
         }
       ]
     },
@@ -679,7 +679,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Beatriz",
-          "texto": "«Casi nada. Desde el tocador se oía clarísimo. Carmen sostuvo el último compás del Nocturno tanto que pensé que se le había olvidado soltar el pedal.»"
+          "texto": "«Casi nada. Desde el baño de visitas se oía clarísimo. Carmen sostuvo el último compás del Nocturno tanto que pensé que se le había olvidado soltar el pedal.»"
         }
       ]
     },
@@ -762,7 +762,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Beatriz",
-          "texto": "«Acompañarlo. Clodomiro sale, así que yo le sirvo la comida y le llevo el sello con un vaso de agua. De la caja de la doctora, uno por noche. No sé qué tienen. Nunca se me ocurrió preguntar.»"
+          "texto": "«Acompañarlo. Clodomiro sale, así que yo le sirvo la comida y le llevo la cápsula con un vaso de agua. De la caja de la doctora, una por noche. No sé qué tienen. Nunca se me ocurrió preguntar.»"
         }
       ]
     },
@@ -818,7 +818,7 @@ export default {
     },
     {
       "id": "CF-BEA-1",
-      "titulo": "El tocador",
+      "titulo": "El baño de visitas",
       "grupo": "beatriz",
       "tipo": "confrontacion",
       "modo": "prueba",
@@ -836,12 +836,12 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Mondragón",
-          "texto": "«Desde el tocador el piano llega apagado. Solo hay un cuarto desde donde se oye como usted lo contó, y con una puerta abierta.»"
+          "texto": "«Desde el baño de visitas el piano llega apagado. Solo hay un cuarto desde donde se oye como usted lo contó, y con una puerta abierta.»"
         },
         {
           "tipo": "dialogo",
           "quien": "Beatriz",
-          "texto": "*Tarda en contestar.* «Entré por la galería. Contaba con que ya habría subido. Quería leer ese papel antes de que existiera de verdad. Llevaba la llave. No me hizo falta: la puerta estaba abierta.»"
+          "texto": "*Tarda en contestar.* «Entré por la galería. Contaba con que ya habría subido. Quería leer ese papel antes de que se firmara. Llevaba la llave. No me hizo falta: la puerta estaba abierta.»"
         }
       ]
     },
@@ -870,7 +870,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Beatriz",
-          "texto": "«Estaba en el suelo, con la cara contra la alfombra. No respiraba, o yo no quise acercarme lo suficiente para saberlo. Busqué el sobre de todos modos. Eso es lo peor que he hecho en mi vida. Oí el picaporte del corredor, me quedé quieta, y cuando la manija volvió a su sitio salí corriendo bajo la lluvia.»"
+          "texto": "«Estaba en el suelo, con la cara contra la alfombra. No respiraba, o yo no quise acercarme lo suficiente para saberlo. Busqué el sobre de todos modos. Eso es lo peor que he hecho en mi vida. Oí el picaporte del corredor y me quedé quieta. Cuando la manija volvió a su sitio, salí corriendo bajo la lluvia.»"
         }
       ]
     },
@@ -919,7 +919,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Mondragón",
-          "texto": "«Hay en la bodega una lata de veneno para ratas con el sello de la farmacia de Aguadas. Sin abrir.»"
+          "texto": "«Hay en la bodega una lata de veneno para ratas con el precinto de la farmacia de Aguadas. Sin abrir.»"
         },
         {
           "tipo": "dialogo",
@@ -974,7 +974,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Lorenzo",
-          "texto": "«Yo fumaba en la puerta que da a la galería. A las diez y diez, cuando empezó esa pieza lenta, la señorita Beatriz pasó a mi lado y cogió galería adelante, hacia el oriente. A las diez y cuarto se levantó Salcedo, que por hielo, y salió al vestíbulo. A la cocina se va por el comedor, pero no soy yo quién para enseñarle la casa a un abogado.»"
+          "texto": "«Yo fumaba en la puerta que da a la galería. A las diez y diez, cuando empezó esa pieza lenta, la señorita Beatriz pasó a mi lado y cogió galería adelante, hacia el oriente. A las diez y cuarto se levantó Salcedo, que iba por hielo, y salió al vestíbulo. A la cocina se va por el comedor, pero no soy yo quién para enseñarle la casa a un abogado.»"
         }
       ]
     },
@@ -1017,7 +1017,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Mondragón",
-          "texto": "«El borrador retira el aval de su trilladora.»"
+          "texto": "«El borrador retira la garantía de su trilladora.»"
         },
         {
           "tipo": "dialogo",
@@ -1047,7 +1047,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Lorenzo",
-          "texto": "«A mi señora. Le dije que tenía que ser esta noche. Hablaba de la prórroga.»"
+          "texto": "«A mi señora. Le dije que tenía que ser esta noche. Hablaba del plazo extra.»"
         }
       ]
     },
@@ -1099,7 +1099,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Lorenzo",
-          "texto": "*Saca un papel doblado del bolsillo interior.* «Entré a las nueve menos veinticinco. Le puse la prórroga delante. Me dijo que firmara el Niño Dios. Ahí tiene: sin firma. Si la hubiera falsificado no la andaría cargando.»"
+          "texto": "*Saca un papel doblado del bolsillo interior.* «Entré a las nueve menos veinticinco. Le puse delante el papel del plazo extra. Me dijo que firmara el Niño Dios. Ahí tiene: sin firma. Si la hubiera falsificado no la andaría cargando.»"
         }
       ]
     },
@@ -1148,7 +1148,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Lorenzo",
-          "texto": "«La doctora se arrodilló, le tomó el cuello y dijo: fue el corazón, subámoslo a su cama. Yo ya le había metido las manos bajo los hombros cuando Salcedo me paró en seco. Que había una puerta abierta y un pañuelo de mujer, y que ahí nadie movía nada.»"
+          "texto": "«La doctora se arrodilló, le tomó el cuello y dijo: fue el corazón, subámoslo a su cama. Yo ya le había metido las manos bajo los hombros cuando Salcedo me paró en seco. Dijo que había una puerta abierta y un pañuelo de mujer, y que ahí nadie movía nada.»"
         }
       ]
     },
@@ -1171,7 +1171,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Isabel",
-          "texto": "«Del corazón, desde el cuarenta y ocho. Desde agosto, además, cansancio, hormigueo en los dedos y el estómago revuelto. Lo atribuí a los años y al genio. El jueves pasado le añadí digital a los sellos. Aquí está mi libreta, con la fecha. Léala usted mismo.»"
+          "texto": "«Del corazón, desde el cuarenta y ocho. Desde agosto, además, cansancio, hormigueo en los dedos y el estómago revuelto. Lo atribuí a los años y al genio. El jueves pasado le añadí digital a las cápsulas. Aquí está mi libreta, con la fecha. Léala usted mismo.»"
         }
       ]
     },
@@ -1513,12 +1513,12 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Mondragón",
-          "texto": "«El platillo apareció lavado en el tocador, que queda entre la biblioteca y el salón.»"
+          "texto": "«El platillo apareció lavado en el baño de visitas, que queda entre la biblioteca y el salón.»"
         },
         {
           "tipo": "dialogo",
           "quien": "Isabel",
-          "texto": "«Por ese tocador pasó más de una mujer. Pregúntele a la señorita, que dice haber estado allí.»"
+          "texto": "«Por ese baño pasó más de una mujer. Pregúntele a la señorita, que dice haber estado allí.»"
         }
       ]
     },
@@ -1540,12 +1540,12 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Mondragón",
-          "texto": "«En Bogotá no figura título suyo, ni registrado ni convalidado.»"
+          "texto": "«En Bogotá no figura título suyo, ni registrado ni reconocido.»"
         },
         {
           "tipo": "dialogo",
           "quien": "Isabel",
-          "texto": "*Se desprende el broche del cuello, lo mira durante un rato largo y vuelve a prenderlo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Y de lo primero a lo que usted está pensando hay un trecho que tendrá que caminar.»"
+          "texto": "*Se desprende el broche del cuello, lo mira durante un rato largo y vuelve a prenderlo.* «Aprobé todo. Me faltó la tesis y la plata para volver a defenderla. He mentido veinte años sobre un papel, inspector. No sobre una sola de las vidas que salvé. Entre eso y lo que usted está pensando hay un trecho, y le toca caminarlo.»"
         }
       ]
     },
@@ -1570,7 +1570,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Rodrigo",
-          "texto": "«Se lo entregué a las ocho y veinte y salí a las ocho y media. Lo íbamos a firmar el jueves. El contenido ya lo leyó, de manera que no violo nada confirmándolo.»"
+          "texto": "«Se lo entregué a las ocho y veinte y salí a las ocho y media. Lo íbamos a firmar el jueves. El contenido ya lo leyó, así que no violo nada confirmándolo.»"
         }
       ]
     },
@@ -1782,7 +1782,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Rodrigo",
-          "texto": "«Para constituir el legado necesitaba su registro. Cuando llegó la respuesta, don Augusto me prohibió hablar. Le pregunté cómo podía seguir tragando sus sellos. Me contestó: veinte años me ha tenido vivo sin diploma, que me aguante hasta el dieciocho. Después le pedí que quitáramos el legado, y estuvo de acuerdo. Callé por él, y esta noche seguí callando por mí.»"
+          "texto": "«Para formalizar el legado necesitaba su registro. Cuando llegó la respuesta, don Augusto me prohibió hablar. Le pregunté cómo podía seguir tragando sus cápsulas. Me contestó: veinte años me ha tenido vivo sin diploma, que me aguante hasta el dieciocho. Después le pedí que quitáramos el legado, y estuvo de acuerdo. Callé por él, y esta noche seguí callando por mí.»"
         }
       ]
     },
@@ -1870,7 +1870,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Carmen",
-          "texto": "«En el corredor y en el tocador llega tapado, como detrás de una cobija. En la biblioteca, con la puerta de la galería abierta, suena como si el piano estuviera adentro. Cerrada es apenas un rumor. Don Augusto la mandaba cerrar cuando yo estudiaba.»"
+          "texto": "«En el corredor y en el baño de visitas llega tapado, como detrás de una cobija. En la biblioteca, con la puerta de la galería abierta, suena como si el piano estuviera adentro. Cerrada es apenas un rumor. Don Augusto la mandaba cerrar cuando yo estudiaba.»"
         }
       ]
     },
@@ -2001,7 +2001,7 @@ export default {
     },
     {
       "id": "REG-01",
-      "titulo": "El tocador",
+      "titulo": "El baño de visitas",
       "grupo": "registros",
       "tipo": "tema",
       "cap": 3,
@@ -2037,7 +2037,7 @@ export default {
       "bloques": [
         {
           "tipo": "narracion",
-          "texto": "En el estante alto, una lata de veneno para ratas con la etiqueta de una farmacia de Aguadas, fechada el 12 de agosto. El sello de papel está entero."
+          "texto": "En el estante alto, una lata de veneno para ratas con la etiqueta de una farmacia de Aguadas, fechada el 12 de agosto. El precinto de papel está entero."
         },
         {
           "tipo": "dialogo",
@@ -2067,7 +2067,7 @@ export default {
         },
         {
           "tipo": "narracion",
-          "texto": "Desde agosto el dispensario pide preparados de arsénico en mayor cantidad que en todo el semestre anterior. El lunes 15 se despachó un frasco nuevo de digital. La libreta de la doctora anota lo que gastó en los sellos de la semana. En el frasco falta mucho más que eso."
+          "texto": "Desde agosto el dispensario pide preparados de arsénico en mayor cantidad que en todo el semestre anterior. El lunes 15 se despachó un frasco nuevo de digital. La libreta de la doctora anota lo que gastó en las cápsulas de la semana. En el frasco falta mucho más que eso."
         },
         {
           "tipo": "dialogo",
@@ -2093,7 +2093,7 @@ export default {
       "bloques": [
         {
           "tipo": "narracion",
-          "texto": "Clodomiro entrega la llave. Bajo las escrituras hay una carta con membrete de Bogotá, fechada el 25 de julio y recibida el 28: «En respuesta a la consulta del doctor Salcedo, no figura en esta oficina título de médico, registrado ni convalidado, a nombre de la señora Isabel Montoya.»"
+          "texto": "Clodomiro entrega la llave. Bajo las escrituras hay una carta con membrete de Bogotá, fechada el 25 de julio y recibida el 28: «En respuesta a la consulta del doctor Salcedo, no figura en esta oficina título de médico, registrado ni reconocido, a nombre de la señora Isabel Montoya.»"
         }
       ]
     },
@@ -2112,7 +2112,7 @@ export default {
       "bloques": [
         {
           "tipo": "narracion",
-          "texto": "Entre dos tabacos, envuelto en un papel de seda con la fecha «sáb. 13», un sello de los de la doctora."
+          "texto": "Entre dos tabacos, envuelta en un papel de seda con la fecha «sáb. 13», una cápsula de las de la doctora."
         },
         {
           "tipo": "dialogo",
@@ -2144,13 +2144,13 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Clodomiro",
-          "texto": "«La semana que la doctora estuvo por fuera, de fines de agosto al tres de septiembre. Los sellos los mandó la botica. Don Augusto dejó de quejarse de las manos y pidió fríjoles dos días seguidos. El domingo de esa semana se los sirvió la señorita, como siempre. Cuando la doctora volvió, volvió el mal.»"
+          "texto": "«La semana que la doctora estuvo por fuera, de fines de agosto al tres de septiembre. Las cápsulas las mandó la botica. Don Augusto dejó de quejarse de las manos y pidió fríjoles dos días seguidos. El domingo de esa semana se los sirvió la señorita, como siempre. Cuando la doctora volvió, volvió el mal.»"
         }
       ]
     },
     {
       "id": "CLO-12",
-      "titulo": "Los sellos contados",
+      "titulo": "Las cápsulas contadas",
       "grupo": "clodomiro",
       "tipo": "tema",
       "cap": 3,
@@ -2164,12 +2164,12 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Mondragón",
-          "texto": "«¿Por qué guardaría un sello?»"
+          "texto": "«¿Por qué guardaría una cápsula?»"
         },
         {
           "tipo": "dialogo",
           "quien": "Clodomiro",
-          "texto": "«El seis me mandó contarlos. Estaban completos. Después me pidió que me quedara mirando mientras se tomaba el de cada noche. No me dijo qué temía.»"
+          "texto": "«El seis me mandó contarlas. Estaban completas. Después me pidió que me quedara mirando mientras se tomaba la de cada noche. No me dijo qué temía.»"
         }
       ]
     },
@@ -2220,7 +2220,7 @@ export default {
         {
           "tipo": "dialogo",
           "quien": "Marulanda",
-          "texto": "«La digitalina, cuando sobra, puede hacer ver así. Y fíjese que esto no es un hombre sano envenenado de golpe. La libreta de la doctora la apunta desde el jueves: cinco días acumulándose, porque el cuerpo la suelta muy despacio, en un corazón que ya venía sensible y descompensado por semanas de lo que le marcó las uñas, que me huele a arsénico. Sobre eso, una sola toma concentrada lo remata en un par de horas. Lo apuntado en la libreta no explica esa última toma.»"
+          "texto": "«La digitalina, cuando sobra, puede hacer ver así. Y fíjese que no es un hombre sano envenenado de golpe. La libreta de la doctora la anota desde el jueves: cinco días acumulándose, porque el cuerpo la suelta muy despacio. Además, el corazón ya venía sensible y descompensado por semanas de lo que le marcó las uñas, que me huele a arsénico. Sobre eso, una sola toma concentrada lo remata en un par de horas. Lo que dice la libreta no explica esa última toma.»"
         }
       ]
     },
@@ -2249,7 +2249,7 @@ export default {
     {
       "id": "P01",
       "nombre": "Franjas en las uñas",
-      "descripcion": "Una franja blanca en cada uña, a pocos milímetros de la cutícula. El legista calcula cinco o seis semanas",
+      "descripcion": "Una franja blanca en cada uña, a pocos milímetros de la base de la uña. El médico forense calcula cinco o seis semanas",
       "origen": "ESC-01"
     },
     {
@@ -2279,19 +2279,19 @@ export default {
     {
       "id": "P06",
       "nombre": "Agenda del miércoles",
-      "descripcion": "«8 a. m. Dr. Ocampo. Guardarle un sello. Cigarrera»",
+      "descripcion": "«8 a. m. Dr. Ocampo. Guardarle una cápsula. Cigarrera»",
       "origen": "ESC-06"
     },
     {
       "id": "P07",
-      "nombre": "Primer dictamen",
+      "nombre": "Primer informe",
       "descripcion": "Muerte entre las 21:30 y las 22:00, calculada por el enfriamiento",
       "origen": "ESC-07"
     },
     {
       "id": "P08",
       "nombre": "Ronda de las 20:15",
-      "descripcion": "Platillo en el office desde las 19:55. A las 20:15, sello tomado, puerta cerrada, butaca sin nada",
+      "descripcion": "Platillo en el cuarto de servicio desde las 19:55. A las 20:15, cápsula tomada, puerta cerrada, butaca sin nada",
       "origen": "CLO-02"
     },
     {
@@ -2309,7 +2309,7 @@ export default {
     {
       "id": "P11",
       "nombre": "La semana buena",
-      "descripcion": "Del 28 de agosto al 3 de septiembre, con sellos de botica, los males cedieron",
+      "descripcion": "Del 28 de agosto al 3 de septiembre, con cápsulas de la botica, los males cedieron",
       "origen": "CLO-11"
     },
     {
@@ -2326,14 +2326,14 @@ export default {
     },
     {
       "id": "P14",
-      "nombre": "Platillo en el tocador",
+      "nombre": "Platillo en el baño de visitas",
       "descripcion": "Lavado, escondido en una toalla, con una raya de polvo blanco",
       "origen": "REG-01"
     },
     {
       "id": "P15",
       "nombre": "Lata de Aguadas",
-      "descripcion": "Comprada el 12 de agosto. Sello intacto",
+      "descripcion": "Comprada el 12 de agosto. Precinto intacto",
       "origen": "REG-02"
     },
     {
@@ -2380,7 +2380,7 @@ export default {
     },
     {
       "id": "P23",
-      "nombre": "Prórroga sin firma",
+      "nombre": "Plazo extra sin firmar",
       "descripcion": "Augusto se negó a firmar",
       "origen": "CF-LOR-1"
     }
@@ -2390,7 +2390,7 @@ export default {
       "id": "D01",
       "quien": "Beatriz",
       "grupo": "beatriz",
-      "dice": "Salió al tocador hacia las 22:15"
+      "dice": "Salió al baño de visitas hacia las 22:15"
     },
     {
       "id": "D02",
@@ -2495,7 +2495,7 @@ export default {
       "conclusion": "«El frío engañó al termómetro. Murió después de las diez. A esa hora la doctora estaba sentada frente al piano.»",
       "ayudas": {
         "suave": "«Vuelva a la biblioteca y a lo que pasó a las diez.»",
-        "directa": "«El primer dictamen choca con la voz que habló tras la puerta.»"
+        "directa": "«El primer informe choca con la voz que habló tras la puerta.»"
       }
     },
     {
@@ -2505,7 +2505,7 @@ export default {
         "P04",
         "P08"
       ],
-      "conclusion": "«El pañuelo llegó a la butaca cuando el sello ya estaba tomado.»",
+      "conclusion": "«El pañuelo llegó a la butaca cuando la cápsula ya estaba tomada.»",
       "ayudas": {
         "suave": "«Pregunte por la ronda del mayordomo.»",
         "directa": "«El pañuelo contra la butaca recién sacudida.»"
@@ -2519,7 +2519,7 @@ export default {
         "P20",
         "P21"
       ],
-      "conclusion": "«La muchacha no estuvo en el tocador. Estuvo donde el piano se oye entero.»",
+      "conclusion": "«La muchacha no estuvo en el baño de visitas. Estuvo donde el piano se oye entero.»",
       "ayudas": {
         "suave": "«Mire el plano a las diez y diez.»",
         "directa": "«Lo que ella oyó contra el sitio donde dice haber estado.»"
@@ -2548,7 +2548,7 @@ export default {
       "conclusion": "«Lo que vino de Aguadas sigue dentro de su lata.»",
       "ayudas": {
         "suave": "«Baje a la bodega.»",
-        "directa": "«El encargo del mayordomo contra el sello de la lata.»"
+        "directa": "«El encargo del mayordomo contra el precinto de la lata.»"
       }
     },
     {
@@ -2558,7 +2558,7 @@ export default {
         "P11",
         "P16"
       ],
-      "conclusion": "«Los domingos nunca cambiaron. Cambió quién llenaba los sellos.»",
+      "conclusion": "«Los domingos nunca cambiaron. Cambió quién llenaba las cápsulas.»",
       "ayudas": {
         "suave": "«Pregunte por su salud y revise las cuentas de la botica.»",
         "directa": "«La semana buena contra las facturas.»"
@@ -2572,9 +2572,9 @@ export default {
         "P08",
         "P10"
       ],
-      "conclusion": "«Empezó a sentirse mal después del sello. Lo que lo mató viajaba en él.»",
+      "conclusion": "«Empezó a sentirse mal después de la cápsula. Lo que lo mató viajaba en él.»",
       "ayudas": {
-        "suave": "«Mire la copa y pregunte por el sello.»",
+        "suave": "«Mire la copa y pregunte por la cápsula.»",
         "directa": "«La copa llena contra su costumbre, y la lámpara contra la bombilla nueva.»"
       }
     },
@@ -2675,8 +2675,8 @@ export default {
       {
         "n": 3,
         "tipo": "pareja",
-        "pregunta": "¿Qué declaración de esta noche es falsa y qué la desmiente?",
-        "instruccion": "Se elige una declaración y una pista.",
+        "pregunta": "¿Qué testimonio de esta noche es falso y qué lo desmiente?",
+        "instruccion": "Se elige un testimonio y una pista.",
         "validas": [
           [
             "D08",
@@ -2811,15 +2811,15 @@ export default {
             "opciones": [
               {
                 "clave": "A",
-                "texto": "Quien entregaba el sello sabía lo que contenía."
+                "texto": "Quien entregaba la cápsula sabía lo que contenía."
               },
               {
                 "clave": "B",
-                "texto": "Quien entregaba el sello no lo había preparado."
+                "texto": "Quien entregaba la cápsula no la había preparado."
               },
               {
                 "clave": "C",
-                "texto": "Los domingos no tomaba sellos."
+                "texto": "Los domingos no tomaba cápsulas."
               }
             ],
             "correcta": "B"
@@ -2868,10 +2868,256 @@ export default {
       }
     ]
   },
+  "objetivos": [
+    {
+      "id": "O1-1",
+      "capitulo": 1,
+      "texto": "Mira con calma la biblioteca.",
+      "cuando": {
+        "tipo": "tiene",
+        "ids": [
+          "ESC-01",
+          "ESC-02",
+          "ESC-03",
+          "ESC-04",
+          "ESC-05",
+          "ESC-06"
+        ]
+      }
+    },
+    {
+      "id": "O1-2",
+      "capitulo": 1,
+      "texto": "Pregúntale al médico forense a qué hora murió.",
+      "cuando": {
+        "tipo": "tiene",
+        "ids": [
+          "ESC-07"
+        ]
+      }
+    },
+    {
+      "id": "O2-1",
+      "capitulo": 2,
+      "texto": "Escucha a las seis personas de la casa.",
+      "cuando": {
+        "tipo": "uno-de-cada",
+        "grupos": [
+          "clodomiro",
+          "beatriz",
+          "lorenzo",
+          "isabel",
+          "rodrigo",
+          "carmen"
+        ]
+      }
+    },
+    {
+      "id": "O2-2",
+      "capitulo": 2,
+      "texto": "Averigua quién salió del salón mientras sonaba el piano.",
+      "cuando": {
+        "tipo": "tiene",
+        "ids": [
+          "P18"
+        ]
+      }
+    },
+    {
+      "id": "O2-3",
+      "capitulo": 2,
+      "texto": "Anota lo que cada uno dijo que hizo.",
+      "cuando": {
+        "tipo": "tiene",
+        "ids": [
+          "D01",
+          "D04",
+          "D05",
+          "D06",
+          "D11"
+        ]
+      }
+    },
+    {
+      "id": "O3-1",
+      "capitulo": 3,
+      "texto": "Revisa el cuarto de servicio, el baño de visitas y la bodega.",
+      "cuando": {
+        "tipo": "tiene",
+        "ids": [
+          "REG-01",
+          "REG-02",
+          "REG-03"
+        ]
+      }
+    },
+    {
+      "id": "O3-2",
+      "capitulo": 3,
+      "texto": "Enfrenta a alguien con una prueba.",
+      "cuando": {
+        "tipo": "algun-careo"
+      }
+    },
+    {
+      "id": "O3-3",
+      "capitulo": 3,
+      "texto": "Resuelve tres preguntas de la libreta.",
+      "cuando": {
+        "tipo": "deducciones",
+        "minimo": 3
+      }
+    },
+    {
+      "id": "O4-1",
+      "capitulo": 4,
+      "texto": "Resuelve seis preguntas de la libreta.",
+      "cuando": {
+        "tipo": "deducciones",
+        "minimo": 6
+      }
+    },
+    {
+      "id": "O4-2",
+      "capitulo": 4,
+      "texto": "Cuando estés listo, presenta tu acusación.",
+      "cuando": {
+        "tipo": "acusacion"
+      }
+    }
+  ],
+  "bandeja": {
+    "preguntas": {
+      "X1": [
+        "P03",
+        "P07",
+        "P10",
+        "P02",
+        "P04",
+        "P08"
+      ],
+      "X2": [
+        "P04",
+        "P08",
+        "P03",
+        "P10",
+        "P21",
+        "P18"
+      ],
+      "X3": [
+        "P18",
+        "P20",
+        "P21",
+        "P19",
+        "P22",
+        "P04"
+      ],
+      "X4": [
+        "P22",
+        "D15",
+        "P18",
+        "D14",
+        "P20",
+        "D01"
+      ],
+      "X5": [
+        "D13",
+        "P15",
+        "P16",
+        "P11",
+        "D02",
+        "P01"
+      ],
+      "X6": [
+        "P11",
+        "P16",
+        "P15",
+        "P01",
+        "P12",
+        "P17"
+      ],
+      "X7": [
+        "P02",
+        "P08",
+        "P10",
+        "P03",
+        "P01",
+        "P11"
+      ],
+      "X8": [
+        "P05",
+        "P12",
+        "P17",
+        "P01",
+        "P23",
+        "P06"
+      ],
+      "X9": [
+        "P06",
+        "P09",
+        "P13",
+        "P05",
+        "P12",
+        "P14"
+      ]
+    },
+    "pasos": {
+      "1": [
+        "P01",
+        "X7",
+        "X1",
+        "P02",
+        "P10",
+        "X2"
+      ],
+      "2": [
+        "X6",
+        "X9",
+        "P14",
+        "X7",
+        "P16",
+        "P13"
+      ],
+      "3": {
+        "declaraciones": [
+          "D01",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11"
+        ],
+        "pistas": [
+          "P05",
+          "P12",
+          "P13",
+          "P14",
+          "P19",
+          "P20"
+        ]
+      },
+      "4": [
+        "P01",
+        "X8",
+        "X1",
+        "P12",
+        "P05",
+        "X6"
+      ],
+      "5": [
+        "X3",
+        "X5",
+        "X6",
+        "X4",
+        "X2",
+        "P15"
+      ]
+    }
+  },
   "textos": {
     "pestanas": [
       "Pistas",
-      "Declaraciones",
+      "Testimonios",
       "Libreta",
       "Plano"
     ],
@@ -2903,7 +3149,7 @@ export default {
     "epilogo": {
       "titulo": "Epílogo · Ocho de la mañana",
       "parrafos": [
-        "El doctor Ocampo llegó puntual y encontró el café molido. Miró las uñas del muerto, preguntó desde cuándo y pidió el sello de la cigarrera. En la tarde el laboratorio confirmó arsénico. Marulanda dejó escrito en su informe que no hubo una intoxicación aguda desde cero: cinco días de digitalina acumulada, desde el jueves 11, sobre un corazón sensibilizado y descompensado por semanas de arsénico, y al final una dosis concentrada que ese corazón ya no podía resistir.",
+        "El doctor Ocampo llegó puntual y encontró el café molido. Miró las uñas del muerto, preguntó desde cuándo y pidió la cápsula de la cigarrera. En la tarde el laboratorio confirmó arsénico. Marulanda dejó escrito en su informe que no hubo una intoxicación aguda desde cero. Fueron cinco días de digitalina acumulada, desde el jueves 11, sobre un corazón sensibilizado y descompensado por semanas de arsénico, y al final una dosis concentrada que ese corazón ya no podía resistir.",
         "El lunes siguiente hubo fila en el dispensario desde las cinco. Nadie les había avisado. Mondragón, que pasaba camino de Manizales, hizo detener el automóvil, la miró un momento y le pidió al chofer que siguiera."
       ]
     },
@@ -2986,7 +3232,7 @@ export default {
       "sonido": "Apenas un rumor"
     },
     {
-      "lugar": "Tocador y corredor",
+      "lugar": "Baño de visitas y corredor",
       "sonido": "Apagado"
     }
   ]

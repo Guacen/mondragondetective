@@ -405,7 +405,8 @@
       "maxKB": 150,
       "semilla": 19520948,
       "referencias": [],
-      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. An open desk diary on aged cream paper. The page heading reads \"Miércoles 17\" and, in firm blue-black handwriting, \"8 a. m. Dr. Ocampo. Guardarle un sello. Cigarrera\". No other writing."
+      "prompt": "Square 1:1 still life seen from slightly above, a single object on a dark mahogany surface, lit by a warm 1952 lamp from one side. The object is centred and complete, with dark margin around it. No hands, no people. An open desk diary on aged cream paper. The page heading reads \"Miércoles 17\" and, in firm blue-black handwriting, \"8 a. m. Dr. Ocampo. Guardarle una cápsula. Cigarrera\". No other writing.",
+      "correccion": "Edit the reference image. Keep everything exactly as it is: the diary, the page, the lamp light, the surface and the style. Change only the handwritten text so its lines read exactly \"Miércoles 17\" as the heading and then \"8 a. m. Dr. Ocampo.\" / \"Guardarle una cápsula.\" / \"Cigarrera\"."
     },
     {
       "ruta": "assets/caso-01/objetos/P09-libreta-llamadas.webp",
