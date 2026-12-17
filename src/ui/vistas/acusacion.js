@@ -3,6 +3,7 @@ import { vistaAcusacion } from '../../engine/acusacion.js';
 import {
   boton, chip, h, porId, ranuras, rico, textoPieza,
 } from '../dom.js';
+import { idsDeTipo, ofrecidas } from '../ofertas.js';
 import { UI } from '../texto.js';
 import { beatsDeTexto, panorama } from '../vinetas.js';
 
@@ -61,23 +62,26 @@ function selector(caso, titulo, ambito, ids, elegidas) {
 // Ranuras exactas: como prueba valen las pistas anotadas y las deducciones logradas.
 function pruebas(ctx, estado, paso, borrador) {
   const { caso } = ctx;
-  const validas = [...estado.pistas, ...estado.deducciones];
+  const piezas = ofrecidas(ctx, estado, 'acusacion', paso.n, ['pista', 'deduccion']);
+  const validas = piezas.map((p) => p.id);
   borrador.piezas = borrador.piezas.filter((id) => validas.includes(id)).slice(-paso.ranuras);
   return h('div', { class: 'pruebas' },
     h('h4', { class: 'subtitulo' }, UI.pruebas),
     ranuras(caso, 'ranuras-acusacion', paso.ranuras, borrador.piezas),
-    selector(caso, caso.textos.pestanas[0], 'piezas', estado.pistas, borrador.piezas),
-    selector(caso, UI.deducciones, 'piezas', estado.deducciones, borrador.piezas));
+    selector(caso, caso.textos.pestanas[0], 'piezas', idsDeTipo(piezas, 'pista'), borrador.piezas),
+    selector(caso, UI.deducciones, 'piezas', idsDeTipo(piezas, 'deduccion'), borrador.piezas));
 }
 
 function camposDelPaso(ctx, estado, paso, borrador) {
   const { caso } = ctx;
   switch (paso.tipo) {
-    case 'pareja':
+    case 'pareja': {
+      const piezas = ofrecidas(ctx, estado, 'acusacion', paso.n, ['pista', 'declaracion']);
       return [
-        selector(caso, caso.textos.pestanas[1], 'declaracion', estado.declaraciones, borrador.declaracion),
-        selector(caso, caso.textos.pestanas[0], 'pista', estado.pistas, borrador.pista),
+        selector(caso, caso.textos.pestanas[1], 'declaracion', idsDeTipo(piezas, 'declaracion'), borrador.declaracion),
+        selector(caso, caso.textos.pestanas[0], 'pista', idsDeTipo(piezas, 'pista'), borrador.pista),
       ];
+    }
     case 'multiple':
       return [
         ...paso.subpreguntas.map((s, i) =>

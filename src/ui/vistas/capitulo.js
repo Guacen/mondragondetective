@@ -1,4 +1,5 @@
 // Página del capítulo: panorámica, apertura en cartuchos, viñetas de lugares y personas.
+import { objetivosDe, siguienteObjetivo } from '../../engine/objetivos.js';
 import { gruposVisibles } from '../../engine/reglas.js';
 import { boton, h, porId, rico } from '../dom.js';
 import { estadoRetrato } from '../recursos.js';
@@ -46,6 +47,35 @@ function mosaico(ctx, grupos) {
   const resto = grupos.filter((g) => g.id !== 'escena').length;
   return h('ul', { class: 'mosaico' }, grupos.map((grupo, i) => vinetaDeGrupo(ctx, grupo,
     grupo.id === 'escena' || (resto % 2 === 1 && i === grupos.length - 1))));
+}
+
+// «Misión de la noche»: cartucho con los objetivos del capítulo y el siguiente paso.
+// Lo que acaba de pasar a «hecho» se resalta una vez (y suena la pista si no hay una hoja abierta).
+function cartuchoMision(ctx, estado) {
+  const { caso, ui } = ctx;
+  const objetivos = objetivosDe(estado, caso);
+  if (!objetivos.length) return null;
+
+  const hechos = objetivos.filter((o) => o.hecho).map((o) => o.id);
+  const previo = ui.objetivos;
+  const nuevos = previo?.capitulo === estado.capitulo ? hechos.filter((id) => !previo.hechos.includes(id)) : [];
+  ui.objetivos = { capitulo: estado.capitulo, hechos };
+  if (nuevos.length && ui.pestana === null) ctx.audio.efecto('pista');
+
+  const siguiente = siguienteObjetivo(estado, caso);
+  return h('section', { class: 'cartucho mision', 'aria-labelledby': 'titulo-mision' },
+    h('h3', { class: 'etiqueta', id: 'titulo-mision' }, UI.mision),
+    h('ul', { class: 'mision-lista' }, objetivos.map((o) => h('li', {
+      class: nuevos.includes(o.id) ? 'mision-objetivo mision-objetivo--nuevo' : 'mision-objetivo',
+      'data-objetivo': o.id,
+      'data-hecho': String(o.hecho),
+    },
+    h('span', { class: 'mision-casilla', 'aria-hidden': 'true' }),
+    h('span', { class: 'solo-lector' }, o.hecho ? UI.objetivoHecho : UI.objetivoPendiente),
+    rico('span', o.texto, { class: 'mision-texto' })))),
+    siguiente
+      ? h('p', { class: 'mision-siguiente' }, h('strong', {}, UI.siguienteObjetivo), ' ', rico('span', siguiente.texto))
+      : null);
 }
 
 // Cierre del capítulo anterior, antes de la portadilla del siguiente.
@@ -96,6 +126,7 @@ export function pintarCapitulo(ctx, estado) {
     ui.aperturaAbierta
       ? secuencia(ctx, `apertura-${capitulo.n}`, beatsDeTexto(capitulo.apertura))
       : null,
+    cartuchoMision(ctx, estado),
     mosaico(ctx, gruposVisibles(estado, caso)),
     acciones,
   ].filter(Boolean));

@@ -328,6 +328,37 @@ body[data-vista="final"] .barra { display: none; }
   background-attachment: local;
 }
 
+/* ── Misión de la noche: cartucho compacto de la página ── */
+/* Doble clase: vinetas.css carga después y define .cartucho. */
+.cartucho.mision { padding: 0.5rem 0.7rem 0.6rem; font-size: 1rem; font-weight: 400; line-height: 1.3; }
+.mision .etiqueta { margin-bottom: 0.3rem; color: var(--rojo-tinta); }
+.mision-lista { display: flex; flex-direction: column; gap: 0.2rem; }
+.mision-objetivo { position: relative; display: flex; align-items: flex-start; gap: 0.5rem; margin-inline: -0.25rem; padding: 0.15rem 0.25rem; }
+.mision-casilla {
+  display: grid;
+  flex: 0 0 1.1rem;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.12rem;
+  border: 2px solid var(--tinta);
+  background: #fbf4e6;
+  color: #fbf4e6;
+  font: 700 0.8rem/1 var(--f-rotulo);
+}
+.mision-objetivo[data-hecho="true"] .mision-casilla { background: var(--rojo-tinta); }
+.mision-objetivo[data-hecho="true"] .mision-casilla::before { content: '✓'; }
+.mision-objetivo[data-hecho="true"] .mision-texto { color: var(--ink3); }
+.mision-siguiente { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px dashed var(--ink3); font-size: 0.98rem; }
+.mision-siguiente strong { font-family: var(--f-rotulo); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rojo-tinta); }
+.mision-objetivo--nuevo { animation: mision-nuevo 1.8s ease-out; }
+.mision-objetivo--nuevo .mision-casilla { animation: recortar 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes mision-nuevo { 0%, 100% { background: transparent; } 15%, 60% { background: rgba(240, 192, 64, 0.65); } }
+/* Sin animación, queda una marca fija hasta el siguiente repintado. */
+@media (prefers-reduced-motion: reduce) {
+  .mision-objetivo--nuevo { box-shadow: inset 4px 0 0 var(--rojo-tinta); }
+}
+
 /* ── Acusación ── */
 /* Doble clase: vinetas.css carga después y define .composicion. */
 .composicion.composicion--acusacion { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
@@ -398,6 +429,11 @@ dialog > p { margin: 0.75rem 0; }
   padding: 0.6rem 0;
   background: var(--paper2);
 }
+/* Ajustes: sonido y modo de juego */
+.ajuste + .ajuste { margin-top: 1rem; padding-top: 0.5rem; border-top: 1px dashed var(--ink3); }
+.ajuste > .subtitulo:first-child, .ajuste > legend:first-child { margin-top: 0.25rem; }
+.opcion-texto { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.opcion-texto small { font-size: 0.95rem; color: var(--ink3); }
 dialog input[type="range"] { width: 100%; min-height: var(--toque); accent-color: var(--teal); }
 dialog .acciones .boton { flex-basis: 8rem; }
 

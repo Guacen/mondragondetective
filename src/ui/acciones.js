@@ -1,9 +1,10 @@
 // Delegación de eventos: un solo listener por tipo de evento para toda la página.
+import { MODOS, guardarPreferencias } from '../engine/preferencias.js';
 import { NOMBRES_ACCIONES } from './acciones-nombres.js';
 import { porId, ranuras, sinMovimiento } from './dom.js';
 import { crearTablero } from './plano.js';
 import { avanzarSecuencia } from './vinetas.js';
-import { respuestaDe } from './vistas/acusacion.js';
+import { pintarAcusacion, respuestaDe } from './vistas/acusacion.js';
 import {
   PIEZAS_POR_PRUEBA, abrirDialogo, actualizarMudo, cerrarDialogo, pintarConfirmar, pintarPlano,
   pintarPortadilla, pintarPrueba, pintarSonido, pintarVisor, pintarVisorVineta,
@@ -46,6 +47,15 @@ function elegirPieza(ctx, el) {
   for (const otro of document.querySelectorAll(`[data-ambito="${ambito}"]`)) {
     otro.setAttribute('aria-pressed', String(seleccion.includes(otro.dataset.id)));
   }
+}
+
+// Guarda el modo y repinta lo que ofrece piezas (libreta y acusación), sin mover el diálogo.
+function cambiarModo(ctx, modo) {
+  if (!MODOS.includes(modo) || modo === ctx.modo) return;
+  ctx.modo = guardarPreferencias(ctx.almacen, { modo }).modo;
+  const estado = ctx.partida.estado;
+  pintarPestanas(ctx, estado);
+  if (ctx.ui.vista === 'acusacion') pintarAcusacion(ctx, estado);
 }
 
 function elegirPestana(ctx, id) {
@@ -267,6 +277,10 @@ export function conectarAcciones(ctx) {
 
   document.addEventListener('change', (evento) => {
     const el = evento.target;
+    if (el.dataset.control === 'modo') {
+      cambiarModo(ctx, el.value);
+      return;
+    }
     if (el.dataset.control !== 'opcion' || !ctx.ui.borrador) return;
     if (el.dataset.sub === undefined) ctx.ui.borrador.opcion = el.value;
     else ctx.ui.borrador.subrespuestas[Number(el.dataset.sub)] = el.value;

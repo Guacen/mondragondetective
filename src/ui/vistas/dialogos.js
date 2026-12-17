@@ -1,5 +1,6 @@
-// Capas sobre la página: careo, plano, portadilla, visor, sonido y confirmaciones.
+// Capas sobre la página: enfrentar, plano, portadilla, visor, ajustes y confirmaciones.
 // Todas son <dialog>: Escape y «Atrás» cierran primero la de arriba.
+import { MODOS } from '../../engine/preferencias.js';
 import {
   boton, chip, h, porId, rico, textoPieza,
 } from '../dom.js';
@@ -159,23 +160,37 @@ export function pintarSalida() {
   );
 }
 
-// El control de volumen se crea una vez; luego solo se actualiza el estado.
+// Ajustes: sonido (si hay audio) y modo de juego. Los controles se crean una vez;
+// luego solo se actualiza su estado.
 export function pintarSonido(ctx) {
-  const { silencio, volumen } = ctx.audio.estado;
+  const { silencio, volumen, hayAudio } = ctx.audio.estado;
   const dialogo = porId('dlg-sonido');
   if (!dialogo.firstElementChild) {
     const deslizador = h('input', {
       type: 'range', id: 'volumen', min: '0', max: '1', step: '0.05', 'data-control': 'volumen',
     });
     dialogo.append(
-      cabeza('titulo-sonido', UI.sonido),
-      boton('alternar-sonido', UI.silencio, { class: 'chip', id: 'boton-silencio' }),
-      h('label', { for: 'volumen', class: 'subtitulo' }, UI.volumen),
-      deslizador,
+      cabeza('titulo-sonido', UI.ajustes),
+      h('section', { class: 'ajuste', id: 'ajuste-sonido' },
+        h('h3', { class: 'subtitulo' }, UI.sonido),
+        boton('alternar-sonido', UI.silencio, { class: 'chip', id: 'boton-silencio' }),
+        h('label', { for: 'volumen', class: 'subtitulo' }, UI.volumen),
+        deslizador),
+      h('fieldset', { class: 'opciones ajuste', id: 'ajuste-modo' },
+        h('legend', { class: 'subtitulo' }, UI.modoJuego),
+        MODOS.map((modo) => h('label', { class: 'opcion' },
+          h('input', { type: 'radio', name: 'modo', value: modo, 'data-control': 'modo' }),
+          h('span', { class: 'opcion-texto' },
+            h('strong', {}, UI.modos[modo][0]),
+            h('small', {}, UI.modos[modo][1]))))),
     );
   }
+  porId('ajuste-sonido').hidden = !hayAudio;
   porId('boton-silencio').setAttribute('aria-pressed', String(silencio));
   porId('volumen').value = String(volumen);
+  for (const radio of dialogo.querySelectorAll('input[data-control="modo"]')) {
+    radio.checked = radio.value === ctx.modo;
+  }
 }
 
 // Mantiene al día todos los botones de silencio (cabecera, plano y portadilla).

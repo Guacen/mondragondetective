@@ -5,6 +5,7 @@ import {
 import {
   boton, chip, h, porId, ranuras, rico, textoPieza,
 } from '../dom.js';
+import { idsDeTipo, ofrecidas } from '../ofertas.js';
 import { UI } from '../texto.js';
 import { VINETA_DE_PISTA, officeVisible, vinetaAmpliable } from '../vinetas.js';
 
@@ -101,7 +102,8 @@ function ayuda(pregunta, nivel, rotulo) {
 
 function cuerpoPregunta(ctx, estado, pregunta) {
   const { caso, ui } = ctx;
-  const validas = [...estado.pistas, ...estado.declaraciones];
+  const piezas = ofrecidas(ctx, estado, 'pregunta', pregunta.id, ['pista', 'declaracion']);
+  const validas = piezas.map((p) => p.id);
   const elegidas = (ui.seleccion[pregunta.id] ?? []).filter((id) => validas.includes(id));
   ui.seleccion[pregunta.id] = elegidas;
 
@@ -122,8 +124,8 @@ function cuerpoPregunta(ctx, estado, pregunta) {
 
   return h('div', { class: 'pregunta-cuerpo', id: `cuerpo-${pregunta.id}` },
     ranuras(caso, 'ranuras-pregunta', pregunta.ranuras, elegidas),
-    grupo(caso.textos.pestanas[0], estado.pistas),
-    grupo(caso.textos.pestanas[1], estado.declaraciones),
+    grupo(caso.textos.pestanas[0], idsDeTipo(piezas, 'pista')),
+    grupo(caso.textos.pestanas[1], idsDeTipo(piezas, 'declaracion')),
     h('div', { class: 'encaje', id: 'resultado-libreta', role: 'status', tabindex: '-1' },
       aviso ? h('strong', {}, `${aviso.encajan} ${UI.de} ${aviso.de}`) : null,
       aviso ? rico('p', aviso.texto) : null),

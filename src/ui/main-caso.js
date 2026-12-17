@@ -6,6 +6,7 @@ import './estilos/plano.css';
 import { prepararCaso } from '../engine/caso.js';
 import { crearPartida } from '../app/partida.js';
 import { crearNube } from '../app/nube.js';
+import { leerPreferencias } from '../engine/preferencias.js';
 import { abrirPortadilla, conectarAcciones } from './acciones.js';
 import { crearAudio } from './audio.js';
 import { h, porId, sinMovimiento } from './dom.js';
@@ -69,6 +70,7 @@ const uiInicial = () => ({
   incompleto: false,
   etapa: 'desenlace',
   enfocar: null,
+  objetivos: null,
 });
 
 function contextoDeAudio(ctx, estado) {
@@ -242,6 +244,8 @@ async function arrancar() {
   const ctx = {
     caso,
     partida,
+    almacen,
+    modo: leerPreferencias(almacen).modo,
     audio: crearAudio({ caso, almacen }),
     recursos: crearRecursos(caso),
     ui: uiInicial(),
@@ -269,7 +273,6 @@ async function arrancar() {
   montarPestanas(ctx);
   montarDialogos();
   conectarAcciones(ctx);
-  porId('abrir-sonido').hidden = !ctx.audio.estado.hayAudio;
   partida.suscribir(({ accion, resultado }) => {
     // La libreta se guarda mientras se escribe: repintar movería el cursor.
     if (accion !== 'escribirNotas') reflejar(ctx, accion, resultado);
